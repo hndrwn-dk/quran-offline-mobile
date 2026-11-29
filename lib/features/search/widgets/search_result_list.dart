@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/constants/quran_fonts.dart';
@@ -102,20 +103,20 @@ class SearchResultTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    IconData icon;
+    AppIconData icon;
 
     switch (result.type) {
       case 'surah':
-        icon = Icons.book;
+        icon = AppIcons.book;
         break;
       case 'juz':
-        icon = Icons.format_list_numbered;
+        icon = AppIcons.list;
         break;
       case 'page':
-        icon = Icons.pages;
+        icon = AppIcons.page;
         break;
       default:
-        icon = Icons.text_fields;
+        icon = AppIcons.transliteration;
     }
 
     final titleStyle = textTheme.titleMedium ?? const TextStyle();
@@ -225,7 +226,7 @@ class SearchResultTile extends ConsumerWidget {
   Widget _buildTile(
     BuildContext context,
     WidgetRef ref,
-    IconData icon,
+    AppIconData icon,
     Widget titleWidget,
     Widget? subtitleWidget,
   ) {
@@ -236,8 +237,8 @@ class SearchResultTile extends ConsumerWidget {
         leading: AppBadge(icon: icon),
         title: titleWidget,
         subtitle: subtitleWidget,
-        trailing: Icon(
-          Icons.chevron_right,
+        trailing: AppIcon(
+          AppIcons.chevronRight,
           size: 22,
           color: colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
         ),

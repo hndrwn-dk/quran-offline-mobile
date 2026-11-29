@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/app/app_theme.dart';
@@ -405,7 +406,7 @@ class _AudioDownloadsScreenState extends ConsumerState<AudioDownloadsScreen> {
                           onPressed: () => ref
                               .read(audioDownloadProvider.notifier)
                               .downloadAllSurahs(reciter),
-                          icon: const Icon(Icons.download_for_offline),
+                          icon: const AppIcon(AppIcons.checkCircle),
                           label: Text(
                             AppLocalizations.getRecitationText(
                               'save_all_114',
@@ -418,8 +419,8 @@ class _AudioDownloadsScreenState extends ConsumerState<AudioDownloadsScreen> {
                 const SizedBox(height: 12),
                 Row(
                   children: [
-                    Icon(
-                      Icons.check_circle_outline,
+                    AppIcon(
+                      AppIcons.checkCircle,
                       size: 18,
                       color: colorScheme.primary,
                     ),
@@ -446,7 +447,7 @@ class _AudioDownloadsScreenState extends ConsumerState<AudioDownloadsScreen> {
                     onPressed: bulk != null
                         ? null
                         : () => _deleteReciter(reciter.id, reciter.name),
-                    icon: Icon(Icons.delete_outline, color: colorScheme.error),
+                    icon: AppIcon(AppIcons.trash, color: colorScheme.error),
                     label: Text(
                       AppLocalizations.recDeleteAllAudioForReciter(
                         reciter.name,
@@ -509,8 +510,8 @@ class _AudioDownloadsScreenState extends ConsumerState<AudioDownloadsScreen> {
                   ),
                   trailing: summary.hasFiles
                       ? IconButton(
-                          icon: Icon(
-                            Icons.delete_outline,
+                          icon: AppIcon(
+                            AppIcons.trash,
                             color: colorScheme.error,
                           ),
                           tooltip: AppLocalizations.getRecitationText(
@@ -532,7 +533,7 @@ class _AudioDownloadsScreenState extends ConsumerState<AudioDownloadsScreen> {
               width: double.infinity,
               child: OutlinedButton.icon(
                 onPressed: _deleteAllReciters,
-                icon: const Icon(Icons.delete_sweep_outlined),
+                icon: const AppIcon(AppIcons.trash),
                 label: Text(
                   AppLocalizations.recDeleteAllRecitationAudioBtn(
                     _formatBytes(_totalBytes),
@@ -591,7 +592,7 @@ class _AudioDownloadsScreenState extends ConsumerState<AudioDownloadsScreen> {
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.close),
+            icon: const AppIcon(AppIcons.close),
             tooltip: AppLocalizations.getRecitationText('cancel', appLanguage),
             onPressed: () => ref
                 .read(audioDownloadProvider.notifier)
@@ -604,7 +605,7 @@ class _AudioDownloadsScreenState extends ConsumerState<AudioDownloadsScreen> {
     if (isComplete) {
       return _CircleActionButton(
         colorScheme: colorScheme,
-        icon: Icons.delete_outline,
+        icon: AppIcons.trash,
         iconColor: colorScheme.error,
         tooltip: AppLocalizations.getRecitationText('delete', appLanguage),
         onPressed: () async {
@@ -617,7 +618,7 @@ class _AudioDownloadsScreenState extends ConsumerState<AudioDownloadsScreen> {
     final reciter = ref.read(reciterProvider);
     return _CircleActionButton(
       colorScheme: colorScheme,
-      icon: progress?.failed == true ? Icons.refresh : Icons.download_outlined,
+      icon: progress?.failed == true ? AppIcons.refresh : AppIcons.download,
       iconColor: colorScheme.onTint,
       tooltip: AppLocalizations.getRecitationText('save', appLanguage),
       onPressed: () {
@@ -725,7 +726,7 @@ class _CircleActionButton extends StatelessWidget {
   });
 
   final ColorScheme colorScheme;
-  final IconData icon;
+  final AppIconData icon;
   final Color iconColor;
   final String tooltip;
   final VoidCallback onPressed;
@@ -737,7 +738,7 @@ class _CircleActionButton extends StatelessWidget {
       shape: const CircleBorder(),
       clipBehavior: Clip.antiAlias,
       child: IconButton(
-        icon: Icon(icon, size: 20, color: iconColor),
+        icon: AppIcon(icon, size: 20, color: iconColor),
         tooltip: tooltip,
         visualDensity: VisualDensity.compact,
         constraints: const BoxConstraints(minWidth: 44, minHeight: 44),

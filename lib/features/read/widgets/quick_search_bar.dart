@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/models/reader_source.dart';
@@ -183,20 +184,20 @@ class QuickSearchBarState extends ConsumerState<QuickSearchBar> {
                       ),
                       itemBuilder: (context, index) {
                         final result = results[index];
-                        IconData icon;
+                        AppIconData icon;
 
                         switch (result.type) {
                           case 'surah':
-                            icon = Icons.menu_book_outlined;
+                            icon = AppIcons.book;
                             break;
                           case 'juz':
-                            icon = Icons.library_books_outlined;
+                            icon = AppIcons.list;
                             break;
                           case 'page':
-                            icon = Icons.auto_stories_outlined;
+                            icon = AppIcons.book;
                             break;
                           default:
-                            icon = Icons.search;
+                            icon = AppIcons.search;
                         }
 
                         return InkWell(
@@ -235,8 +236,8 @@ class QuickSearchBarState extends ConsumerState<QuickSearchBar> {
                                     ],
                                   ),
                                 ),
-                                Icon(
-                                  Icons.chevron_right,
+                                AppIcon(
+                                  AppIcons.chevronRight,
                                   size: 20,
                                   color: colorScheme.onSurfaceVariant,
                                 ),

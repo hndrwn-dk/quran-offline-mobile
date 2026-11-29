@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:quran_offline/app/app_theme.dart';
 import 'package:quran_offline/features/dua/explore_icons.dart';
@@ -72,8 +73,8 @@ class ExploreHubSectionCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 4),
-                Icon(
-                  Icons.chevron_right,
+                AppIcon(
+                  AppIcons.chevronRight,
                   color: colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
                   size: 22,
                 ),
@@ -146,15 +147,15 @@ class ExploreTopicCard extends StatelessWidget {
                   ),
                 ),
                 if (isFavorite) ...[
-                  Icon(
-                    Icons.favorite,
+                  AppIcon(
+                    AppIcons.heartFilled,
                     size: 16,
                     color: colorScheme.primary,
                   ),
                   const SizedBox(width: 4),
                 ],
-                Icon(
-                  Icons.chevron_right,
+                AppIcon(
+                  AppIcons.chevronRight,
                   color: colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
                   size: 22,
                 ),
@@ -231,7 +232,7 @@ class ExploreFeaturedCategoryCard extends StatelessWidget {
   });
 
   final String? assetPath;
-  final IconData icon;
+  final AppIconData icon;
   final String title;
   final String countLabel;
   final String hint;
@@ -330,7 +331,7 @@ class ExploreCategoryCard extends StatelessWidget {
   });
 
   final String? assetPath;
-  final IconData icon;
+  final AppIconData icon;
   final String title;
   final String subtitle;
   final VoidCallback onTap;
@@ -389,8 +390,8 @@ class ExploreCategoryCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 4),
-                Icon(
-                  Icons.chevron_right,
+                AppIcon(
+                  AppIcons.chevronRight,
                   color: colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
                   size: 22,
                 ),
@@ -412,7 +413,7 @@ class _IconBox extends StatelessWidget {
   });
 
   final String? assetPath;
-  final IconData icon;
+  final AppIconData icon;
   final ColorScheme colorScheme;
   final double size;
 
@@ -441,14 +442,14 @@ class _IconBox extends StatelessWidget {
                 color: colorScheme.onTint,
                 colorBlendMode: BlendMode.srcIn,
                 cacheWidth: cachePx,
-                errorBuilder: (_, __, ___) => Icon(
+                errorBuilder: (_, __, ___) => AppIcon(
                   icon,
                   size: size * 0.5,
                   color: colorScheme.onTint,
                 ),
               ),
             )
-          : Icon(
+          : AppIcon(
               icon,
               size: size * 0.5,
               color: colorScheme.onTint,

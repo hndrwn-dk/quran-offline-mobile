@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/app/app_theme.dart';
@@ -218,10 +219,10 @@ class HomeCollectionSection extends ConsumerWidget {
   }
 }
 
-IconData _iconFor(HomeCollectionKind kind) => switch (kind) {
-      HomeCollectionKind.note => Icons.sticky_note_2_outlined,
-      HomeCollectionKind.bookmark => Icons.bookmark_outline_rounded,
-      HomeCollectionKind.highlight => Icons.border_color_outlined,
+AppIconData _iconFor(HomeCollectionKind kind) => switch (kind) {
+      HomeCollectionKind.note => AppIcons.note,
+      HomeCollectionKind.bookmark => AppIcons.bookmark,
+      HomeCollectionKind.highlight => AppIcons.highlight,
     };
 
 /// Foreground on the tint fill. Dark primary is too close to the dark tint
@@ -258,7 +259,7 @@ class _CountChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(_iconFor(kind), size: 16, color: _onTint(colorScheme)),
+              AppIcon(_iconFor(kind), size: 16, color: _onTint(colorScheme)),
               const SizedBox(width: 6),
               Text(
                 label,

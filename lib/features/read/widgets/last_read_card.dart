@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -101,7 +102,7 @@ class LastReadCard extends ConsumerWidget {
       data: (surahs) {
         String title;
         String subtitle;
-        IconData icon;
+        AppIconData icon;
         VoidCallback? onTap;
         VoidCallback? onClear;
 
@@ -120,7 +121,7 @@ class LastReadCard extends ConsumerWidget {
                     isBismillah: false,
                   )
                 : surah.englishName;
-            icon = Icons.menu_book_outlined;
+            icon = AppIcons.book;
             onTap = () {
               final source =
                   SurahSource(lastRead.id, targetAyahNo: lastRead.ayahNo);
@@ -152,7 +153,7 @@ class LastReadCard extends ConsumerWidget {
                   ? '${AppLocalizations.getMenuText('juz', appLanguage)} ${lastRead.id}:${lastRead.ayahNo}'
                   : AppLocalizations.getMenuText('juz', appLanguage);
             }
-            icon = Icons.library_books_outlined;
+            icon = AppIcons.list;
             onTap = () {
               final source = JuzSource(lastRead.id);
               ref.read(resumeHintProvider.notifier).state = ResumeHint.juz(
@@ -184,7 +185,7 @@ class LastReadCard extends ConsumerWidget {
             } else {
               subtitle = AppLocalizations.getMenuText('mushaf', appLanguage);
             }
-            icon = Icons.auto_stories_outlined;
+            icon = AppIcons.book;
             onTap = () {
               ref.read(resumeHintProvider.notifier).state =
                   ResumeHint.page(pageNo: lastRead.id);
@@ -214,7 +215,7 @@ class LastReadCard extends ConsumerWidget {
                     isBismillah: false,
                   )
                 : surah.englishName;
-            icon = Icons.menu_book_outlined;
+            icon = AppIcons.book;
             onTap = () {
               final source = lastRead.toReaderSource();
               ref.read(resumeHintProvider.notifier).state = null;
@@ -407,15 +408,15 @@ class LastReadCard extends ConsumerWidget {
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.close, size: 20),
+                  icon: const AppIcon(AppIcons.close, size: 20),
                   color: colorScheme.onSurfaceVariant,
                   onPressed: onClear,
                   tooltip:
                       AppLocalizations.getActionTooltip('clear', appLanguage),
                 ),
                 const SizedBox(width: 8),
-                Icon(
-                  Icons.chevron_right,
+                AppIcon(
+                  AppIcons.chevronRight,
                   color: colorScheme.primary,
                 ),
               ],
@@ -512,7 +513,7 @@ class _HomeCardButton extends StatelessWidget {
         children: [
           Flexible(child: Text(label, textAlign: TextAlign.center)),
           const SizedBox(width: 8),
-          const Icon(Icons.arrow_forward, size: 18),
+          const AppIcon(AppIcons.arrowForward, size: 18),
         ],
       ),
     );
@@ -554,8 +555,8 @@ class _HomeProgressRing extends StatelessWidget {
             ),
           ),
           completed
-              ? Icon(
-                  Icons.check_rounded,
+              ? AppIcon(
+                  AppIcons.check,
                   size: 22,
                   color: colorScheme.primary,
                 )

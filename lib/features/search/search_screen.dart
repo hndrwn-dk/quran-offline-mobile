@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/providers/ai_search_provider.dart';
@@ -186,7 +187,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                               children: [
                             _buildSearchHint(
                               context,
-                              Icons.book,
+                              AppIcons.book,
                               AppLocalizations.getMenuText(
                                 'surah',
                                 settings.appLanguage,
@@ -203,7 +204,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                             ),
                             _buildSearchHint(
                               context,
-                              Icons.format_list_numbered,
+                              AppIcons.list,
                               AppLocalizations.getMenuText(
                                 'juz',
                                 settings.appLanguage,
@@ -220,7 +221,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                             ),
                             _buildSearchHint(
                               context,
-                              Icons.pages,
+                              AppIcons.page,
                               AppLocalizations.getMenuText(
                                 'page',
                                 settings.appLanguage,
@@ -237,7 +238,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                             ),
                             _buildSearchHint(
                               context,
-                              Icons.numbers,
+                              AppIcons.hash,
                               AppLocalizations.getSearchText(
                                 'verse_label',
                                 settings.appLanguage,
@@ -254,7 +255,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                             ),
                             _buildSearchHint(
                               context,
-                              Icons.translate,
+                              AppIcons.translate,
                               AppLocalizations.getSearchText(
                                 'translation_label',
                                 settings.appLanguage,
@@ -271,7 +272,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                             ),
                             _buildSearchHint(
                               context,
-                              Icons.language,
+                              AppIcons.language,
                               AppLocalizations.getSearchText(
                                 'arabic_label',
                                 settings.appLanguage,
@@ -379,8 +380,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Icon(
-                                      Icons.search_off,
+                                    AppIcon(
+                                      AppIcons.searchOff,
                                       size: 56,
                                       color: colorScheme.onSurface
                                           .withValues(alpha: 0.35),
@@ -595,7 +596,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
   Widget _buildSearchHint(
     BuildContext context,
-    IconData icon,
+    AppIconData icon,
     String title,
     String example,
     String sampleQuery,
@@ -625,7 +626,7 @@ class _SearchHintRow extends StatelessWidget {
     required this.onTap,
   });
 
-  final IconData icon;
+  final AppIconData icon;
   final String title;
   final String caption;
   final VoidCallback onTap;
@@ -672,8 +673,8 @@ class _SearchHintRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Icon(
-                Icons.chevron_right,
+              AppIcon(
+                AppIcons.chevronRight,
                 color: colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
                 size: 22,
               ),
@@ -696,10 +697,10 @@ class _AiSearchLanding extends StatelessWidget {
   final List<String> examples;
   final ValueChanged<String> onExampleTap;
 
-  static const _typeHintIcons = <IconData>[
-    Icons.numbers,
-    Icons.format_list_numbered,
-    Icons.pages,
+  static const _typeHintIcons = <AppIconData>[
+    AppIcons.hash,
+    AppIcons.list,
+    AppIcons.page,
   ];
 
   @override

@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/app/app_theme.dart';
@@ -10,11 +11,11 @@ class LibraryEmptyState extends ConsumerWidget {
   const LibraryEmptyState({
     super.key,
     required this.message,
-    this.icon = Icons.collections_bookmark_outlined,
+    this.icon = AppIcons.bookmark,
   });
 
   final String message;
-  final IconData icon;
+  final AppIconData icon;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

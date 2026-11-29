@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/database/database.dart';
@@ -61,7 +62,7 @@ class _NotesTabContentState extends ConsumerState<NotesTabContent> {
                               'notes_no_results',
                               settings.appLanguage,
                             ),
-                      icon: Icons.note_outlined,
+                      icon: AppIcons.note,
                     );
                   }
 
@@ -104,8 +105,8 @@ class _NotesTabContentState extends ConsumerState<NotesTabContent> {
                             noteText: note.note,
                             marginBottom: index == filtered.length - 1 ? 0 : 8,
                             trailingAction: IconButton(
-                              icon: Icon(
-                                Icons.edit_outlined,
+                              icon: AppIcon(
+                                AppIcons.pencil,
                                 color: colorScheme.onSurfaceVariant,
                               ),
                               tooltip: AppLocalizations.getActionTooltip(

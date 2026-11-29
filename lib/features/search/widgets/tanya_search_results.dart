@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/providers/ai_search_provider.dart';
@@ -66,8 +67,8 @@ class _TanyaSearchResultsState extends State<TanyaSearchResults> {
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 24),
               child: Column(
               children: [
-                Icon(
-                  Icons.search_off,
+                AppIcon(
+                  AppIcons.searchOff,
                   size: 32,
                   color: colorScheme.onSurfaceVariant,
                 ),
@@ -153,10 +154,10 @@ class _TanyaSearchResultsState extends State<TanyaSearchResults> {
           contentPadding: const EdgeInsets.symmetric(horizontal: 16),
           horizontalTitleGap: 12,
           minLeadingWidth: 32,
-          leading: const AppBadge(icon: Icons.translate),
+          leading: const AppBadge(icon: AppIcons.translate),
           title: Text(label),
-          trailing: Icon(
-            Icons.chevron_right,
+          trailing: AppIcon(
+            AppIcons.chevronRight,
             size: 22,
             color: colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
           ),

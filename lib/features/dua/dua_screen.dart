@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:quran_offline/app/app_theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -625,8 +626,8 @@ class _AsmaListTile extends StatelessWidget {
                 ),
                 if (isFavorite) ...[
                   const SizedBox(width: 8),
-                  Icon(
-                    Icons.favorite,
+                  AppIcon(
+                    AppIcons.heartFilled,
                     size: 16,
                     color: colorScheme.primary,
                   ),
@@ -650,8 +651,8 @@ class _AsmaListTile extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 4),
-                Icon(
-                  Icons.chevron_right,
+                AppIcon(
+                  AppIcons.chevronRight,
                   size: 22,
                   color: colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
                 ),
@@ -1157,8 +1158,8 @@ class _ExploreTabScrollViewState extends State<_ExploreTabScrollView> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
-                            Icons.expand_more,
+                          AppIcon(
+                            AppIcons.chevronDown,
                             size: 18,
                             color: colorScheme.onTint,
                           ),

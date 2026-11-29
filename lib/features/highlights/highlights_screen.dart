@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/app/app_theme.dart';
@@ -80,7 +81,7 @@ class _HighlightsScreenState extends ConsumerState<HighlightsScreen> {
                   ),
                 ),
                 IconButton(
-                  icon: Icon(Icons.info_outline, size: 20, color: colorScheme.onSurfaceVariant),
+                  icon: AppIcon(AppIcons.info, size: 20, color: colorScheme.onSurfaceVariant),
                   tooltip: AppLocalizations.getActionTooltip(
                     'highlight_color_guide',
                     settings.appLanguage,
@@ -124,7 +125,7 @@ class _HighlightsScreenState extends ConsumerState<HighlightsScreen> {
                               'highlights_no_results',
                               settings.appLanguage,
                             ),
-                      icon: Icons.format_color_fill_outlined,
+                      icon: AppIcons.highlight,
                     );
                   }
 
@@ -170,8 +171,8 @@ class _HighlightsScreenState extends ConsumerState<HighlightsScreen> {
                             marginBottom: index == filtered.length - 1 ? 0 : 8,
                             showChevron: false,
                             trailingAction: IconButton(
-                              icon: Icon(
-                                Icons.edit_outlined,
+                              icon: AppIcon(
+                                AppIcons.pencil,
                                 color: colorScheme.onSurfaceVariant,
                               ),
                               tooltip: AppLocalizations.getActionTooltip(
@@ -232,7 +233,7 @@ class _HighlightsScreenState extends ConsumerState<HighlightsScreen> {
     bool isSelected,
     VoidCallback onTap,
   ) {
-    IconData? icon;
+    AppIconData? icon;
     if (color != null) {
       icon = getHighlightIcon(color.toARGB32());
     }
@@ -273,8 +274,8 @@ class _HighlightsScreenState extends ConsumerState<HighlightsScreen> {
                   color: color,
                   borderRadius: BorderRadius.circular(6),
                 ),
-                child: Icon(
-                  icon,
+                child: AppIcon(
+                  icon!,
                   size: 12,
                   color: _getContrastColor(color),
                 ),
@@ -355,7 +356,7 @@ class _HighlightsScreenState extends ConsumerState<HighlightsScreen> {
     String name,
     String description,
     Color color,
-    IconData icon,
+    AppIconData icon,
   ) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
@@ -368,7 +369,7 @@ class _HighlightsScreenState extends ConsumerState<HighlightsScreen> {
               color: color,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(
+            child: AppIcon(
               icon,
               size: 18,
               color: _getContrastColor(color),

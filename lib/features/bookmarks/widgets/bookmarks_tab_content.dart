@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/app/app_theme.dart';
@@ -114,7 +115,7 @@ class _BookmarksTabContentState extends ConsumerState<BookmarksTabContent> {
                 child: Row(
                   children: [
                     IconButton(
-                      icon: const Icon(Icons.close),
+                      icon: const AppIcon(AppIcons.close),
                       onPressed: _clearSelection,
                       tooltip: AppLocalizations.getActionTooltip(
                         'cancel_selection',
@@ -131,7 +132,7 @@ class _BookmarksTabContentState extends ConsumerState<BookmarksTabContent> {
                       ),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.select_all),
+                      icon: const AppIcon(AppIcons.checkCircle),
                       tooltip: AppLocalizations.getActionTooltip(
                         'select_all',
                         appLanguage,
@@ -142,7 +143,7 @@ class _BookmarksTabContentState extends ConsumerState<BookmarksTabContent> {
                       },
                     ),
                     IconButton(
-                      icon: const Icon(Icons.delete_outline),
+                      icon: const AppIcon(AppIcons.trash),
                       tooltip: AppLocalizations.getActionTooltip(
                         'delete_selected',
                         appLanguage,
@@ -192,7 +193,7 @@ class _BookmarksTabContentState extends ConsumerState<BookmarksTabContent> {
                         'bookmarks_empty',
                         settings.appLanguage,
                       ),
-                      icon: Icons.bookmark_outline,
+                      icon: AppIcons.bookmark,
                     );
                   }
 
@@ -271,8 +272,8 @@ class _BookmarksTabContentState extends ConsumerState<BookmarksTabContent> {
                                   trailingAction: _selectionMode
                                       ? null
                                       : IconButton(
-                                          icon: Icon(
-                                            Icons.delete_outline,
+                                          icon: AppIcon(
+                                            AppIcons.trash,
                                             color: colorScheme.onSurfaceVariant,
                                           ),
                                           tooltip:

@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:quran_offline/app/app_theme.dart';
 import 'package:quran_offline/core/explore/favorite_display.dart';
@@ -105,8 +106,8 @@ class FavoriteItemCard extends StatelessWidget {
                         maximumSize: const Size(44, 44),
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
-                      icon: Icon(
-                        Icons.favorite,
+                      icon: AppIcon(
+                        AppIcons.heartFilled,
                         size: 22,
                         color: colorScheme.primary,
                       ),
@@ -151,14 +152,14 @@ class _KindTile extends StatelessWidget {
                 fit: BoxFit.contain,
                 color: foreground,
                 colorBlendMode: BlendMode.srcIn,
-                errorBuilder: (_, __, ___) => Icon(
+                errorBuilder: (_, __, ___) => AppIcon(
                   ExploreIcons.hubSection(section),
                   size: 22,
                   color: foreground,
                 ),
               ),
             )
-          : Icon(
+          : AppIcon(
               ExploreIcons.hubSection(section),
               size: 22,
               color: foreground,

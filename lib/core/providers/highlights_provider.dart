@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/database/database.dart';
@@ -36,29 +37,29 @@ final highlightColors = [
 ];
 
 // Get icon for highlight color
-IconData getHighlightIcon(int colorValue) {
+AppIconData getHighlightIcon(int colorValue) {
   final normalized = normalizeHighlightColor(colorValue);
   final color = Color(normalized);
   if (isHighlightYellow(normalized)) {
-    return Icons.star;
+    return AppIcons.star;
   } else if (color == Colors.orange || color.value == Colors.orange.toARGB32()) {
-    return Icons.local_fire_department;
+    return AppIcons.flame;
   } else if (color == Colors.pink || color.value == Colors.pink.toARGB32()) {
-    return Icons.favorite;
+    return AppIcons.heartFilled;
   } else if (color == Colors.red || color.value == Colors.red.toARGB32()) {
-    return Icons.priority_high;
+    return AppIcons.exclamation;
   } else if (color == Colors.purple || color.value == Colors.purple.toARGB32()) {
-    return Icons.bookmark;
+    return AppIcons.bookmarkFilled;
   } else if (color == Colors.blue || color.value == Colors.blue.toARGB32()) {
-    return Icons.info;
+    return AppIcons.info;
   } else if (color == Colors.cyan || color.value == Colors.cyan.toARGB32()) {
-    return Icons.water_drop;
+    return AppIcons.drop;
   } else if (color == Colors.green || color.value == Colors.green.toARGB32()) {
-    return Icons.check_circle;
+    return AppIcons.checkCircle;
   } else if (color == Colors.teal || color.value == Colors.teal.toARGB32()) {
-    return Icons.eco;
+    return AppIcons.leaf;
   }
-  return Icons.format_color_fill;
+  return AppIcons.highlight;
 }
 
 final highlightsProvider = FutureProvider<List<Highlight>>((ref) async {

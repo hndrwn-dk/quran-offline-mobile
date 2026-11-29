@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:quran_offline/app/app_theme.dart';
 import 'package:quran_offline/features/home/widgets/home_backdrop.dart';
@@ -129,7 +130,7 @@ class AppBadge extends StatelessWidget {
     this.foreground,
   }) : assert(icon != null || label != null);
 
-  final IconData? icon;
+  final AppIconData? icon;
   final String? label;
   final double size;
   final Color? background;
@@ -149,7 +150,7 @@ class AppBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(size * 0.3),
       ),
       child: icon != null
-          ? Icon(icon, size: size * 0.55, color: fg)
+          ? AppIcon(icon!, size: size * 0.55, color: fg)
           : Text(
               label!,
               maxLines: 1,

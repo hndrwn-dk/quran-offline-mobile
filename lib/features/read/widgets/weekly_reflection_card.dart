@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/app/app_theme.dart';
@@ -57,8 +58,8 @@ class WeeklyReflectionCard extends ConsumerWidget {
                     children: [
                       Row(
                         children: [
-                          Icon(
-                            Icons.auto_stories_outlined,
+                          AppIcon(
+                            AppIcons.book,
                             size: 18,
                             color: forHome
                                 ? colorScheme.primary
@@ -182,7 +183,7 @@ class WeeklyReflectionCard extends ConsumerWidget {
                                       ?.copyWith(fontWeight: FontWeight.w600),
                                 ),
                                 const SizedBox(width: 4),
-                                const Icon(Icons.arrow_forward, size: 16),
+                                const AppIcon(AppIcons.arrowForward, size: 16),
                               ],
                             ),
                           ),

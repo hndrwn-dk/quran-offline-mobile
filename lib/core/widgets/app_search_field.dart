@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:quran_offline/app/app_theme.dart';
 
@@ -115,8 +116,8 @@ class _AppSearchFieldState extends State<AppSearchField> {
               ),
               if (hasText)
                 IconButton(
-                  icon: Icon(
-                    Icons.close,
+                  icon: AppIcon(
+                    AppIcons.close,
                     size: 20,
                     color: colorScheme.onSurfaceVariant,
                   ),
@@ -134,8 +135,8 @@ class _AppSearchFieldState extends State<AppSearchField> {
                     child: SizedBox(
                       width: 36,
                       height: 36,
-                      child: Icon(
-                        Icons.search,
+                      child: AppIcon(
+                        AppIcons.search,
                         size: 20,
                         color: colorScheme.surface,
                       ),

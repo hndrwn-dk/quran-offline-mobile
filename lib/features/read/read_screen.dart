@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/audio/playback_actions.dart';
@@ -171,7 +172,7 @@ class _ReadSearchButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       key: const Key('read_search_button'),
-      icon: const Icon(Icons.search),
+      icon: const AppIcon(AppIcons.search),
       iconSize: 22,
       constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
       onPressed: () {

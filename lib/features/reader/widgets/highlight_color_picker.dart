@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:quran_offline/features/reader/widgets/reader_app_bar.dart';
 import 'package:quran_offline/app/app_theme.dart';
@@ -77,7 +78,7 @@ class HighlightColorPicker extends ConsumerWidget {
                                 ),
                               ),
                             ),
-                          Icon(
+                          AppIcon(
                             icon,
                             color: _getContrastColor(color),
                             size: 24,
@@ -93,8 +94,8 @@ class HighlightColorPicker extends ConsumerWidget {
                                   color: colorScheme.primary,
                                   shape: BoxShape.circle,
                                 ),
-                                child: Icon(
-                                  Icons.check,
+                                child: AppIcon(
+                                  AppIcons.check,
                                   color: colorScheme.onPrimary,
                                   size: 12,
                                 ),
@@ -131,7 +132,7 @@ class HighlightColorPicker extends ConsumerWidget {
                   Navigator.of(context).pop();
                 }
               },
-              icon: const Icon(Icons.remove_circle_outline, size: 20),
+              icon: const AppIcon(AppIcons.minus, size: 20),
               label: Text(AppLocalizations.getSettingsText('remove_highlight', appLanguage)),
               style: TextButton.styleFrom(
                 foregroundColor: colorScheme.error,

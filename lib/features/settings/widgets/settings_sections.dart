@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/app/app_theme.dart';
@@ -39,11 +40,11 @@ String settingsThemeModeName(ThemeMode mode, String language) {
   };
 }
 
-IconData settingsThemeModeIcon(ThemeMode mode) {
+AppIconData settingsThemeModeIcon(ThemeMode mode) {
   return switch (mode) {
-    ThemeMode.light => Icons.light_mode,
-    ThemeMode.dark => Icons.dark_mode,
-    ThemeMode.system => Icons.brightness_auto,
+    ThemeMode.light => AppIcons.sun,
+    ThemeMode.dark => AppIcons.moon,
+    ThemeMode.system => AppIcons.themeAuto,
   };
 }
 
@@ -114,7 +115,7 @@ class SettingsSectionCard extends StatelessWidget {
 class SettingsRowBadge extends StatelessWidget {
   const SettingsRowBadge(this.icon, {super.key});
 
-  final IconData icon;
+  final AppIconData icon;
 
   @override
   Widget build(BuildContext context) => AppBadge(icon: icon, size: 38);
@@ -155,7 +156,7 @@ class SettingsQuranSection extends ConsumerWidget {
         Theme(
           data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
           child: ExpansionTile(
-            leading: const SettingsRowBadge(Icons.language),
+            leading: const SettingsRowBadge(AppIcons.language),
             title: _rowTitle(context, AppLocalizations.getSettingsText('language_title', appLanguage)),
             subtitle: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -180,8 +181,8 @@ class SettingsQuranSection extends ConsumerWidget {
                 _ => 'language_indonesian_desc',
               };
               return ListTile(
-                leading: Icon(
-                  Icons.translate,
+                leading: AppIcon(
+                  AppIcons.translate,
                   color: settings.language == lang
                       ? colorScheme.primary
                       : colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
@@ -213,7 +214,7 @@ class SettingsQuranSection extends ConsumerWidget {
           ),
         ),
         ListTile(
-          leading: const SettingsRowBadge(Icons.text_fields),
+          leading: const SettingsRowBadge(AppIcons.transliteration),
           title: _rowTitle(
             context,
             AppLocalizations.getSettingsText('show_transliteration_title', appLanguage),
@@ -230,7 +231,7 @@ class SettingsQuranSection extends ConsumerWidget {
           ),
         ),
         ListTile(
-          leading: const SettingsRowBadge(Icons.translate),
+          leading: const SettingsRowBadge(AppIcons.translate),
           title: _rowTitle(
             context,
             AppLocalizations.getSettingsText('show_translation_title', appLanguage),
@@ -247,7 +248,7 @@ class SettingsQuranSection extends ConsumerWidget {
           ),
         ),
         ListTile(
-          leading: const SettingsRowBadge(Icons.menu_book_outlined),
+          leading: const SettingsRowBadge(AppIcons.book),
           title: _rowTitle(context, AppLocalizations.getSettingsText('show_tafsir_title', appLanguage)),
           subtitle: Text(
             AppLocalizations.getSettingsText('show_tafsir_subtitle', appLanguage),
@@ -263,7 +264,7 @@ class SettingsQuranSection extends ConsumerWidget {
         // Also in the Mushaf text settings (framed); phones only have it here.
         ListTile(
           titleAlignment: ListTileTitleAlignment.top,
-          leading: const SettingsRowBadge(Icons.auto_stories),
+          leading: const SettingsRowBadge(AppIcons.book),
           title: _rowTitle(context, AppLocalizations.getSettingsText('page_turn_title', appLanguage)),
           subtitle: Padding(
             padding: const EdgeInsets.only(top: 4),
@@ -308,7 +309,7 @@ class SettingsRecitationSection extends ConsumerWidget {
         Theme(
           data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
           child: ExpansionTile(
-            leading: const SettingsRowBadge(Icons.headphones),
+            leading: const SettingsRowBadge(AppIcons.headphones),
             title: _rowTitle(context, AppLocalizations.getRecitationText('reciter', appLanguage)),
             subtitle: Text(
               selected.name,
@@ -342,7 +343,7 @@ class SettingsRecitationSection extends ConsumerWidget {
                 .where((k) => k.startsWith('${reciter.id}:'))
                 .length;
             return ListTile(
-              leading: const SettingsRowBadge(Icons.download_for_offline_outlined),
+              leading: const SettingsRowBadge(AppIcons.download),
               title: _rowTitle(
                 context,
                 AppLocalizations.getRecitationText('save_recitation_audio', appLanguage),
@@ -358,7 +359,7 @@ class SettingsRecitationSection extends ConsumerWidget {
                       ),
                 style: _rowSubtitleStyle(context),
               ),
-              trailing: const Icon(Icons.chevron_right),
+              trailing: const AppIcon(AppIcons.chevronRight),
               onTap: () {
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
@@ -389,7 +390,7 @@ class SettingsAppSection extends ConsumerWidget {
         Theme(
           data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
           child: ExpansionTile(
-            leading: const SettingsRowBadge(Icons.palette),
+            leading: const SettingsRowBadge(AppIcons.palette),
             title: _rowTitle(context, AppLocalizations.getSettingsText('theme_title', appLanguage)),
             subtitle: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -409,7 +410,7 @@ class SettingsAppSection extends ConsumerWidget {
                 ThemeMode.dark => 'theme_dark_desc',
               };
               return ListTile(
-                leading: Icon(
+                leading: AppIcon(
                   settingsThemeModeIcon(mode),
                   color: settings.themeMode == mode
                       ? colorScheme.primary
@@ -485,7 +486,7 @@ class SettingsRemindersSection extends ConsumerWidget {
       title: AppLocalizations.getSettingsText('reminders_header', appLanguage),
       children: [
         SwitchListTile(
-          secondary: const SettingsRowBadge(Icons.notifications_outlined),
+          secondary: const SettingsRowBadge(AppIcons.bell),
           title: _rowTitle(context, AppLocalizations.getSettingsText('weekly_reminder_title', appLanguage)),
           subtitle: Text(
             AppLocalizations.getSettingsText('weekly_reminder_subtitle', appLanguage),
@@ -511,7 +512,7 @@ class SettingsRemindersSection extends ConsumerWidget {
         ),
         if (settings.weeklyReminderEnabled)
           ListTile(
-            leading: const SettingsRowBadge(Icons.schedule),
+            leading: const SettingsRowBadge(AppIcons.clock),
             title: _rowTitle(context, AppLocalizations.getSettingsText('weekly_reminder_time_title', appLanguage)),
             subtitle: Text(
               AppLocalizations.getSettingsText('weekly_reminder_time_hint', appLanguage),
@@ -624,14 +625,14 @@ class SettingsAboutAppSection extends ConsumerWidget {
       title: AppLocalizations.getSettingsText('about_app_section', appLanguage),
       children: [
         ListTile(
-          leading: const SettingsRowBadge(Icons.star_outline),
+          leading: const SettingsRowBadge(AppIcons.star),
           title: _rowTitle(context, AppLocalizations.getSettingsText('rate_app_title', appLanguage)),
           subtitle: Text(AppLocalizations.getSettingsText('rate_app_subtitle', appLanguage), style: _rowSubtitleStyle(context)),
-          trailing: const Icon(Icons.open_in_new, size: 18),
+          trailing: const AppIcon(AppIcons.external, size: 18),
           onTap: SettingsLinkActions.openRateAppInStore,
         ),
         ListTile(
-          leading: const SettingsRowBadge(Icons.share_outlined),
+          leading: const SettingsRowBadge(AppIcons.share),
           title: _rowTitle(context, AppLocalizations.getSettingsText('share_app_title', appLanguage)),
           subtitle: Text(AppLocalizations.getSettingsText('share_app_subtitle', appLanguage), style: _rowSubtitleStyle(context)),
           onTap: () => SettingsLinkActions.shareApp(appLanguage),
@@ -652,7 +653,7 @@ class SettingsAboutSupportSection extends ConsumerWidget {
       title: AppLocalizations.getSettingsText('about_support_section', appLanguage),
       children: [
         ListTile(
-          leading: const SettingsRowBadge(Icons.volunteer_activism_outlined),
+          leading: const SettingsRowBadge(AppIcons.heart),
           title: _rowTitle(context, AppLocalizations.supportSettingsTitle(appLanguage)),
           subtitle: Text(AppLocalizations.supportSettingsSubtitle(appLanguage), style: _rowSubtitleStyle(context)),
           onTap: () => showSupportSheet(context),
@@ -673,17 +674,17 @@ class SettingsAboutLegalSection extends ConsumerWidget {
       title: AppLocalizations.getSettingsText('about_legal_section', appLanguage),
       children: [
         ListTile(
-          leading: const SettingsRowBadge(Icons.privacy_tip),
+          leading: const SettingsRowBadge(AppIcons.shield),
           title: _rowTitle(context, AppLocalizations.getSettingsText('privacy_title', appLanguage)),
           subtitle: Text(AppLocalizations.getSettingsText('privacy_subtitle', appLanguage), style: _rowSubtitleStyle(context)),
-          trailing: const Icon(Icons.open_in_new, size: 18),
+          trailing: const AppIcon(AppIcons.external, size: 18),
           onTap: () => SettingsLinkActions.openPrivacy(context),
         ),
         ListTile(
-          leading: const SettingsRowBadge(Icons.description),
+          leading: const SettingsRowBadge(AppIcons.document),
           title: _rowTitle(context, AppLocalizations.getSettingsText('terms_title', appLanguage)),
           subtitle: Text(AppLocalizations.getSettingsText('terms_subtitle', appLanguage), style: _rowSubtitleStyle(context)),
-          trailing: const Icon(Icons.open_in_new, size: 18),
+          trailing: const AppIcon(AppIcons.external, size: 18),
           onTap: () => SettingsLinkActions.openTerms(context),
         ),
         AboutDataSourcesTile(appLanguage: appLanguage),
@@ -703,7 +704,7 @@ class SettingsAboutFeedbackSection extends ConsumerWidget {
       title: AppLocalizations.getSettingsText('about_feedback_section', appLanguage),
       children: [
         ListTile(
-          leading: const SettingsRowBadge(Icons.bug_report),
+          leading: const SettingsRowBadge(AppIcons.flag),
           title: _rowTitle(
             context,
             AppLocalizations.getSettingsText('report_bug_title', appLanguage),

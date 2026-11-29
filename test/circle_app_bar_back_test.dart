@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quran_offline/features/home/widgets/home_cta_buttons.dart';
 import 'package:quran_offline/features/settings/widgets/settings_menu_app_bar.dart';
+import 'package:quran_offline/core/widgets/app_icons.dart';
+import 'helpers/app_icon_finder.dart';
 
 void main() {
   testWidgets('pushed screen back uses the Beranda circle arrow', (tester) async {
@@ -33,7 +35,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(BackButton), findsNothing);
-    expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
+    expect(findAppIcon(AppIcons.arrowBack), findsOneWidget);
     expect(find.byType(HomeCircleArrowButton), findsOneWidget);
   });
 
@@ -74,7 +76,7 @@ void main() {
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
 
-    final icon = tester.widget<Icon>(find.byIcon(Icons.arrow_back_rounded));
+    final icon = tester.widget<AppIcon>(findAppIcon(AppIcons.arrowBack));
     expect(icon.color, scheme.primary);
   });
 }

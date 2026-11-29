@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 
 /// Onboarding-style circular arrow — icon only, no label.
@@ -9,7 +10,7 @@ class HomeCircleArrowButton extends StatelessWidget {
     this.semanticsLabel,
     /// Frosted circle on soft gradient cards (e.g. Lanjutkan baca).
     this.onTintedCard = false,
-    this.icon = Icons.arrow_forward_rounded,
+    this.icon = AppIcons.arrowForward,
   });
 
   /// AppBar back that matches the Beranda card arrow, including dark theme.
@@ -20,7 +21,7 @@ class HomeCircleArrowButton extends StatelessWidget {
       child: Align(
         alignment: Alignment.centerLeft,
         child: HomeCircleArrowButton(
-          icon: Icons.arrow_back_rounded,
+          icon: AppIcons.arrowBack,
           onTintedCard: true,
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () => Navigator.maybePop(context),
@@ -33,7 +34,7 @@ class HomeCircleArrowButton extends StatelessWidget {
   final String? tooltip;
   final String? semanticsLabel;
   final bool onTintedCard;
-  final IconData icon;
+  final AppIconData icon;
 
   @override
   Widget build(BuildContext context) {
@@ -80,7 +81,7 @@ class HomeCircleArrowButton extends StatelessWidget {
           decoration: decoration,
           child: Padding(
             padding: const EdgeInsets.all(10),
-            child: Icon(icon, size: 18, color: iconColor),
+            child: AppIcon(icon, size: 18, color: iconColor),
           ),
         ),
       ),
@@ -130,8 +131,8 @@ class HomeArrowCta extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 10),
           child: Row(
             children: [
-              Icon(
-                Icons.arrow_forward_rounded,
+              AppIcon(
+                AppIcons.arrowForward,
                 size: 18,
                 color: colorScheme.primary,
               ),
