@@ -923,7 +923,9 @@ class _MushafFramedBody extends ConsumerWidget {
           // Dismissed banners render nothing; their spacing goes with them,
           // so no empty strip sits between the AppBar and the sheets.
           _CollapsingPadding(
-            padding: EdgeInsets.only(top: bannerTop, bottom: bannerGap),
+            // Same 16dp side inset as the phone page; only the top/bottom
+            // gaps count toward the page height, so the sheets keep their size.
+            padding: EdgeInsets.fromLTRB(16, bannerTop, 16, bannerGap),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
