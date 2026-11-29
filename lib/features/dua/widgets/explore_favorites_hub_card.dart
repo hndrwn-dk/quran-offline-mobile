@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:quran_offline/app/app_theme.dart';
 
@@ -43,8 +44,8 @@ class ExploreFavoritesHubCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   alignment: Alignment.center,
-                  child: Icon(
-                    Icons.favorite_border,
+                  child: AppIcon(
+                    AppIcons.heart,
                     color: onPrimary,
                     size: 22,
                   ),
@@ -103,7 +104,7 @@ class ExploreFavoritesHubCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                Icon(Icons.chevron_right, color: onPrimary, size: 22),
+                AppIcon(AppIcons.chevronRight, color: onPrimary, size: 22),
               ],
             ),
           ),

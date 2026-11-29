@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -361,7 +362,7 @@ class ExploreDetailSheet extends ConsumerWidget {
                           .titleMedium
                           ?.copyWith(fontSize: 17, fontWeight: FontWeight.w600),
                     ),
-                    icon: const Icon(Icons.menu_book_outlined),
+                    icon: const AppIcon(AppIcons.book),
                     label: Text(AppLocalizations.getDuaOpenInReader(lang)),
                   ),
                 ),
@@ -786,8 +787,8 @@ class _FavoriteButton extends ConsumerWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                marked ? Icons.favorite : Icons.favorite_border,
+              AppIcon(
+                marked ? AppIcons.heartFilled : AppIcons.heart,
                 size: 18,
                 color: pillForeground,
               ),

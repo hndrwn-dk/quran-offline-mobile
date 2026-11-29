@@ -14,6 +14,8 @@ import 'package:quran_offline/core/utils/app_localizations.dart';
 import 'package:quran_offline/features/dua/open_explore_favorite.dart';
 import 'package:quran_offline/features/dua/widgets/arabic_snippet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:quran_offline/core/widgets/app_icons.dart';
+import 'helpers/app_icon_finder.dart';
 
 LocalizedText _text(String value) {
   return LocalizedText(id: value, en: value, zh: value, ja: value);
@@ -122,7 +124,7 @@ void main() {
       lessThan(tester.getTopLeft(find.text('Doa lama')).dy),
     );
 
-    await tester.tap(find.byIcon(Icons.favorite).first);
+    await tester.tap(findAppIcon(AppIcons.heartFilled).first);
     await tester.pumpAndSettle();
     expect(find.text('Doa baru'), findsNothing);
 

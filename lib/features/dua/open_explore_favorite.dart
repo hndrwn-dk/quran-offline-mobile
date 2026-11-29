@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/app/app_theme.dart';
@@ -191,7 +192,7 @@ class _ExploreFavoritesPageState extends ConsumerState<ExploreFavoritesPage> {
           IconButton(
             tooltip: AppLocalizations.getExploreFavoritesSearchHint(lang),
             onPressed: () => setState(() => _searchOpen = !_searchOpen),
-            icon: const Icon(Icons.search),
+            icon: const AppIcon(AppIcons.search),
           ),
       ],
       body: displays.isEmpty
@@ -222,7 +223,7 @@ class _ExploreFavoritesPageState extends ConsumerState<ExploreFavoritesPage> {
                   dismissKey: ValueKey(display.favorite.key),
                   backgroundLabel:
                       AppLocalizations.getExploreFavoritesSwipeDelete(lang),
-                  backgroundIcon: Icons.heart_broken_outlined,
+                  backgroundIcon: AppIcons.heart,
                   onDismissed: () => _remove(display.favorite, lang),
                   child: FavoriteItemCard(
                     display: display,
@@ -354,8 +355,8 @@ class _FavoritesEmpty extends ConsumerWidget {
                 shape: BoxShape.circle,
               ),
               alignment: Alignment.center,
-              child: Icon(
-                Icons.favorite_border,
+              child: AppIcon(
+                AppIcons.heart,
                 size: 36,
                 color: colorScheme.onTint,
               ),

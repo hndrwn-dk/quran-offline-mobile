@@ -20,6 +20,7 @@ import 'package:quran_offline/core/utils/app_localizations.dart';
 import 'package:quran_offline/core/utils/translation_cleaner.dart';
 import 'package:quran_offline/core/widgets/explore_detail_sheet.dart';
 import 'package:quran_offline/features/reader/open_reader_screen.dart';
+import 'package:quran_offline/core/widgets/app_icons.dart';
 
 bool aiSearchShowsKurasiBadge(String type) =>
     type == 'science' || type == 'theme';
@@ -389,8 +390,8 @@ class AiResultCard extends StatelessWidget {
           ],
         ),
         isThreeLine: true,
-        trailing: Icon(
-          Icons.chevron_right,
+        trailing: AppIcon(
+          AppIcons.chevronRight,
           size: 22,
           color: colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
         ),
