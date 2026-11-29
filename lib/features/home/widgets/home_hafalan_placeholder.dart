@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/providers/settings_provider.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
+import 'package:quran_offline/core/widgets/app_icons.dart';
 
 class HomeHafalanPlaceholder extends ConsumerWidget {
   const HomeHafalanPlaceholder({super.key});
@@ -33,8 +34,8 @@ class HomeHafalanPlaceholder extends ConsumerWidget {
                 shape: BoxShape.circle,
               ),
               alignment: Alignment.center,
-              child: Icon(
-                Icons.school_outlined,
+              child: AppIcon(
+                AppIcons.graduation,
                 color: colorScheme.primary,
                 size: 22,
               ),

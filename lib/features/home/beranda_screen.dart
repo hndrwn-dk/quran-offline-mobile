@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/providers/settings_provider.dart';
@@ -106,7 +107,7 @@ class _BerandaScreenState extends ConsumerState<BerandaScreen> {
         flexibleSpace: HomeBackdrop.cornerArcFlexibleSpace(colorScheme),
         leadingWidth: 48,
         leading: IconButton(
-          icon: const Icon(Icons.menu),
+          icon: const AppIcon(AppIcons.menu),
           iconSize: 22,
           tooltip:
               AppLocalizations.getSettingsText('about_header', appLanguage),
@@ -125,7 +126,7 @@ class _BerandaScreenState extends ConsumerState<BerandaScreen> {
             onPressed: () => showSupportSheet(context),
           ),
           IconButton(
-            icon: const Icon(Icons.settings_outlined),
+            icon: const AppIcon(AppIcons.settings),
             iconSize: 22,
             tooltip:
                 AppLocalizations.getSettingsText('settings_title', appLanguage),

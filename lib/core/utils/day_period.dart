@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:quran_offline/core/widgets/app_icons.dart';
 
 enum HomeDayPeriod {
   morning,
@@ -15,12 +16,12 @@ HomeDayPeriod homeDayPeriodFromTime(DateTime time) {
   return HomeDayPeriod.night;
 }
 
-IconData homeDayPeriodIcon(HomeDayPeriod period) {
+AppIconData homeDayPeriodIcon(HomeDayPeriod period) {
   return switch (period) {
-    HomeDayPeriod.morning => Icons.wb_twilight_rounded,
-    HomeDayPeriod.afternoon => Icons.wb_sunny_rounded,
-    HomeDayPeriod.evening => Icons.wb_cloudy_rounded,
-    HomeDayPeriod.night => Icons.nights_stay_rounded,
+    HomeDayPeriod.morning => AppIcons.sunset,
+    HomeDayPeriod.afternoon => AppIcons.sun,
+    HomeDayPeriod.evening => AppIcons.cloud,
+    HomeDayPeriod.night => AppIcons.moon,
   };
 }
 

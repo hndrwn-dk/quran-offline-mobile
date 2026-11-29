@@ -6,6 +6,7 @@ import 'package:quran_offline/core/providers/settings_provider.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
 import 'package:quran_offline/features/home/home_search_suggestions.dart';
 import 'package:quran_offline/features/home/widgets/home_section_link.dart';
+import 'package:quran_offline/core/widgets/app_icons.dart';
 
 /// Inline search entry + reviewed suggestion chips below the Continue card.
 class HomeSearchSection extends ConsumerWidget {
@@ -47,8 +48,8 @@ class HomeSearchSection extends ConsumerWidget {
               hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color: colorScheme.onSurfaceVariant,
                   ),
-              prefixIcon: Icon(
-                Icons.search,
+              prefixIcon: AppIcon(
+                AppIcons.search,
                 size: 22,
                 color: colorScheme.onSurfaceVariant,
               ),

@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 
 /// Support mark on a primary container circle. Theme tokens only.
@@ -32,8 +33,8 @@ class SupportHeartMark extends StatelessWidget {
           shape: BoxShape.circle,
         ),
         child: Center(
-          child: Icon(
-            Icons.volunteer_activism_rounded,
+          child: AppIcon(
+            AppIcons.heart,
             size: iconSize,
             color: colorScheme.primary,
           ),

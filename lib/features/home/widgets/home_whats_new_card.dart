@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/app/app_theme.dart';
@@ -46,8 +47,8 @@ class HomeWhatsNewCard extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  Icon(
-                    Icons.auto_awesome_outlined,
+                  AppIcon(
+                    AppIcons.sparkle,
                     size: 18,
                     color: colorScheme.primary,
                   ),
@@ -63,7 +64,7 @@ class HomeWhatsNewCard extends ConsumerWidget {
                   ),
                   IconButton(
                     key: const Key('home_whats_new_close'),
-                    icon: const Icon(Icons.close),
+                    icon: const AppIcon(AppIcons.close),
                     iconSize: 20,
                     color: colorScheme.onSurfaceVariant,
                     tooltip: closeLabel,
