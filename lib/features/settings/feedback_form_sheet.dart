@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/app/app_theme.dart';
@@ -207,7 +208,7 @@ class _FeedbackFormSheetState extends ConsumerState<FeedbackFormSheet> {
                     onPressed: _submitting
                         ? null
                         : () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close),
+                    icon: const AppIcon(AppIcons.close),
                   ),
                   Expanded(
                     child: Text(

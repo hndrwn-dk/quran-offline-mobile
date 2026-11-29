@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -252,8 +253,8 @@ class _LanguageSelectionScreenState extends ConsumerState<LanguageSelectionScree
       height: size,
       fit: BoxFit.contain,
       cacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).ceil(),
-      errorBuilder: (_, __, ___) => Icon(
-        Icons.menu_book_rounded,
+      errorBuilder: (_, __, ___) => AppIcon(
+        AppIcons.book,
         size: 48,
         color: colorScheme.primary,
       ),
@@ -315,8 +316,8 @@ class _LanguageTile extends StatelessWidget {
                   color: colorScheme.tint,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  Icons.arrow_forward_rounded,
+                child: AppIcon(
+                  AppIcons.arrowForward,
                   size: 18,
                   color: colorScheme.onTint,
                 ),
