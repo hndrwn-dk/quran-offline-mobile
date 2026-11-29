@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:quran_offline/features/reader/widgets/reader_app_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -66,22 +67,22 @@ class ReaderBismillahBlock extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
+                AppIcon(
                   isReciting
                       ? (isPlayingThis
-                          ? Icons.graphic_eq
-                          : Icons.volume_up_outlined)
-                      : Icons.volume_up_outlined,
+                          ? AppIcons.audioWave
+                          : AppIcons.audioWave)
+                      : AppIcons.audioWave,
                   size: 16,
                   color: isReciting
                       ? readerOnTint(colorScheme)
                       : Colors.transparent,
                 ),
                 IconButton(
-                  icon: Icon(
+                  icon: AppIcon(
                     isPlayingThis
-                        ? Icons.pause_circle_outline
-                        : Icons.play_circle_outline,
+                        ? AppIcons.pause
+                        : AppIcons.play,
                     size: 20,
                   ),
                   color: isReciting

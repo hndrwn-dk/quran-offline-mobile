@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:quran_offline/app/app_theme.dart';
 
@@ -13,7 +14,7 @@ class ReaderBackButton extends StatelessWidget {
     super.key,
     this.onFallback,
     this.tooltip,
-    this.icon = Icons.arrow_back_rounded,
+    this.icon = AppIcons.arrowBack,
     this.minimumSize = kMinInteractiveDimension,
   });
 
@@ -21,7 +22,7 @@ class ReaderBackButton extends StatelessWidget {
   final VoidCallback? onFallback;
 
   final String? tooltip;
-  final IconData icon;
+  final AppIconData icon;
   final double minimumSize;
 
   /// Standard `AppBar.leading` slot with a small inset.
@@ -78,7 +79,7 @@ class ReaderBackButton extends StatelessWidget {
                   decoration: decoration,
                   child: Padding(
                     padding: const EdgeInsets.all(9),
-                    child: Icon(icon, size: 18, color: colorScheme.primary),
+                    child: AppIcon(icon, size: 18, color: colorScheme.primary),
                   ),
                 ),
               ),

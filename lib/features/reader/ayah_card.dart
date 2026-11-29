@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/widgets/app_surface.dart';
@@ -167,8 +168,8 @@ class _AyahCardState extends ConsumerState<AyahCard> {
                     ),
                     if (isCurrentAyah) ...[
                       const SizedBox(width: 8),
-                      Icon(
-                        isPlayingThis ? Icons.graphic_eq : Icons.volume_up_outlined,
+                      AppIcon(
+                        AppIcons.audioWave,
                         size: 16,
                         color: playingAccent,
                       ),
@@ -181,8 +182,8 @@ class _AyahCardState extends ConsumerState<AyahCard> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     IconButton(
-                      icon: Icon(
-                        isPlayingThis ? Icons.pause_circle_outline : Icons.play_circle_outline,
+                      icon: AppIcon(
+                        isPlayingThis ? AppIcons.pause : AppIcons.play,
                         size: 20,
                       ),
                       color: isCurrentAyah
@@ -194,8 +195,8 @@ class _AyahCardState extends ConsumerState<AyahCard> {
                       onPressed: () => _togglePlay(audio),
                     ),
                     IconButton(
-                      icon: Icon(
-                        highlightColor != null ? Icons.format_color_fill : Icons.format_color_fill_outlined,
+                      icon: const AppIcon(
+                        AppIcons.highlight,
                         size: 20,
                       ),
                       color: displayHighlight != null
@@ -207,8 +208,8 @@ class _AyahCardState extends ConsumerState<AyahCard> {
                       onPressed: () => _showHighlightPicker(context),
                     ),
                     IconButton(
-                      icon: Icon(
-                        hasNote ? Icons.note : Icons.note_outlined,
+                      icon: const AppIcon(
+                        AppIcons.note,
                         size: 20,
                       ),
                       color: hasNote
@@ -220,7 +221,7 @@ class _AyahCardState extends ConsumerState<AyahCard> {
                       onPressed: () => _showNoteEditor(context, noteAsync.valueOrNull?.note),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.share_outlined, size: 20),
+                      icon: const AppIcon(AppIcons.share, size: 20),
                       color: colorScheme.onSurfaceVariant,
                       visualDensity: VisualDensity.compact,
                       padding: EdgeInsets.zero,
@@ -228,8 +229,8 @@ class _AyahCardState extends ConsumerState<AyahCard> {
                       onPressed: () => _shareAyah(context, settings),
                     ),
                     IconButton(
-                      icon: Icon(
-                        _isBookmarked ? Icons.bookmark : Icons.bookmark_outline,
+                      icon: AppIcon(
+                        _isBookmarked ? AppIcons.bookmarkFilled : AppIcons.bookmark,
                         size: 20,
                       ),
                       color: _isBookmarked
@@ -341,7 +342,12 @@ class _AyahCardState extends ConsumerState<AyahCard> {
               iconColor: Theme.of(context).colorScheme.primary,
               contentPadding: const EdgeInsets.symmetric(horizontal: 16),
               horizontalTitleGap: 14,
-              leading: Icon(highlightColor != null ? Icons.format_color_fill : Icons.format_color_fill_outlined),
+              leading: AppIcon(
+                AppIcons.highlight,
+                color: highlightColor != null
+                    ? highlightDisplayColor(highlightColor)
+                    : null,
+              ),
               title: Text(highlightColor != null ? 'Change highlight' : 'Highlight'),
               trailing: highlightDot == null
                   ? null
@@ -362,7 +368,7 @@ class _AyahCardState extends ConsumerState<AyahCard> {
               iconColor: Theme.of(context).colorScheme.primary,
               contentPadding: const EdgeInsets.symmetric(horizontal: 16),
               horizontalTitleGap: 14,
-              leading: Icon(hasNote ? Icons.note : Icons.note_outlined),
+              leading: const AppIcon(AppIcons.note),
               title: Text(hasNote ? 'Edit note' : 'Add note'),
               onTap: () {
                 Navigator.pop(context);
@@ -374,7 +380,7 @@ class _AyahCardState extends ConsumerState<AyahCard> {
               iconColor: Theme.of(context).colorScheme.primary,
               contentPadding: const EdgeInsets.symmetric(horizontal: 16),
               horizontalTitleGap: 14,
-              leading: const Icon(Icons.share),
+              leading: const AppIcon(AppIcons.share),
               title: Text(AppLocalizations.getShareAction(settings.appLanguage)),
               onTap: () {
                 Navigator.pop(context);
@@ -385,7 +391,7 @@ class _AyahCardState extends ConsumerState<AyahCard> {
               iconColor: Theme.of(context).colorScheme.primary,
               contentPadding: const EdgeInsets.symmetric(horizontal: 16),
               horizontalTitleGap: 14,
-              leading: const Icon(Icons.flag_outlined),
+              leading: const AppIcon(AppIcons.flag),
               title: Text(
                 AppLocalizations.getSettingsText(
                   'report_problem_action',
@@ -410,7 +416,7 @@ class _AyahCardState extends ConsumerState<AyahCard> {
               iconColor: Theme.of(context).colorScheme.primary,
               contentPadding: const EdgeInsets.symmetric(horizontal: 16),
               horizontalTitleGap: 14,
-              leading: Icon(_isBookmarked ? Icons.bookmark : Icons.bookmark_outline),
+              leading: AppIcon(_isBookmarked ? AppIcons.bookmarkFilled : AppIcons.bookmark),
               title: Text(_isBookmarked ? 'Remove bookmark' : 'Bookmark'),
               onTap: () async {
                 Navigator.pop(context);
@@ -429,7 +435,7 @@ class _AyahCardState extends ConsumerState<AyahCard> {
               contentPadding: const EdgeInsets.symmetric(horizontal: 16),
               horizontalTitleGap: 14,
                 key: const Key('related_content_action'),
-                leading: const Icon(Icons.hub_outlined),
+                leading: const AppIcon(AppIcons.related),
                 title: Text(
                   AppLocalizations.getRelatedContentTitle(settings.appLanguage),
                 ),

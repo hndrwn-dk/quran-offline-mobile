@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/app/app_theme.dart';
@@ -296,8 +297,8 @@ class _SurahInfoSectionTileState extends State<_SurahInfoSectionTile> {
                 Expanded(
                   child: Text(widget.title, style: titleStyle),
                 ),
-                Icon(
-                  _expanded ? Icons.expand_less : Icons.expand_more,
+                AppIcon(
+                  _expanded ? AppIcons.chevronUp : AppIcons.chevronDown,
                   size: 20,
                   color: widget.colorScheme.onSurfaceVariant,
                 ),

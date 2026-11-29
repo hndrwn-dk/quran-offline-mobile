@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:quran_offline/features/reader/widgets/reader_app_bar.dart';
 import 'package:quran_offline/app/app_theme.dart';
@@ -57,8 +58,8 @@ class AyahTafsirPanel extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
               child: Row(
                 children: [
-                  Icon(
-                    Icons.menu_book_outlined,
+                  AppIcon(
+                    AppIcons.book,
                     size: 20,
                     color: mutedColor,
                   ),
@@ -72,8 +73,8 @@ class AyahTafsirPanel extends ConsumerWidget {
                           ),
                     ),
                   ),
-                  Icon(
-                    Icons.chevron_right,
+                  AppIcon(
+                    AppIcons.chevronRight,
                     size: 22,
                     color: colorScheme.onSurfaceVariant,
                   ),
@@ -200,8 +201,8 @@ class _TafsirSheetBody extends ConsumerWidget {
                     color: colorScheme.tint,
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(
-                    Icons.close_rounded,
+                  child: AppIcon(
+                    AppIcons.close,
                     size: 18,
                     color: readerOnTint(colorScheme),
                   ),

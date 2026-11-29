@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -45,8 +46,8 @@ class GoToAyahAppBarChip extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  Icons.tag,
+                AppIcon(
+                  AppIcons.hash,
                   size: 16,
                   color: onTint,
                 ),
@@ -61,8 +62,8 @@ class GoToAyahAppBarChip extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                Icon(
-                  Icons.expand_more,
+                AppIcon(
+                  AppIcons.chevronDown,
                   size: 20,
                   color: onTint,
                 ),
@@ -289,7 +290,7 @@ class _GoToAyahSheetState extends ConsumerState<GoToAyahSheet> {
                     onPressed: _selectedAyah > 1
                         ? () => _setAyah(_selectedAyah - 1)
                         : null,
-                    icon: const Icon(Icons.remove),
+                    icon: const AppIcon(AppIcons.minus),
                     style: stepperStyle,
                   ),
                   const SizedBox(width: 12),
@@ -328,7 +329,7 @@ class _GoToAyahSheetState extends ConsumerState<GoToAyahSheet> {
                     onPressed: _selectedAyah < widget.verseCount
                         ? () => _setAyah(_selectedAyah + 1)
                         : null,
-                    icon: const Icon(Icons.add),
+                    icon: const AppIcon(AppIcons.plus),
                     style: stepperStyle,
                   ),
                 ],

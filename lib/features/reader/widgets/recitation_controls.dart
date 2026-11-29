@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/app/app_theme.dart';
@@ -47,7 +48,7 @@ class SurahRecitationControls extends ConsumerWidget {
               surahId,
               surahName: surahName,
             ),
-            icon: const Icon(Icons.play_arrow, size: 18),
+            icon: const AppIcon(AppIcons.playFilled, size: 18),
             label: Text(AppLocalizations.getActionTooltip('play_surah', lang)),
             style: FilledButton.styleFrom(
               minimumSize: const Size(0, 44),
@@ -75,8 +76,8 @@ class SurahRecitationControls extends ConsumerWidget {
         ),
         child: Row(
           children: [
-            Icon(
-              isPlaying ? Icons.graphic_eq : Icons.pause_circle_outline,
+            AppIcon(
+              isPlaying ? AppIcons.audioWave : AppIcons.pause,
               size: 18,
               color: readerOnTint(colorScheme),
             ),
@@ -92,7 +93,7 @@ class SurahRecitationControls extends ConsumerWidget {
               ),
             ),
             IconButton(
-              icon: const Icon(Icons.skip_previous, size: 22),
+              icon: const AppIcon(AppIcons.previous, size: 22),
               tooltip: AppLocalizations.getActionTooltip('previous_ayah', lang),
               visualDensity: VisualDensity.compact,
               padding: EdgeInsets.zero,
@@ -110,8 +111,8 @@ class SurahRecitationControls extends ConsumerWidget {
                         color: readerOnTint(colorScheme),
                       ),
                     )
-                  : Icon(
-                      isPlaying ? Icons.pause_circle : Icons.play_circle,
+                  : AppIcon(
+                      isPlaying ? AppIcons.pause : AppIcons.playFilled,
                       color: readerOnTint(colorScheme),
                     ),
               tooltip: AppLocalizations.getActionTooltip(
@@ -126,7 +127,7 @@ class SurahRecitationControls extends ConsumerWidget {
                   : (isPlaying ? notifier.pause : notifier.restart),
             ),
             IconButton(
-              icon: const Icon(Icons.skip_next, size: 22),
+              icon: const AppIcon(AppIcons.next, size: 22),
               tooltip: AppLocalizations.getActionTooltip('next_ayah', lang),
               visualDensity: VisualDensity.compact,
               padding: EdgeInsets.zero,
@@ -134,7 +135,7 @@ class SurahRecitationControls extends ConsumerWidget {
               onPressed: notifier.next,
             ),
             IconButton(
-              icon: Icon(Icons.close, size: 20, color: colorScheme.onSurfaceVariant),
+              icon: AppIcon(AppIcons.close, size: 20, color: colorScheme.onSurfaceVariant),
               tooltip: AppLocalizations.getActionTooltip('stop_recitation', lang),
               visualDensity: VisualDensity.compact,
               padding: EdgeInsets.zero,
@@ -182,13 +183,13 @@ class MushafRecitationAppBarActions extends ConsumerWidget {
             ),
           ),
         IconButton(
-          icon: const Icon(Icons.skip_previous),
+          icon: const AppIcon(AppIcons.previous),
           tooltip: AppLocalizations.getActionTooltip('previous_ayah', lang),
           onPressed: notifier.previous,
         ),
         IconButton(
-          icon: Icon(
-            audio.isPlaying ? Icons.pause : Icons.play_arrow,
+          icon: AppIcon(
+            audio.isPlaying ? AppIcons.pause : AppIcons.playFilled,
           ),
           tooltip: AppLocalizations.getActionTooltip(
             recitationPrimaryAction(isPlaying: audio.isPlaying).tooltipKey,
@@ -199,12 +200,12 @@ class MushafRecitationAppBarActions extends ConsumerWidget {
               : (audio.isPlaying ? notifier.pause : notifier.restart),
         ),
         IconButton(
-          icon: const Icon(Icons.skip_next),
+          icon: const AppIcon(AppIcons.next),
           tooltip: AppLocalizations.getActionTooltip('next_ayah', lang),
           onPressed: notifier.next,
         ),
         IconButton(
-          icon: const Icon(Icons.close),
+          icon: const AppIcon(AppIcons.close),
           tooltip: AppLocalizations.getActionTooltip('stop', lang),
           onPressed: notifier.stop,
         ),

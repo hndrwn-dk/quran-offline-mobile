@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -134,8 +135,8 @@ class _ResumeHintChipState extends ConsumerState<ResumeHintChip> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.auto_stories_outlined,
+            AppIcon(
+              AppIcons.book,
               size: 16,
               color: colorScheme.primary,
             ),
@@ -155,7 +156,7 @@ class _ResumeHintChipState extends ConsumerState<ResumeHintChip> {
               ),
             ),
             IconButton(
-              icon: const Icon(Icons.close, size: 16),
+              icon: const AppIcon(AppIcons.close, size: 16),
               color: colorScheme.onSurfaceVariant,
               visualDensity: VisualDensity.compact,
               padding: EdgeInsets.zero,

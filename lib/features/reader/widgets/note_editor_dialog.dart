@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:quran_offline/app/app_theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -133,7 +134,7 @@ class _NoteEditorDialogState extends ConsumerState<NoteEditorDialog> {
         if (widget.existingNote != null)
           TextButton.icon(
             onPressed: _isSaving ? null : _deleteNote,
-            icon: const Icon(Icons.delete_outline, size: 20),
+            icon: const AppIcon(AppIcons.trash, size: 20),
             label: Text(AppLocalizations.getSettingsText('delete', appLanguage)),
             style: TextButton.styleFrom(
               foregroundColor: colorScheme.error,

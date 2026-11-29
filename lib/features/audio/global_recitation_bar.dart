@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
@@ -174,8 +175,8 @@ class GlobalRecitationBar extends ConsumerWidget {
                   padding: const EdgeInsets.only(left: 8),
                   child: Row(
                     children: [
-                      Icon(
-                        isPlaying ? Icons.graphic_eq : Icons.volume_up_outlined,
+                      AppIcon(
+                        AppIcons.audioWave,
                         size: 18,
                         color: colorScheme.primary,
                       ),
@@ -193,8 +194,8 @@ class GlobalRecitationBar extends ConsumerWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      Icon(
-                        Icons.chevron_right,
+                      AppIcon(
+                        AppIcons.chevronRight,
                         size: 16,
                         color: colorScheme.onSurfaceVariant
                             .withValues(alpha: 0.7),
@@ -206,7 +207,7 @@ class GlobalRecitationBar extends ConsumerWidget {
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.skip_previous_rounded, size: 24),
+            icon: const AppIcon(AppIcons.previous, size: 24),
             color: colorScheme.onSurface,
             tooltip: AppLocalizations.getActionTooltip('previous_ayah', lang),
             padding: EdgeInsets.zero,
@@ -225,8 +226,8 @@ class GlobalRecitationBar extends ConsumerWidget {
                       color: colorScheme.primary,
                     ),
                   )
-                : Icon(
-                    isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                : AppIcon(
+                    isPlaying ? AppIcons.pause : AppIcons.playFilled,
                     color: colorScheme.primary,
                   ),
             tooltip: AppLocalizations.getActionTooltip(
@@ -241,7 +242,7 @@ class GlobalRecitationBar extends ConsumerWidget {
                 : (isPlaying ? notifier.pause : notifier.restart),
           ),
           IconButton(
-            icon: const Icon(Icons.skip_next_rounded, size: 24),
+            icon: const AppIcon(AppIcons.next, size: 24),
             color: colorScheme.onSurface,
             tooltip: AppLocalizations.getActionTooltip('next_ayah', lang),
             padding: EdgeInsets.zero,
@@ -250,8 +251,8 @@ class GlobalRecitationBar extends ConsumerWidget {
             onPressed: notifier.next,
           ),
           IconButton(
-            icon: Icon(
-              Icons.close_rounded,
+            icon: AppIcon(
+              AppIcons.close,
               size: 20,
               color: colorScheme.onSurfaceVariant,
             ),
