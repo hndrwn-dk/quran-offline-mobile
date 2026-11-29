@@ -6970,6 +6970,56 @@ class AppLocalizations {
     };
   }
 
+  /// Labels in the verse reader's long-press sheet. Each action has a
+  /// "set" and an "already set" form (for example add note / edit note).
+  static String getAyahActionLabel(String key, String language) {
+    return switch (key) {
+      'highlight' => switch (language) {
+          'id' => 'Sorot',
+          'en' => 'Highlight',
+          'zh' => '高亮',
+          'ja' => 'ハイライト',
+          _ => 'Highlight',
+        },
+      'change_highlight' => switch (language) {
+          'id' => 'Ubah sorotan',
+          'en' => 'Change highlight',
+          'zh' => '更改高亮',
+          'ja' => 'ハイライトを変更',
+          _ => 'Change highlight',
+        },
+      'add_note' => switch (language) {
+          'id' => 'Tambah catatan',
+          'en' => 'Add note',
+          'zh' => '添加笔记',
+          'ja' => 'ノートを追加',
+          _ => 'Add note',
+        },
+      'edit_note' => switch (language) {
+          'id' => 'Edit catatan',
+          'en' => 'Edit note',
+          'zh' => '编辑笔记',
+          'ja' => 'ノートを編集',
+          _ => 'Edit note',
+        },
+      'bookmark' => switch (language) {
+          'id' => 'Simpan penanda',
+          'en' => 'Bookmark',
+          'zh' => '添加书签',
+          'ja' => 'ブックマーク',
+          _ => 'Bookmark',
+        },
+      'remove_bookmark' => switch (language) {
+          'id' => 'Hapus penanda',
+          'en' => 'Remove bookmark',
+          'zh' => '移除书签',
+          'ja' => 'ブックマークを解除',
+          _ => 'Remove bookmark',
+        },
+      _ => key,
+    };
+  }
+
   static String getShareAction(String language) {
     return switch (language) {
       'id' => 'Bagikan',

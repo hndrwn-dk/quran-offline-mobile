@@ -348,7 +348,12 @@ class _AyahCardState extends ConsumerState<AyahCard> {
                     ? highlightDisplayColor(highlightColor)
                     : null,
               ),
-              title: Text(highlightColor != null ? 'Change highlight' : 'Highlight'),
+              title: Text(
+                AppLocalizations.getAyahActionLabel(
+                  highlightColor != null ? 'change_highlight' : 'highlight',
+                  settings.appLanguage,
+                ),
+              ),
               trailing: highlightDot == null
                   ? null
                   : Container(
@@ -369,7 +374,12 @@ class _AyahCardState extends ConsumerState<AyahCard> {
               contentPadding: const EdgeInsets.symmetric(horizontal: 16),
               horizontalTitleGap: 14,
               leading: const AppIcon(AppIcons.note),
-              title: Text(hasNote ? 'Edit note' : 'Add note'),
+              title: Text(
+                AppLocalizations.getAyahActionLabel(
+                  hasNote ? 'edit_note' : 'add_note',
+                  settings.appLanguage,
+                ),
+              ),
               onTap: () {
                 Navigator.pop(context);
                 final noteAsync = ref.read(noteProvider((surahId: widget.verse.surahId, ayahNo: widget.verse.ayahNo)));
@@ -417,7 +427,12 @@ class _AyahCardState extends ConsumerState<AyahCard> {
               contentPadding: const EdgeInsets.symmetric(horizontal: 16),
               horizontalTitleGap: 14,
               leading: AppIcon(_isBookmarked ? AppIcons.bookmarkFilled : AppIcons.bookmark),
-              title: Text(_isBookmarked ? 'Remove bookmark' : 'Bookmark'),
+              title: Text(
+                AppLocalizations.getAyahActionLabel(
+                  _isBookmarked ? 'remove_bookmark' : 'bookmark',
+                  settings.appLanguage,
+                ),
+              ),
               onTap: () async {
                 Navigator.pop(context);
                 await toggleBookmark(
