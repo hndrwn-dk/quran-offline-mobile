@@ -16,10 +16,15 @@ class ExploreIcons {
   /// Hub rows use the line icon set; the PNG illustrations are no longer shown.
   static String? hubSectionAsset(String section) => null;
 
+  /// Short text shown in the hub badge instead of an icon (Asmaul Husna
+  /// shows its count, as in the design).
+  static String? hubSectionBadge(String section) =>
+      section == 'asma' ? '99' : null;
+
   static AppIconData hubSection(String section) {
     return switch (section) {
       'prophet' => AppIcons.prayer,
-      'science' => AppIcons.leaf,
+      'science' => AppIcons.sparkle,
       'asma' => AppIcons.sparkle,
       'life_theme' => AppIcons.leaf,
       'favorite' => AppIcons.heart,

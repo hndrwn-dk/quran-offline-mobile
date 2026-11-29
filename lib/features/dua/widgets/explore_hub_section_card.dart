@@ -42,6 +42,7 @@ class ExploreHubSectionCard extends StatelessWidget {
                 _IconBox(
                   assetPath: ExploreIcons.hubSectionAsset(sectionKey),
                   icon: ExploreIcons.hubSection(sectionKey),
+                  badgeText: ExploreIcons.hubSectionBadge(sectionKey),
                   colorScheme: colorScheme,
                 ),
                 const SizedBox(width: 12),
@@ -409,11 +410,13 @@ class _IconBox extends StatelessWidget {
     this.assetPath,
     required this.icon,
     required this.colorScheme,
+    this.badgeText,
     this.size = 40,
   });
 
   final String? assetPath;
   final AppIconData icon;
+  final String? badgeText;
   final ColorScheme colorScheme;
   final double size;
 
@@ -432,7 +435,16 @@ class _IconBox extends StatelessWidget {
         borderRadius: BorderRadius.circular(size * 0.3),
       ),
       alignment: Alignment.center,
-      child: assetPath != null
+      child: badgeText != null
+          ? Text(
+              badgeText!,
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: colorScheme.onTint,
+                  ),
+            )
+          : assetPath != null
           ? Padding(
               padding: EdgeInsets.all(inset),
               child: Image.asset(
