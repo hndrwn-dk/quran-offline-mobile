@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:quran_offline/app/app_theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,11 +24,11 @@ class ReadModeSegmentTabs extends ConsumerWidget {
     ReadMode.pages,
   ];
 
-  static IconData _iconFor(ReadMode mode) {
+  static AppIconData _iconFor(ReadMode mode) {
     return switch (mode) {
-      ReadMode.surah => Icons.menu_book_outlined,
-      ReadMode.juz => Icons.library_books_outlined,
-      ReadMode.pages => Icons.auto_stories_outlined,
+      ReadMode.surah => AppIcons.book,
+      ReadMode.juz => AppIcons.list,
+      ReadMode.pages => AppIcons.book,
     };
   }
 
@@ -90,7 +91,7 @@ class ReadModeSegmentTabs extends ConsumerWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
+                          AppIcon(
                             _iconFor(mode),
                             size: 16,
                             color: selected
