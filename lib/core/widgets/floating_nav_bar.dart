@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
@@ -43,8 +44,8 @@ class FloatingNavDestination {
   });
 
   final Key? key;
-  final IconData icon;
-  final IconData selectedIcon;
+  final AppIconData icon;
+  final AppIconData selectedIcon;
   final String label;
 }
 
@@ -217,7 +218,7 @@ class _FloatingNavButton extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
+                      AppIcon(
                         selected ? destination.selectedIcon : destination.icon,
                         size: selected ? 20 : 22,
                         color: foreground,

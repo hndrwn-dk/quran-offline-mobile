@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/notifications/notification_navigation_handler.dart';
@@ -101,22 +102,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     destinations: [
                       FloatingNavDestination(
                         key: const Key('nav_home'),
-                        icon: Icons.foundation_outlined,
-                        selectedIcon: Icons.foundation,
+                        icon: AppIcons.home,
+                        selectedIcon: AppIcons.home,
                         label: AppLocalizations.getNavMenuText(
                             'home', appLanguage),
                       ),
                       FloatingNavDestination(
                         key: const Key('nav_read'),
-                        icon: Icons.auto_stories_outlined,
-                        selectedIcon: Icons.auto_stories,
+                        icon: AppIcons.book,
+                        selectedIcon: AppIcons.book,
                         label: AppLocalizations.getNavMenuText(
                             'read', appLanguage),
                       ),
                       FloatingNavDestination(
                         key: const Key('nav_search'),
-                        icon: Icons.travel_explore_outlined,
-                        selectedIcon: Icons.travel_explore,
+                        icon: AppIcons.search,
+                        selectedIcon: AppIcons.search,
                         label: AppLocalizations.getNavMenuText(
                           'search',
                           appLanguage,
@@ -124,15 +125,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                       ),
                       FloatingNavDestination(
                         key: const Key('nav_explore'),
-                        icon: Icons.library_books_outlined,
-                        selectedIcon: Icons.library_books,
+                        icon: AppIcons.explore,
+                        selectedIcon: AppIcons.explore,
                         label:
                             AppLocalizations.getNavMenuText('dua', appLanguage),
                       ),
                       FloatingNavDestination(
                         key: const Key('nav_library'),
-                        icon: Icons.collections_bookmark_outlined,
-                        selectedIcon: Icons.collections_bookmark,
+                        icon: AppIcons.bookmark,
+                        selectedIcon: AppIcons.bookmark,
                         label: AppLocalizations.getNavMenuText(
                           'library',
                           appLanguage,
