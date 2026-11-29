@@ -116,7 +116,8 @@ class SearchResultTile extends ConsumerWidget {
         icon = AppIcons.page;
         break;
       default:
-        icon = AppIcons.transliteration;
+        // Verse results: the same mark as "go to a verse" in the mockup.
+        icon = AppIcons.hash;
     }
 
     final titleStyle = textTheme.titleMedium ?? const TextStyle();
