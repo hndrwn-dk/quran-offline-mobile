@@ -18,6 +18,11 @@ class LibrarySegmentTabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    // In dark mode the card colour sits too close to the track tint, so the
+    // selected segment uses the highest container tone to stay visible.
+    final selectedFill = colorScheme.brightness == Brightness.dark
+        ? colorScheme.surfaceContainerHighest
+        : colorScheme.card;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(
@@ -47,8 +52,18 @@ class LibrarySegmentTabs extends StatelessWidget {
                       constraints: const BoxConstraints(minHeight: 38),
                       padding: const EdgeInsets.symmetric(horizontal: 4),
                       decoration: BoxDecoration(
-                        color: selected ? colorScheme.card : Colors.transparent,
+                        color: selected ? selectedFill : Colors.transparent,
                         borderRadius: BorderRadius.circular(11),
+                        boxShadow: selected
+                            ? [
+                                BoxShadow(
+                                  color: colorScheme.shadow
+                                      .withValues(alpha: 0.14),
+                                  blurRadius: 3,
+                                  offset: const Offset(0, 1),
+                                ),
+                              ]
+                            : null,
                       ),
                       alignment: Alignment.center,
                       child: Text(
