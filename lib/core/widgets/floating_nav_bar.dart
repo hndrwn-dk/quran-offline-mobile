@@ -96,7 +96,8 @@ class FloatingNavBar extends StatelessWidget {
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(32),
-            child: BackdropFilter(
+            // Grouped with the mini player blur (BackdropGroup in app.dart).
+            child: BackdropFilter.grouped(
               // Solid when the user asked for more contrast.
               enabled: !solid,
               filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),

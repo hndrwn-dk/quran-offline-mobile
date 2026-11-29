@@ -101,7 +101,9 @@ class GlobalRecitationBar extends ConsumerWidget {
         ),
         child: ClipRRect(
           borderRadius: radius,
-          child: BackdropFilter(
+          // Grouped with the nav bar blur (BackdropGroup in app.dart) so both
+          // share one backdrop read; two separate blurs dropped frames.
+          child: BackdropFilter.grouped(
             enabled: !solid,
             filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
             child: Material(

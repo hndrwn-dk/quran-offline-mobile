@@ -31,6 +31,9 @@ class _QuranOfflineAppState extends ConsumerState<QuranOfflineApp> {
       // Always start with SplashScreen (Import/Loading screen)
       // It will handle navigation to HomeScreen when ready
       home: const SplashScreen(),
+      // One shared backdrop for the translucent nav bar and mini player.
+      builder: (context, child) =>
+          BackdropGroup(child: child ?? const SizedBox.shrink()),
       debugShowCheckedModeBanner: false,
     );
   }
