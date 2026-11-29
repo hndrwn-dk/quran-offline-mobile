@@ -15,6 +15,7 @@ import 'package:quran_offline/core/mushaf/qpc_v2_models.dart';
 import 'package:quran_offline/core/mushaf/qpc_v2_mushaf_layout.dart';
 import 'package:quran_offline/features/read/widgets/mushaf_page_sheet.dart';
 import 'package:quran_offline/features/read/widgets/mushaf_paper.dart';
+import 'package:quran_offline/core/widgets/app_icons.dart';
 
 /// Dev-only app shell for the Curl Lab (see `curl_lab_main.dart`).
 class CurlLabApp extends StatefulWidget {
@@ -574,12 +575,12 @@ class _CurlLabScreenState extends State<CurlLabScreen>
                   IconButton(
                     tooltip: 'Recapture',
                     onPressed: _capturing ? null : () => _captureAll(),
-                    icon: const Icon(Icons.camera_alt_outlined),
+                    icon: const AppIcon(AppIcons.camera),
                   ),
                   IconButton(
                     tooltip: 'Animated turn',
                     onPressed: _autoRunning ? null : _runAuto,
-                    icon: const Icon(Icons.play_arrow),
+                    icon: const AppIcon(AppIcons.playFilled),
                   ),
                   IconButton(
                     tooltip: 'Light / dark',
@@ -590,8 +591,8 @@ class _CurlLabScreenState extends State<CurlLabScreen>
                         (_) => unawaited(_captureAll()),
                       );
                     },
-                    icon: Icon(
-                      widget.dark ? Icons.light_mode : Icons.dark_mode,
+                    icon: AppIcon(
+                      widget.dark ? AppIcons.sun : AppIcons.moon,
                     ),
                   ),
                   Expanded(
