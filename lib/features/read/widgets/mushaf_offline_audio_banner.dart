@@ -8,6 +8,7 @@ import 'package:quran_offline/core/providers/reciter_provider.dart';
 import 'package:quran_offline/core/providers/settings_provider.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
 import 'package:quran_offline/core/utils/mushaf_layout.dart';
+import 'package:quran_offline/core/widgets/app_icons.dart';
 
 /// Dismissible banner when recitation for visible surahs is not fully saved.
 class MushafOfflineAudioBanner extends ConsumerWidget {
@@ -65,8 +66,8 @@ class MushafOfflineAudioBanner extends ConsumerWidget {
                 children: [
                   Padding(
                     padding: const EdgeInsets.only(top: 2),
-                    child: Icon(
-                      Icons.download_for_offline_outlined,
+                    child: AppIcon(
+                      AppIcons.download,
                       size: 18,
                       color: colorScheme.onSecondaryContainer,
                     ),
@@ -104,8 +105,8 @@ class MushafOfflineAudioBanner extends ConsumerWidget {
                     visualDensity: VisualDensity.compact,
                     padding: EdgeInsets.zero,
                     constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-                    icon: Icon(
-                      Icons.close,
+                    icon: AppIcon(
+                      AppIcons.close,
                       size: 18,
                       color: colorScheme.onSecondaryContainer,
                     ),

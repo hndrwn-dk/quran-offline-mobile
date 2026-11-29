@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:quran_offline/core/providers/settings_provider.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
+import 'package:quran_offline/core/widgets/app_icons.dart';
 
 /// "Mushaf page turn" choice (Seperti buku / Geser / Langsung) with a hint
 /// for the selected option. Used by Settings and the Mushaf text settings.
@@ -21,9 +22,9 @@ class MushafPageTurnPicker extends StatelessWidget {
   final String language;
 
   static const _options = [
-    (MushafPageTurn.curl, Icons.auto_stories, 'page_turn_curl', 'page_turn_hint_curl'),
-    (MushafPageTurn.slide, Icons.swap_horiz, 'page_turn_slide', 'page_turn_hint_slide'),
-    (MushafPageTurn.none, Icons.bolt, 'page_turn_none', 'page_turn_hint_none'),
+    (MushafPageTurn.curl, AppIcons.book, 'page_turn_curl', 'page_turn_hint_curl'),
+    (MushafPageTurn.slide, AppIcons.swap, 'page_turn_slide', 'page_turn_hint_slide'),
+    (MushafPageTurn.none, AppIcons.bolt, 'page_turn_none', 'page_turn_hint_none'),
   ];
 
   /// Horizontal space a segment spends besides its label (padding, borders).
@@ -68,7 +69,7 @@ class MushafPageTurnPicker extends StatelessWidget {
                 for (final (turn, icon, label, _) in _options)
                   ButtonSegment<MushafPageTurn>(
                     value: turn,
-                    icon: icons ? Icon(icon, size: 18) : null,
+                    icon: icons ? AppIcon(icon, size: 18) : null,
                     label: Text(
                       _text(label),
                       textAlign:
