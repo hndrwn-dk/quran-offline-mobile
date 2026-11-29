@@ -498,10 +498,9 @@ class _CompactSwitchTile extends StatelessWidget {
       value: value,
       dense: compact,
       visualDensity: compact ? VisualDensity.compact : VisualDensity.standard,
-      contentPadding: EdgeInsets.symmetric(
-        horizontal: 16,
-        vertical: compact ? 0 : 4,
-      ),
+      // Compact rows keep a little vertical room so the switch does not
+      // touch the hairlines between rows (the sheet body scrolls).
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       onChanged: onChanged,
     );
   }
