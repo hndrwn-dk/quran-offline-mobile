@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
 
-/// Material outlined icons for Jelajahi hub sections and category grids.
+/// Line icons (the app icon set) for Jelajahi hub sections and category grids.
 class ExploreIcons {
   ExploreIcons._();
 
@@ -13,26 +13,32 @@ class ExploreIcons {
   };
 
   /// Bundled PNG for hub rows; null falls back to [hubSection] Material icon.
-  static String? hubSectionAsset(String section) => hubSectionAssets[section];
+  /// Hub rows use the line icon set; the PNG illustrations are no longer shown.
+  static String? hubSectionAsset(String section) => null;
 
-  static IconData hubSection(String section) {
+  /// Short text shown in the hub badge instead of an icon (Asmaul Husna
+  /// shows its count, as in the design).
+  static String? hubSectionBadge(String section) =>
+      section == 'asma' ? '99' : null;
+
+  static AppIconData hubSection(String section) {
     return switch (section) {
-      'prophet' => Icons.people_outline,
-      'science' => Icons.biotech_outlined,
-      'asma' => Icons.auto_awesome_outlined,
-      'life_theme' => Icons.self_improvement_outlined,
-      'favorite' => Icons.favorite_border,
-      _ => Icons.category_outlined,
+      'prophet' => AppIcons.prayer,
+      'science' => AppIcons.sparkle,
+      'asma' => AppIcons.sparkle,
+      'life_theme' => AppIcons.leaf,
+      'favorite' => AppIcons.heart,
+      _ => AppIcons.grid,
     };
   }
 
-  static IconData scienceCategory(String key) {
+  static AppIconData scienceCategory(String key) {
     return switch (key) {
-      'cosmos' => Icons.public_outlined,
-      'biology' => Icons.biotech_outlined,
-      'earth' => Icons.terrain_outlined,
-      'physics' => Icons.science_outlined,
-      _ => Icons.lightbulb_outline,
+      'cosmos' => AppIcons.language,
+      'biology' => AppIcons.leaf,
+      'earth' => AppIcons.mountain,
+      'physics' => AppIcons.sparkle,
+      _ => AppIcons.lightbulb,
     };
   }
 
@@ -50,28 +56,25 @@ class ExploreIcons {
     'world_hereafter': 'assets/icon/explore/explore_daily_world_hereafter.png',
   };
 
-  static String? themeCategoryAsset(String key) {
-    final normalized =
-        AppLocalizations.normalizeLifeSituationCategoryKey(key);
-    return themeCategoryAssets[normalized];
-  }
+  /// Topic rows use the line icon set; the PNG illustrations are no longer shown.
+  static String? themeCategoryAsset(String key) => null;
 
-  static IconData themeCategory(String key) {
+  static AppIconData themeCategory(String key) {
     final normalized =
         AppLocalizations.normalizeLifeSituationCategoryKey(key);
     return switch (normalized) {
-      'forgiveness' => Icons.healing_outlined,
-      'faith' => Icons.favorite_border,
-      'patience' => Icons.hourglass_empty_outlined,
-      'trials' => Icons.landscape_outlined,
-      'protection' => Icons.shield_outlined,
-      'provision' => Icons.explore_outlined,
-      'family' => Icons.family_restroom_outlined,
-      'gratitude' => Icons.volunteer_activism_outlined,
-      'hope' => Icons.wb_sunny_outlined,
-      'character' => Icons.psychology_outlined,
-      'world_hereafter' => Icons.auto_awesome_outlined,
-      _ => Icons.bookmark_border_outlined,
+      'forgiveness' => AppIcons.heartPlus,
+      'faith' => AppIcons.heart,
+      'patience' => AppIcons.hourglass,
+      'trials' => AppIcons.mountain,
+      'protection' => AppIcons.shield,
+      'provision' => AppIcons.explore,
+      'family' => AppIcons.people,
+      'gratitude' => AppIcons.heart,
+      'hope' => AppIcons.sun,
+      'character' => AppIcons.person,
+      'world_hereafter' => AppIcons.sparkle,
+      _ => AppIcons.bookmark,
     };
   }
 
@@ -79,15 +82,16 @@ class ExploreIcons {
     'muhammad': 'assets/icon/explore/explore_prophet_muhammad.png',
   };
 
-  static String? prophetAsset(String key) => prophetAssets[key];
+  /// Prophet rows use the line icon set; the PNG illustration is no longer shown.
+  static String? prophetAsset(String key) => null;
 
-  static IconData prophet(String key) {
+  static AppIconData prophet(String key) {
     return switch (key) {
-      'ibrahim' || 'ismail' || 'ishaq' || 'yaqub' => Icons.volunteer_activism_outlined,
-      'musa' || 'harun' => Icons.water_outlined,
-      'isa' => Icons.healing_outlined,
-      'muhammad' => Icons.mosque_outlined,
-      _ => Icons.person_outline,
+      'ibrahim' || 'ismail' || 'ishaq' || 'yaqub' => AppIcons.heart,
+      'musa' || 'harun' => AppIcons.waves,
+      'isa' => AppIcons.heartPlus,
+      'muhammad' => AppIcons.mosque,
+      _ => AppIcons.person,
     };
   }
 }

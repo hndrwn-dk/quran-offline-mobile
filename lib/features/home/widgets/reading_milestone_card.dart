@@ -5,6 +5,7 @@ import 'package:quran_offline/core/providers/support_provider.dart';
 import 'package:quran_offline/core/support/support_prompt_policy.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
 import 'package:quran_offline/features/support/support_sheet.dart';
+import 'package:quran_offline/core/widgets/app_icons.dart';
 
 class ReadingMilestoneSlot extends ConsumerWidget {
   const ReadingMilestoneSlot({super.key});
@@ -50,7 +51,7 @@ class _ReadingMilestoneCard extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  Icon(Icons.check_circle_outline, size: 18, color: colorScheme.primary),
+                  AppIcon(AppIcons.checkCircle, size: 18, color: colorScheme.primary),
                   const SizedBox(width: 6),
                   Text(
                     AppLocalizations.supportAlhamdulillah(language),

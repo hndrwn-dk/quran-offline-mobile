@@ -1,5 +1,7 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
+import 'package:quran_offline/core/widgets/app_surface.dart';
 
 class AboutDataSourcesTile extends StatelessWidget {
   const AboutDataSourcesTile({super.key, required this.appLanguage});
@@ -20,11 +22,15 @@ class AboutDataSourcesTile extends StatelessWidget {
     return Theme(
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
       child: ExpansionTile(
-        leading: Icon(Icons.library_books_outlined, color: colorScheme.primary),
+        leading: const AppBadge(icon: AppIcons.list, size: 38),
         title: Text(
           AppLocalizations.getSettingsText('data_sources_title', appLanguage),
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+                color: colorScheme.onSurface,
+              ),
         ),
-        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        childrenPadding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
         children: [
           Align(
             alignment: Alignment.centerLeft,

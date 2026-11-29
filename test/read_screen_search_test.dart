@@ -8,6 +8,8 @@ import 'package:quran_offline/core/widgets/app_search_field.dart';
 import 'package:quran_offline/features/read/read_screen.dart';
 import 'package:quran_offline/features/read/widgets/quick_search_bar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:quran_offline/core/widgets/app_icons.dart';
+import 'helpers/app_icon_finder.dart';
 
 /// The Read (Baca) screen must offer quick search at every window width:
 /// phones, the Fold inner screen (704 / 933dp) and the >= 840dp split layout.
@@ -67,7 +69,10 @@ void main() {
     testWidgets('search is visible and opens at $size', (tester) async {
       await pumpRead(tester, size);
 
-      final button = find.widgetWithIcon(IconButton, Icons.search);
+      final button = find.ancestor(
+        of: findAppIcon(AppIcons.search),
+        matching: find.byType(IconButton),
+      );
       expect(button, findsOneWidget);
       expect(find.byType(QuickSearchBar), findsOneWidget);
       expect(find.byType(AppSearchField), findsNothing);

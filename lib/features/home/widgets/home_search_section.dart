@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:quran_offline/app/app_theme.dart';
 import 'package:quran_offline/core/providers/search_provider.dart';
 import 'package:quran_offline/core/providers/settings_provider.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
 import 'package:quran_offline/features/home/home_search_suggestions.dart';
 import 'package:quran_offline/features/home/widgets/home_section_link.dart';
+import 'package:quran_offline/core/widgets/app_icons.dart';
 
 /// Inline search entry + reviewed suggestion chips below the Continue card.
 class HomeSearchSection extends ConsumerWidget {
@@ -19,14 +21,14 @@ class HomeSearchSection extends ConsumerWidget {
             const <HomeSearchSuggestion>[];
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+      padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           HomeSectionHeader(
             title: AppLocalizations.getHomeSearchSectionTitle(lang),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
           TextField(
             key: const Key('home_search_field'),
             readOnly: true,
@@ -38,42 +40,36 @@ class HomeSearchSection extends ConsumerWidget {
               if (query.isEmpty) return;
               openSearchTab(ref, query: query);
             },
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                   color: colorScheme.onSurface,
                 ),
             decoration: InputDecoration(
               hintText: AppLocalizations.getHomeSearchPlaceholder(lang),
-              hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.onSurfaceVariant.withValues(alpha: 0.8),
+              hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
                   ),
-              prefixIcon: Icon(
-                Icons.search,
-                size: 20,
+              prefixIcon: AppIcon(
+                AppIcons.search,
+                size: 22,
                 color: colorScheme.onSurfaceVariant,
               ),
               filled: true,
-              fillColor: colorScheme.surface.withValues(alpha: 0.94),
+              fillColor: colorScheme.card,
               contentPadding: const EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 14,
+                horizontal: 14,
+                vertical: 13,
               ),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
-                borderSide: BorderSide(
-                  color: colorScheme.outlineVariant.withValues(alpha: 0.7),
-                ),
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide.none,
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
-                borderSide: BorderSide(
-                  color: colorScheme.outlineVariant.withValues(alpha: 0.7),
-                ),
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide.none,
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
-                borderSide: BorderSide(
-                  color: colorScheme.primary.withValues(alpha: 0.55),
-                ),
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide.none,
               ),
             ),
           ),
@@ -116,26 +112,27 @@ class _SuggestionChip extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Material(
-      color: Colors.transparent,
+      color: colorScheme.card,
+      shape: const StadiumBorder(),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(22),
         child: Container(
           constraints: const BoxConstraints(minHeight: 44),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          decoration: BoxDecoration(
-            color: colorScheme.surfaceContainerLow.withValues(alpha: 0.65),
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(
-              color: colorScheme.outlineVariant.withValues(alpha: 0.55),
-            ),
-          ),
-          child: Text(
-            label,
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: colorScheme.onSurface,
-                ),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          // A Row fills the 44dp minimum height and centres the label in it;
+          // without it the spare height sat under the text.
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                label,
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      fontWeight: FontWeight.w500,
+                      color: colorScheme.onSurface,
+                    ),
+              ),
+            ],
           ),
         ),
       ),

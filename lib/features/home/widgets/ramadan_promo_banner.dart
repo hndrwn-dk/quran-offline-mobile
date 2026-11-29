@@ -7,6 +7,7 @@ import 'package:quran_offline/core/utils/app_localizations.dart';
 import 'package:quran_offline/core/utils/ramadan_promo_schedule.dart';
 import 'package:quran_offline/core/utils/ramadan_tracker_opener.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:quran_offline/core/widgets/app_icons.dart';
 
 /// Method channel to Android PackageManager — package_info_plus only reads this app.
 const _appCheckChannel = MethodChannel('com.tursinalabs.quran_offline/app_check');
@@ -208,8 +209,8 @@ class _RamadanPromoBannerState extends ConsumerState<RamadanPromoBanner> {
                     ),
                     child: Padding(
                       padding: const EdgeInsets.all(10),
-                      child: Icon(
-                        Icons.nightlight_round,
+                      child: AppIcon(
+                        AppIcons.moon,
                         size: 20,
                         color: colorScheme.primary,
                       ),
@@ -272,7 +273,7 @@ class _RamadanPromoBannerState extends ConsumerState<RamadanPromoBanner> {
                             children: [
                               Text(AppLocalizations.getSettingsText(ctaKey, lang)),
                               const SizedBox(width: 4),
-                              const Icon(Icons.arrow_forward_rounded, size: 16),
+                              const AppIcon(AppIcons.arrowForward, size: 16),
                             ],
                           ),
                         ),
@@ -286,7 +287,7 @@ class _RamadanPromoBannerState extends ConsumerState<RamadanPromoBanner> {
               top: 4,
               right: 4,
               child: IconButton(
-                icon: Icon(Icons.close, size: 18, color: colorScheme.onSurfaceVariant),
+                icon: AppIcon(AppIcons.close, size: 18, color: colorScheme.onSurfaceVariant),
                 tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                 onPressed: () {
                   widget.onDismiss?.call();

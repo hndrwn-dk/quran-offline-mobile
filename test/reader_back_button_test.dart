@@ -11,6 +11,8 @@ import 'package:quran_offline/features/read/read_screen.dart';
 import 'package:quran_offline/features/reader/reader_screen.dart';
 import 'package:quran_offline/features/reader/widgets/reader_back_button.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:quran_offline/core/widgets/app_icons.dart';
+import 'helpers/app_icon_finder.dart';
 
 Verse _verse(int surahId, int ayahNo) => Verse(
       surahId: surahId,
@@ -101,7 +103,7 @@ void main() {
       ),
     );
     expect(tester.getSize(find.byType(ReaderBackButton)), const Size(48, 48));
-    expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
+    expect(findAppIcon(AppIcons.arrowBack), findsOneWidget);
   });
 
   testWidgets('back button pops a pushed reader route', (tester) async {

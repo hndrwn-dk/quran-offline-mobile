@@ -10,6 +10,8 @@ import 'package:quran_offline/core/utils/app_localizations.dart';
 import 'package:quran_offline/features/home/widgets/home_cta_buttons.dart';
 import 'package:quran_offline/features/read/widgets/last_read_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:quran_offline/core/widgets/app_icons.dart';
+import 'helpers/app_icon_finder.dart';
 
 Future<void> _pumpHomeCard(
   WidgetTester tester, {
@@ -332,9 +334,10 @@ void main() {
     );
 
     expect(find.text('Buka halaman terakhir'), findsOneWidget);
-    expect(find.byIcon(Icons.arrow_forward), findsOneWidget);
+    expect(findAppIcon(AppIcons.arrowForward), findsOneWidget);
     expect(find.byType(HomeCircleArrowButton), findsNothing);
-    expect(find.byType(Divider), findsOneWidget);
+    expect(find.byType(FilledButton), findsOneWidget);
+    expect(find.byType(Divider), findsNothing);
   });
 
   testWidgets('the ring exposes percent and scope to screen readers', (
@@ -470,7 +473,7 @@ void main() {
     expect(find.text('Alhamdulillah, Al-Mulk selesai'), findsOneWidget);
     expect(find.text('Lanjut ke Al-Qalam'), findsOneWidget);
     expect(find.text('Mulai Al-Qalam'), findsOneWidget);
-    expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+    expect(findAppIcon(AppIcons.check), findsOneWidget);
     expect(find.textContaining('%'), findsNothing);
     expect(find.byType(LinearProgressIndicator), findsNothing);
 
@@ -516,7 +519,7 @@ void main() {
     expect(find.text('Alhamdulillah, khatam Al-Qur\'an'), findsOneWidget);
     expect(find.text('Mulai lagi dari Al-Fatihah'), findsOneWidget);
     expect(find.text('Mulai Al-Fatihah'), findsOneWidget);
-    expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+    expect(findAppIcon(AppIcons.check), findsOneWidget);
   });
 
   testWidgets('completed mushaf card points at the next page', (tester) async {
@@ -541,7 +544,7 @@ void main() {
     expect(find.text('Alhamdulillah, Juz 1 selesai'), findsOneWidget);
     expect(find.text('Lanjut ke Halaman 22'), findsOneWidget);
     expect(find.text('Mulai Halaman 22'), findsOneWidget);
-    expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+    expect(findAppIcon(AppIcons.check), findsOneWidget);
   });
 
   testWidgets('completed juz card shows the next juz action', (tester) async {
@@ -566,7 +569,7 @@ void main() {
 
     expect(find.text('Alhamdulillah, Juz 1 selesai'), findsOneWidget);
     expect(find.text('Mulai Juz 2'), findsOneWidget);
-    expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+    expect(findAppIcon(AppIcons.check), findsOneWidget);
   });
 
   testWidgets('An-Nas 114:6 without dwell shows 99%, not a completed check', (
@@ -599,7 +602,7 @@ void main() {
 
     expect(find.text('99%'), findsOneWidget);
     expect(find.text('100%'), findsNothing);
-    expect(find.byIcon(Icons.check_rounded), findsNothing);
+    expect(findAppIcon(AppIcons.check), findsNothing);
   });
 
   testWidgets('An-Nas 114:6 with dwell shows the completed check', (
@@ -637,7 +640,7 @@ void main() {
       ],
     );
 
-    expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+    expect(findAppIcon(AppIcons.check), findsOneWidget);
     expect(find.text('99%'), findsNothing);
     expect(find.text('100%'), findsNothing);
     expect(find.text('Alhamdulillah, khatam Al-Qur\'an'), findsOneWidget);

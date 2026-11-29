@@ -6,6 +6,7 @@ import 'package:quran_offline/core/share/verse_share_card.dart';
 import 'package:quran_offline/core/share/verse_share_content.dart';
 import 'package:quran_offline/core/share/widget_capture.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
+import 'package:quran_offline/core/widgets/app_icons.dart';
 
 /// Modal preview + PNG capture (Ramadan-tracker style) for eligible verses.
 Future<void> showVerseShareCardSheet(
@@ -36,7 +37,7 @@ Future<void> showVerseShareCardSheet(
                 boundaryKey: boundaryKey,
                 content: content,
               ),
-              icon: const Icon(Icons.share_outlined, size: 20),
+              icon: const AppIcon(AppIcons.share, size: 20),
               label: Text(AppLocalizations.getShareAction(lang)),
               style: FilledButton.styleFrom(
                 minimumSize: const Size(140, 44),

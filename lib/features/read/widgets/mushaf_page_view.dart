@@ -52,6 +52,7 @@ import 'package:quran_offline/features/reader/widgets/reader_app_bar.dart';
 import 'package:quran_offline/features/reader/widgets/reader_back_button.dart';
 import 'package:quran_offline/features/reader/widgets/resume_hint_chip.dart';
 import 'package:quran_offline/features/read/widgets/qpc_v2_mushaf_text.dart';
+import 'package:quran_offline/core/widgets/app_icons.dart';
 
 class MushafPageView extends ConsumerStatefulWidget {
   final int initialPage;
@@ -922,7 +923,9 @@ class _MushafFramedBody extends ConsumerWidget {
           // Dismissed banners render nothing; their spacing goes with them,
           // so no empty strip sits between the AppBar and the sheets.
           _CollapsingPadding(
-            padding: EdgeInsets.only(top: bannerTop, bottom: bannerGap),
+            // Same 16dp side inset as the phone page; only the top/bottom
+            // gaps count toward the page height, so the sheets keep their size.
+            padding: EdgeInsets.fromLTRB(16, bannerTop, 16, bannerGap),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -1344,8 +1347,7 @@ class _MushafTextSettingsActionState extends State<_MushafTextSettingsAction> {
         final appLanguage = ProviderScope.containerOf(context, listen: false)
             .read(settingsProvider)
             .appLanguage;
-        return IconButton(
-          icon: const Icon(Icons.text_fields),
+        return ReaderTextSettingsAction(
           tooltip: AppLocalizations.getSettingsText(
             'mushaf_display_title',
             appLanguage,
@@ -2406,8 +2408,8 @@ class _MushafAyahSheetState extends ConsumerState<_MushafAyahSheet> {
                                 );
                               }
                             },
-                            icon: Icon(
-                              isPlayingThis ? Icons.pause : Icons.play_arrow,
+                            icon: AppIcon(
+                              isPlayingThis ? AppIcons.pause : AppIcons.playFilled,
                               size: 22,
                             ),
                             style: IconButton.styleFrom(
@@ -2420,7 +2422,7 @@ class _MushafAyahSheetState extends ConsumerState<_MushafAyahSheet> {
                       const SizedBox(width: 12),
                       IconButton.filled(
                         onPressed: () => _shareVerse(verse, settings),
-                        icon: const Icon(Icons.share_outlined, size: 22),
+                        icon: const AppIcon(AppIcons.share, size: 22),
                         style: IconButton.styleFrom(
                           backgroundColor: colorScheme.primaryContainer,
                           foregroundColor: colorScheme.onPrimaryContainer,
@@ -2447,8 +2449,8 @@ class _MushafAyahSheetState extends ConsumerState<_MushafAyahSheet> {
                             );
                           }
                         },
-                        icon: Icon(
-                          _bookmarked == true ? Icons.bookmark : Icons.bookmark_outline,
+                        icon: AppIcon(
+                          _bookmarked == true ? AppIcons.bookmarkFilled : AppIcons.bookmark,
                           size: 22,
                         ),
                         style: IconButton.styleFrom(
@@ -2463,7 +2465,7 @@ class _MushafAyahSheetState extends ConsumerState<_MushafAyahSheet> {
                       const SizedBox(width: 12),
                       IconButton.filled(
                         onPressed: () => _copyVerse(verse, settings),
-                        icon: const Icon(Icons.copy_rounded, size: 22),
+                        icon: const AppIcon(AppIcons.copy, size: 22),
                         style: IconButton.styleFrom(
                           backgroundColor: colorScheme.primaryContainer,
                           foregroundColor: colorScheme.onPrimaryContainer,
@@ -2483,7 +2485,7 @@ class _MushafAyahSheetState extends ConsumerState<_MushafAyahSheet> {
                             ),
                           );
                         },
-                        icon: const Icon(Icons.flag_outlined, size: 22),
+                        icon: const AppIcon(AppIcons.flag, size: 22),
                         style: IconButton.styleFrom(
                           backgroundColor: colorScheme.primaryContainer,
                           foregroundColor: colorScheme.onPrimaryContainer,

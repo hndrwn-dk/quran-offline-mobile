@@ -1,5 +1,7 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:quran_offline/app/app_theme.dart';
 import 'package:quran_offline/core/explore/explore_favorite.dart';
 import 'package:quran_offline/core/explore/favorite_display.dart';
 import 'package:quran_offline/core/providers/asma_catalog_provider.dart';
@@ -190,7 +192,7 @@ class _ExploreFavoritesPageState extends ConsumerState<ExploreFavoritesPage> {
           IconButton(
             tooltip: AppLocalizations.getExploreFavoritesSearchHint(lang),
             onPressed: () => setState(() => _searchOpen = !_searchOpen),
-            icon: const Icon(Icons.search),
+            icon: const AppIcon(AppIcons.search),
           ),
       ],
       body: displays.isEmpty
@@ -221,7 +223,7 @@ class _ExploreFavoritesPageState extends ConsumerState<ExploreFavoritesPage> {
                   dismissKey: ValueKey(display.favorite.key),
                   backgroundLabel:
                       AppLocalizations.getExploreFavoritesSwipeDelete(lang),
-                  backgroundIcon: Icons.heart_broken_outlined,
+                  backgroundIcon: AppIcons.heart,
                   onDismissed: () => _remove(display.favorite, lang),
                   child: FavoriteItemCard(
                     display: display,
@@ -285,11 +287,11 @@ class _FavoritesFilters extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             child: Row(
               children: [
-                _chip(null, 'all', total),
+                _chip(context, null, 'all', total),
                 for (final kind in ExploreFavoriteKind.values)
                   if (counts[kind] != null) ...[
                     const SizedBox(width: 8),
-                    _chip(kind, kind.name, counts[kind]!),
+                    _chip(context, kind, kind.name, counts[kind]!),
                   ],
               ],
             ),
@@ -308,8 +310,18 @@ class _FavoritesFilters extends StatelessWidget {
     );
   }
 
-  Widget _chip(ExploreFavoriteKind? kind, String key, int count) {
+  Widget _chip(
+    BuildContext context,
+    ExploreFavoriteKind? kind,
+    String key,
+    int count,
+  ) {
+    final colorScheme = Theme.of(context).colorScheme;
     return FilterChip(
+      backgroundColor: colorScheme.card,
+      selectedColor: colorScheme.tint,
+      side: BorderSide.none,
+      shape: const StadiumBorder(),
       label: Text(
         AppLocalizations.getExploreFavoriteFilterChip(key, count, lang),
       ),
@@ -339,14 +351,14 @@ class _FavoritesEmpty extends ConsumerWidget {
               width: 88,
               height: 88,
               decoration: BoxDecoration(
-                color: colorScheme.primaryContainer,
+                color: colorScheme.tint,
                 shape: BoxShape.circle,
               ),
               alignment: Alignment.center,
-              child: Icon(
-                Icons.favorite_border,
+              child: AppIcon(
+                AppIcons.heart,
                 size: 36,
-                color: colorScheme.primary,
+                color: colorScheme.onTint,
               ),
             ),
             const SizedBox(height: 20),

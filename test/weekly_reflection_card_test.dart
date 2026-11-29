@@ -7,6 +7,8 @@ import 'package:quran_offline/core/providers/reflection_pick_provider.dart';
 import 'package:quran_offline/features/home/widgets/home_cta_buttons.dart';
 import 'package:quran_offline/features/read/widgets/weekly_reflection_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:quran_offline/core/widgets/app_icons.dart';
+import 'helpers/app_icon_finder.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -68,7 +70,12 @@ void main() {
     );
     expect(reflectionText.maxLines, 2);
     expect(reflectionText.overflow, TextOverflow.ellipsis);
-    expect(reflectionText.style?.color, const Color(0xFF5F6459));
+    expect(
+      reflectionText.style?.color,
+      Theme.of(tester.element(find.byType(WeeklyReflectionCard)))
+          .colorScheme
+          .onSurfaceVariant,
+    );
   });
 
   testWidgets('home card replaces the round arrow with a text action', (
@@ -112,7 +119,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Baca ayatnya'), findsOneWidget);
-    expect(find.byIcon(Icons.arrow_forward), findsOneWidget);
+    expect(findAppIcon(AppIcons.arrowForward), findsOneWidget);
     expect(find.byType(HomeCircleArrowButton), findsNothing);
   });
 }

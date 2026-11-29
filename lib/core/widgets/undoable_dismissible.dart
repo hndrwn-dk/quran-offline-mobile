@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 
 /// Swipe-left row that reveals a destructive action.
@@ -11,7 +12,7 @@ class UndoableDismissible extends StatelessWidget {
     required this.child,
     required this.onDismissed,
     required this.backgroundLabel,
-    this.backgroundIcon = Icons.delete_outline,
+    this.backgroundIcon = AppIcons.trash,
     this.borderRadius = const BorderRadius.all(Radius.circular(16)),
   });
 
@@ -19,7 +20,7 @@ class UndoableDismissible extends StatelessWidget {
   final Widget child;
   final VoidCallback onDismissed;
   final String backgroundLabel;
-  final IconData backgroundIcon;
+  final AppIconData backgroundIcon;
   final BorderRadius borderRadius;
 
   @override
@@ -39,7 +40,7 @@ class UndoableDismissible extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(backgroundIcon, color: colorScheme.onError),
+            AppIcon(backgroundIcon, color: colorScheme.onError),
             const SizedBox(width: 8),
             Text(
               backgroundLabel,
