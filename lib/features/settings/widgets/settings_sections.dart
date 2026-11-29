@@ -60,8 +60,9 @@ class SettingsSectionHeader extends StatelessWidget {
       child: Text(
         title,
         style: Theme.of(context).textTheme.titleSmall?.copyWith(
-              // Primary in light; the brighter on-tint green in dark.
-              color: Theme.of(context).colorScheme.onTint,
+              // Section titles are structure: primary in light and dark (on
+              // the card, not the tint, so dark primary keeps its contrast).
+              color: Theme.of(context).colorScheme.primary,
               fontWeight: FontWeight.w700,
             ),
       ),
