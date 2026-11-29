@@ -9,6 +9,7 @@ import 'package:quran_offline/core/widgets/app_search_field.dart';
 import 'package:quran_offline/core/widgets/quran_arabic_text.dart';
 import 'package:quran_offline/features/notes/notes_screen.dart';
 import 'package:quran_offline/features/bookmarks/open_bookmark.dart';
+import 'package:quran_offline/core/widgets/app_icons.dart';
 
 class BookmarksScreen extends ConsumerStatefulWidget {
   const BookmarksScreen({super.key});
@@ -109,7 +110,7 @@ class _BookmarksScreenState extends ConsumerState<BookmarksScreen> {
             ? Row(
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.close),
+                    icon: const AppIcon(AppIcons.close),
                     onPressed: _clearSelection,
                   ),
                   const SizedBox(width: 4),
@@ -131,8 +132,8 @@ class _BookmarksScreenState extends ConsumerState<BookmarksScreen> {
                       ),
                     ),
                     alignment: Alignment.center,
-                    child: Icon(
-                      Icons.bookmark_rounded,
+                    child: AppIcon(
+                      AppIcons.bookmarkFilled,
                       size: 18,
                       color: colorScheme.onSurface,
                     ),
@@ -156,7 +157,7 @@ class _BookmarksScreenState extends ConsumerState<BookmarksScreen> {
         actions: _selectionMode
             ? [
                 IconButton(
-                  icon: const Icon(Icons.select_all),
+                  icon: const AppIcon(AppIcons.checkCircle),
                   tooltip: AppLocalizations.getActionTooltip(
                     'select_all',
                     settings.appLanguage,
@@ -167,7 +168,7 @@ class _BookmarksScreenState extends ConsumerState<BookmarksScreen> {
                   },
                 ),
                 IconButton(
-                  icon: const Icon(Icons.delete_outline),
+                  icon: const AppIcon(AppIcons.trash),
                   tooltip: AppLocalizations.getActionTooltip(
                     'delete_selected',
                     settings.appLanguage,
@@ -191,7 +192,7 @@ class _BookmarksScreenState extends ConsumerState<BookmarksScreen> {
             : _searchMode
                 ? [
                     IconButton(
-                      icon: const Icon(Icons.close),
+                      icon: const AppIcon(AppIcons.close),
                       tooltip: AppLocalizations.getActionTooltip(
                         'close_search',
                         settings.appLanguage,
@@ -206,7 +207,7 @@ class _BookmarksScreenState extends ConsumerState<BookmarksScreen> {
                   ]
                 : [
                     IconButton(
-                      icon: const Icon(Icons.note_outlined),
+                      icon: const AppIcon(AppIcons.note),
                       tooltip: AppLocalizations.getActionTooltip(
                         'view_notes',
                         settings.appLanguage,
@@ -221,7 +222,7 @@ class _BookmarksScreenState extends ConsumerState<BookmarksScreen> {
                       },
                     ),
                     IconButton(
-                      icon: const Icon(Icons.sort),
+                      icon: const AppIcon(AppIcons.sort),
                       tooltip: AppLocalizations.getActionTooltip(
                         'sort_and_filter',
                         settings.appLanguage,
@@ -229,7 +230,7 @@ class _BookmarksScreenState extends ConsumerState<BookmarksScreen> {
                       onPressed: () => _showSortFilterDialog(context, ref),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.search),
+                      icon: const AppIcon(AppIcons.search),
                       tooltip: AppLocalizations.getMenuText(
                         'search',
                         settings.appLanguage,
@@ -461,7 +462,7 @@ class _BookmarksScreenState extends ConsumerState<BookmarksScreen> {
                                 if (!_selectionMode) ...[
                                   const SizedBox(width: 8),
                                   IconButton(
-                                    icon: Icon(Icons.delete_outline, color: colorScheme.onSurfaceVariant),
+                                    icon: AppIcon(AppIcons.trash, color: colorScheme.onSurfaceVariant),
                                     tooltip: AppLocalizations.getActionTooltip(
                                       'delete_bookmark',
                                       settings.appLanguage,
@@ -514,7 +515,7 @@ class _BookmarksScreenState extends ConsumerState<BookmarksScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: const Icon(Icons.delete_outline),
+              leading: const AppIcon(AppIcons.trash),
               title: Text(AppLocalizations.getSettingsText('delete', appLanguage)),
               onTap: () async {
                 Navigator.pop(context);

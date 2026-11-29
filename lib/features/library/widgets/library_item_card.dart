@@ -1,3 +1,4 @@
+import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:quran_offline/app/app_theme.dart';
 import 'package:quran_offline/core/widgets/app_surface.dart';
@@ -124,8 +125,8 @@ class LibraryItemCard extends StatelessWidget {
                     else if (showChevron && !selectionMode)
                       Padding(
                         padding: const EdgeInsets.only(left: 2),
-                        child: Icon(
-                          Icons.chevron_right,
+                        child: AppIcon(
+                          AppIcons.chevronRight,
                           size: 22,
                           color: colorScheme.onSurfaceVariant
                               .withValues(alpha: 0.6),

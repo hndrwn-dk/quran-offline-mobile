@@ -9,6 +9,7 @@ import 'package:quran_offline/core/utils/app_localizations.dart';
 import 'package:quran_offline/core/widgets/app_search_field.dart';
 import 'package:quran_offline/features/reader/reader_screen.dart';
 import 'package:quran_offline/features/reader/widgets/note_editor_dialog.dart';
+import 'package:quran_offline/core/widgets/app_icons.dart';
 
 class NotesScreen extends ConsumerStatefulWidget {
   const NotesScreen({super.key});
@@ -63,8 +64,8 @@ class _NotesScreenState extends ConsumerState<NotesScreen> {
                 ),
               ),
               alignment: Alignment.center,
-              child: Icon(
-                Icons.note_rounded,
+              child: AppIcon(
+                AppIcons.note,
                 size: 18,
                 color: colorScheme.onSurface,
               ),
@@ -88,7 +89,7 @@ class _NotesScreenState extends ConsumerState<NotesScreen> {
         actions: _searchMode
             ? [
                 IconButton(
-                  icon: const Icon(Icons.close),
+                  icon: const AppIcon(AppIcons.close),
                   tooltip: AppLocalizations.getActionTooltip(
                     'close_search',
                     settings.appLanguage,
@@ -104,7 +105,7 @@ class _NotesScreenState extends ConsumerState<NotesScreen> {
             : [
                 if (_filterSurahId != null)
                   IconButton(
-                    icon: const Icon(Icons.filter_alt),
+                    icon: const AppIcon(AppIcons.filter),
                     tooltip: AppLocalizations.getActionTooltip(
                       'clear_filter',
                       settings.appLanguage,
@@ -116,7 +117,7 @@ class _NotesScreenState extends ConsumerState<NotesScreen> {
                     },
                   ),
                 IconButton(
-                  icon: const Icon(Icons.search),
+                  icon: const AppIcon(AppIcons.search),
                   tooltip: AppLocalizations.getMenuText(
                     'search',
                     settings.appLanguage,
@@ -316,7 +317,7 @@ class _NotesScreenState extends ConsumerState<NotesScreen> {
                                 ),
                                 const SizedBox(width: 8),
                                 IconButton(
-                                  icon: Icon(Icons.edit_outlined, color: colorScheme.onSurfaceVariant),
+                                  icon: AppIcon(AppIcons.pencil, color: colorScheme.onSurfaceVariant),
                                   tooltip: AppLocalizations.getActionTooltip(
                                     'edit_note',
                                     settings.appLanguage,
