@@ -2491,7 +2491,7 @@ class AppLocalizations {
 
   static String getMushafGestureHint(String language) {
     return switch (language) {
-      'id' => 'Ketuk ayat untuk putar. Tahan untuk arti & bookmark.',
+      'id' => 'Ketuk ayat untuk putar. Tahan untuk arti & penanda.',
       'en' => 'Tap a verse to play. Long-press for meaning & bookmark.',
       'zh' => '点按播放经文。长按查看释义与书签。',
       'ja' => 'タップで再生。長押しで意味とブックマーク。',
@@ -3953,7 +3953,7 @@ class AppLocalizations {
 
   static String _getBookmarksEmpty(String language) {
     return switch (language) {
-      'id' => 'Belum ada bookmark',
+      'id' => 'Belum ada penanda',
       'en' => 'No bookmarks yet',
       'zh' => '还没有书签',
       'ja' => 'ブックマークがまだありません',
@@ -6007,7 +6007,7 @@ class AppLocalizations {
 
   static String _getBookmarkOrganize(String language) {
     return switch (language) {
-      'id' => 'Organisir Bookmark',
+      'id' => 'Atur penanda',
       'en' => 'Organize Bookmark',
       'zh' => '整理书签',
       'ja' => 'ブックマークを整理',
@@ -7233,7 +7233,7 @@ class AppLocalizations {
           _ => 'Sort & Filter',
         },
       'delete_bookmark' => switch (language) {
-          'id' => 'Hapus bookmark',
+          'id' => 'Hapus penanda',
           'en' => 'Delete bookmark',
           'zh' => '删除书签',
           'ja' => 'ブックマークを削除',
@@ -7247,7 +7247,7 @@ class AppLocalizations {
           _ => 'Cancel selection',
         },
       'select_bookmarks' => switch (language) {
-          'id' => 'Pilih bookmark',
+          'id' => 'Pilih penanda',
           'en' => 'Select bookmarks',
           'zh' => '选择书签',
           'ja' => 'ブックマークを選択',

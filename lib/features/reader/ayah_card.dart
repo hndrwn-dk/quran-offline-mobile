@@ -144,6 +144,9 @@ class _AyahCardState extends ConsumerState<AyahCard> {
             : null;
 
     return GestureDetector(
+      // Opaque so a long-press on the card's empty space opens the sheet
+      // too, not only a press on the text.
+      behavior: HitTestBehavior.opaque,
       onLongPress: () => _showAyahActions(context, settings, hasNote, highlightColor),
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
