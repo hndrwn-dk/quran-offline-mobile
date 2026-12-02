@@ -10,19 +10,6 @@ import 'package:quran_offline/features/read/widgets/mushaf_page_turn_picker.dart
 /// Re-enable when QPC V2 glyph Mushaf font-size slider is wired again.
 const kMushafGlyphTextSettingsUiEnabled = false;
 
-/// Whether the Mushaf AppBar "Tampilan Mushaf" entry should show.
-///
-/// Legacy Mushaf always shows it. Glyph Mushaf shows it once the font slider is
-/// re-enabled or when the window can show a two-page spread (so the spread
-/// toggle stays reachable). Phones reach the page-turn choice in Settings.
-Future<bool> isMushafTextSettingsAppBarVisible(BuildContext context) async {
-  // Read MediaQuery before the await so the context is not reused across a gap.
-  final spreadFits = mushafSpreadAvailable(context);
-  if (!await QpcV2MushafLayout.isAvailable()) return true;
-  if (kMushafGlyphTextSettingsUiEnabled) return true;
-  return spreadFits;
-}
-
 /// Approximate reader chrome (status bar + AppBar + system bottom inset).
 const double kMushafReaderChromeHeight = 140.0;
 

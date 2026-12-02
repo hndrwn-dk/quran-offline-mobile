@@ -89,6 +89,10 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
   /// True once a two page spread fits this window (set in didChangeDependencies).
   bool _spread = false;
 
+  /// Whether the last build showed the turn stage (book/instant) rather than
+  /// the swipe pager. Null before the first build.
+  bool? _builtTurnStage;
+
   /// AppBar + badge visibility in framed mode (immersive reading).
   bool _chromeVisible = true;
   bool _chromeInitialized = false;
@@ -550,6 +554,10 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
     ref.watch(settingsProvider.select((s) => s.mushafFontSize));
     ref.watch(settingsProvider.select((s) => s.mushafPageTurn));
     final turnStyle = _turnStyle;
+    // The turn stage pages without moving [_controller]; coming back to the
+    // swipe pager, start it at the page in view instead of a stale one.
+    if (turnStyle == null && _builtTurnStage == true) _replaceController();
+    _builtTurnStage = turnStyle != null;
 
     ref.listen<bool>(
       settingsProvider.select((s) => s.mushafTwoPageSpread),
@@ -1315,51 +1323,26 @@ Future<(int, int)?> _juzRangeForPages(
 ///
 /// Shown for legacy Mushaf, when the glyph slider flag is on, or when the window
 /// can show a spread (so the two-page toggle stays reachable).
-class _MushafTextSettingsAction extends StatefulWidget {
+/// "Tampilan Mushaf" entry (Aa). Shown on every window size: the page turn
+/// applies everywhere, and the spread toggle joins it when a spread fits.
+class _MushafTextSettingsAction extends ConsumerWidget {
   const _MushafTextSettingsAction();
 
   @override
-  State<_MushafTextSettingsAction> createState() =>
-      _MushafTextSettingsActionState();
-}
-
-class _MushafTextSettingsActionState extends State<_MushafTextSettingsAction> {
-  Future<bool>? _visibleFuture;
-  bool? _spreadFits;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    // Re-evaluated when the window changes (fold, unfold, rotate): the entry
-    // follows whether a spread fits.
-    final fits = mushafSpreadAvailable(context);
-    if (_visibleFuture != null && fits == _spreadFits) return;
-    _spreadFits = fits;
-    _visibleFuture = isMushafTextSettingsAppBarVisible(context);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return FutureBuilder<bool>(
-      future: _visibleFuture,
-      builder: (context, snapshot) {
-        if (snapshot.data != true) return const SizedBox.shrink();
-        final appLanguage = ProviderScope.containerOf(context, listen: false)
-            .read(settingsProvider)
-            .appLanguage;
-        return ReaderTextSettingsAction(
-          tooltip: AppLocalizations.getSettingsText(
-            'mushaf_display_title',
-            appLanguage,
-          ),
-          onPressed: () {
-            showModalBottomSheet(
-              context: context,
-              isScrollControlled: true,
-              backgroundColor: Colors.transparent,
-              builder: (context) => const MushafTextSettingsDialog(),
-            );
-          },
+  Widget build(BuildContext context, WidgetRef ref) {
+    final appLanguage =
+        ref.watch(settingsProvider.select((s) => s.appLanguage));
+    return ReaderTextSettingsAction(
+      tooltip: AppLocalizations.getSettingsText(
+        'mushaf_display_title',
+        appLanguage,
+      ),
+      onPressed: () {
+        showModalBottomSheet(
+          context: context,
+          isScrollControlled: true,
+          backgroundColor: Colors.transparent,
+          builder: (context) => const MushafTextSettingsDialog(),
         );
       },
     );
