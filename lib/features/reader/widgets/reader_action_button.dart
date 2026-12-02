@@ -89,6 +89,8 @@ class _ReaderActionButtonState extends State<ReaderActionButton> {
         visualDensity: VisualDensity.compact,
         padding: EdgeInsets.zero,
         constraints: ReaderActionButton.constraints,
+        // The button is a little taller than wide; keep the ink a circle.
+        style: IconButton.styleFrom(shape: const CircleBorder()),
         onPressed: widget.onPressed,
       ),
     );
