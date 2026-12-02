@@ -3700,24 +3700,24 @@ class AppLocalizations {
   static List<String> getWhatsNewNotes(String language) {
     return switch (language) {
       'id' => const [
-          'Widget layar utama baru: lihat progres baca dan renungan minggu ini',
-          'Ayat renungan di widget memakai tulisan Mushaf, lengkap dengan terjemahan',
-          'Kartu "Yang baru" di Beranda menampilkan fitur baru setelah update',
+          'Tampilan baru yang lebih bersih: kartu, daftar, dan ikon di seluruh aplikasi',
+          'Tahan di mana saja pada kartu ayat untuk menyorot, mencatat, atau menyimpan penanda',
+          'Konten tidak lagi tertutup pemutar mini saat tilawah diputar',
         ],
       'zh' => const [
-          '全新主屏幕小组件：查看阅读进度和本周思考',
-          '小组件以古兰经字体显示本周经文，并附译文',
-          '主页新增"新功能"卡片，更新后即可查看新功能',
+          '全新简洁外观：全应用的卡片、列表和图标焕然一新',
+          '长按经文卡片任意位置即可高亮、添加笔记或书签',
+          '播放诵读时，内容不再被迷你播放器遮挡',
         ],
       'ja' => const [
-          '新しいホーム画面ウィジェット：読書の進み具合と今週の黙想を表示',
-          'ウィジェットは今週のアーヤをムスハフの書体と翻訳で表示',
-          'ホームの「新機能」カードで、アップデート後の新しい機能を確認できます',
+          'すっきりした新しいデザイン：アプリ全体のカード、リスト、アイコンを刷新',
+          '節カードのどこでも長押しして、ハイライト、メモ、ブックマークを追加',
+          '朗誦の再生中も、コンテンツがミニプレーヤーに隠れなくなりました',
         ],
       _ => const [
-          "New home screen widget: see your reading progress and this week's reflection",
-          "The widget shows this week's ayah in Mushaf script, with its translation",
-          'A "What\'s new" card on Home shows new features after an update',
+          'A cleaner new look: cards, lists, and icons across the app',
+          'Long-press anywhere on a verse card to highlight, add a note, or bookmark',
+          'Content no longer hides behind the mini player while a recitation plays',
         ],
     };
   }
