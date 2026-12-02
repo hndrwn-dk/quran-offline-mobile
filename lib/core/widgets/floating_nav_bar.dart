@@ -4,8 +4,10 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/app/app_theme.dart';
 import 'package:quran_offline/core/utils/system_bottom_inset.dart';
+import 'package:quran_offline/features/audio/global_recitation_bar.dart';
 
 /// Space tab content needs so it clears the floating pill.
 ///
@@ -18,16 +20,21 @@ double floatingNavBarBottomPadding(MediaQueryData mediaQuery) {
       mediaQuery.viewPadding.bottom;
 }
 
-/// Insets [child] by [floatingNavBarBottomPadding].
-class FloatingNavBarInset extends StatelessWidget {
+/// Insets [child] by [floatingNavBarBottomPadding], plus the mini player's
+/// height while [GlobalRecitationBar] shows above the nav bar.
+class FloatingNavBarInset extends ConsumerWidget {
   const FloatingNavBarInset({super.key, required this.child});
 
   final Widget child;
 
   @override
-  Widget build(BuildContext context) {
-    final bottom = floatingNavBarBottomPadding(MediaQuery.of(context));
-    if (bottom <= 0) return child;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final navBar = floatingNavBarBottomPadding(MediaQuery.of(context));
+    if (navBar <= 0) return child;
+    final bottom = navBar +
+        (ref.watch(showGlobalRecitationBarProvider)
+            ? GlobalRecitationBar.extentAboveNavBar
+            : 0);
     return Padding(
       padding: EdgeInsets.only(bottom: bottom),
       child: child,
