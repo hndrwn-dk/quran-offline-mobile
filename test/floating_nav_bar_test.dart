@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quran_offline/core/widgets/floating_nav_bar.dart';
 import 'package:quran_offline/core/widgets/app_icons.dart';
+import 'package:quran_offline/features/audio/global_recitation_bar.dart';
 
 void main() {
   const destinations = <FloatingNavDestination>[
@@ -164,6 +166,38 @@ void main() {
         const MediaQueryData(viewInsets: EdgeInsets.only(bottom: 320)),
       ),
       0,
+    );
+  });
+
+  Future<double> insetBottom(WidgetTester tester, {required bool playing}) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          showGlobalRecitationBarProvider.overrideWithValue(playing),
+        ],
+        child: const MediaQuery(
+          data: MediaQueryData(viewPadding: EdgeInsets.only(bottom: 20)),
+          child: FloatingNavBarInset(child: SizedBox.expand()),
+        ),
+      ),
+    );
+    final padding = tester.widget<Padding>(
+      find.descendant(
+        of: find.byType(FloatingNavBarInset),
+        matching: find.byType(Padding),
+      ),
+    );
+    return (padding.padding as EdgeInsets).bottom;
+  }
+
+  testWidgets('tab clearance includes the mini player while it shows',
+      (tester) async {
+    const navBar =
+        FloatingNavBar.barHeight + FloatingNavBar.bottomMargin + 20;
+    expect(await insetBottom(tester, playing: false), navBar);
+    expect(
+      await insetBottom(tester, playing: true),
+      navBar + GlobalRecitationBar.extentAboveNavBar,
     );
   });
 }

@@ -56,6 +56,14 @@ class GlobalRecitationBar extends ConsumerWidget {
 
   static const double _capsuleHeight = 56;
   static const double _horizontalMargin = 16;
+  static const double _topGap = 6;
+  static const double _bottomGapAboveNav = 8;
+
+  /// Height the bar takes above the home nav bar while it shows
+  /// (`padForSystemBottomInset: false`). Tab content adds this to its
+  /// bottom clearance so the last rows are not hidden behind the bar.
+  static const double extentAboveNavBar =
+      _topGap + _capsuleHeight + _bottomGapAboveNav;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -84,9 +92,9 @@ class GlobalRecitationBar extends ConsumerWidget {
     final capsule = Padding(
       padding: EdgeInsets.fromLTRB(
         _horizontalMargin,
-        6,
+        _topGap,
         _horizontalMargin,
-        padForSystemBottomInset ? 12 : 8,
+        padForSystemBottomInset ? 12 : _bottomGapAboveNav,
       ),
       child: DecoratedBox(
         key: const Key('global_recitation_capsule'),
