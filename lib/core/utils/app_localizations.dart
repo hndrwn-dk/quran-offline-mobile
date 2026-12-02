@@ -5879,7 +5879,7 @@ class AppLocalizations {
       'id' => 'Catatan',
       'en' => 'Note',
       'zh' => '笔记',
-      'ja' => 'ノート',
+      'ja' => 'メモ',
       _ => 'Note',
     };
   }
@@ -5889,7 +5889,7 @@ class AppLocalizations {
       'id' => 'Tulis catatan untuk ayat ini...',
       'en' => 'Write a note for this verse...',
       'zh' => '为这节经文写笔记...',
-      'ja' => 'この節のノートを書く...',
+      'ja' => 'この節のメモを書く...',
       _ => 'Write a note for this verse...',
     };
   }
@@ -5899,7 +5899,7 @@ class AppLocalizations {
       'id' => 'Hapus catatan?',
       'en' => 'Delete note?',
       'zh' => '删除笔记？',
-      'ja' => 'ノートを削除しますか？',
+      'ja' => 'メモを削除しますか？',
       _ => 'Delete note?',
     };
   }
@@ -5909,7 +5909,7 @@ class AppLocalizations {
       'id' => 'Catatan ini akan dihapus secara permanen.',
       'en' => 'This note will be permanently deleted.',
       'zh' => '此笔记将被永久删除。',
-      'ja' => 'このノートは完全に削除されます。',
+      'ja' => 'このメモは完全に削除されます。',
       _ => 'This note will be permanently deleted.',
     };
   }
@@ -6000,7 +6000,7 @@ class AppLocalizations {
       'id' => 'Catatan',
       'en' => 'Note',
       'zh' => '笔记',
-      'ja' => 'ノート',
+      'ja' => 'メモ',
       _ => 'Note',
     };
   }
@@ -6992,21 +6992,21 @@ class AppLocalizations {
           'id' => 'Tambah catatan',
           'en' => 'Add note',
           'zh' => '添加笔记',
-          'ja' => 'ノートを追加',
+          'ja' => 'メモを追加',
           _ => 'Add note',
         },
       'edit_note' => switch (language) {
           'id' => 'Edit catatan',
           'en' => 'Edit note',
           'zh' => '编辑笔记',
-          'ja' => 'ノートを編集',
+          'ja' => 'メモを編集',
           _ => 'Edit note',
         },
       'bookmark' => switch (language) {
           'id' => 'Simpan penanda',
           'en' => 'Bookmark',
           'zh' => '添加书签',
-          'ja' => 'ブックマーク',
+          'ja' => 'ブックマークに追加',
           _ => 'Bookmark',
         },
       'remove_bookmark' => switch (language) {
@@ -7222,7 +7222,7 @@ class AppLocalizations {
           'id' => 'Lihat catatan',
           'en' => 'View notes',
           'zh' => '查看笔记',
-          'ja' => 'ノートを表示',
+          'ja' => 'メモを表示',
           _ => 'View notes',
         },
       'sort_and_filter' => switch (language) {
@@ -7264,7 +7264,7 @@ class AppLocalizations {
           'id' => 'Edit catatan',
           'en' => 'Edit note',
           'zh' => '编辑笔记',
-          'ja' => 'ノートを編集',
+          'ja' => 'メモを編集',
           _ => 'Edit note',
         },
       'highlight_color_guide' => switch (language) {
