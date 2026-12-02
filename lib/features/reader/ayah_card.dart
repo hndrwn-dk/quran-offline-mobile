@@ -25,6 +25,7 @@ import 'package:quran_offline/features/reader/widgets/ayah_tafsir_panel.dart';
 import 'package:quran_offline/features/reader/widgets/highlight_color_picker.dart';
 import 'package:quran_offline/features/reader/widgets/note_editor_dialog.dart';
 import 'package:quran_offline/features/reader/widgets/reader_app_bar.dart';
+import 'package:quran_offline/features/reader/widgets/reader_action_button.dart';
 
 class AyahCard extends ConsumerStatefulWidget {
   final Verse verse;
@@ -40,9 +41,6 @@ class AyahCard extends ConsumerStatefulWidget {
 
 class _AyahCardState extends ConsumerState<AyahCard> {
   static const double _rowRadius = 20;
-  static const BoxConstraints _actionConstraints =
-      BoxConstraints(minWidth: 40, minHeight: 44);
-
   bool _isBookmarked = false;
 
   @override
@@ -184,64 +182,35 @@ class _AyahCardState extends ConsumerState<AyahCard> {
                   child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    IconButton(
-                      icon: AppIcon(
-                        isPlayingThis ? AppIcons.pause : AppIcons.play,
-                        size: 20,
-                      ),
+                    ReaderActionButton(
+                      icon: isPlayingThis ? AppIcons.pause : AppIcons.play,
                       color: isCurrentAyah
                           ? playingAccent
                           : colorScheme.onSurfaceVariant,
-                      visualDensity: VisualDensity.compact,
-                      padding: EdgeInsets.zero,
-                      constraints: _actionConstraints,
                       onPressed: () => _togglePlay(audio),
                     ),
-                    IconButton(
-                      icon: const AppIcon(
-                        AppIcons.highlight,
-                        size: 20,
-                      ),
-                      color: displayHighlight != null
-                          ? displayHighlight
-                          : colorScheme.onSurfaceVariant,
-                      visualDensity: VisualDensity.compact,
-                      padding: EdgeInsets.zero,
-                      constraints: _actionConstraints,
+                    ReaderActionButton(
+                      icon: AppIcons.highlight,
+                      color: displayHighlight ?? colorScheme.onSurfaceVariant,
                       onPressed: () => _showHighlightPicker(context),
                     ),
-                    IconButton(
-                      icon: const AppIcon(
-                        AppIcons.note,
-                        size: 20,
-                      ),
+                    ReaderActionButton(
+                      icon: AppIcons.note,
                       color: hasNote
                           ? colorScheme.primary
                           : colorScheme.onSurfaceVariant,
-                      visualDensity: VisualDensity.compact,
-                      padding: EdgeInsets.zero,
-                      constraints: _actionConstraints,
                       onPressed: () => _showNoteEditor(context, noteAsync.valueOrNull?.note),
                     ),
-                    IconButton(
-                      icon: const AppIcon(AppIcons.share, size: 20),
+                    ReaderActionButton(
+                      icon: AppIcons.share,
                       color: colorScheme.onSurfaceVariant,
-                      visualDensity: VisualDensity.compact,
-                      padding: EdgeInsets.zero,
-                      constraints: _actionConstraints,
                       onPressed: () => _shareAyah(context, settings),
                     ),
-                    IconButton(
-                      icon: AppIcon(
-                        _isBookmarked ? AppIcons.bookmarkFilled : AppIcons.bookmark,
-                        size: 20,
-                      ),
+                    ReaderActionButton(
+                      icon: _isBookmarked ? AppIcons.bookmarkFilled : AppIcons.bookmark,
                       color: _isBookmarked
                           ? colorScheme.primary
                           : colorScheme.onSurfaceVariant,
-                      visualDensity: VisualDensity.compact,
-                      padding: EdgeInsets.zero,
-                      constraints: _actionConstraints,
                       onPressed: () async {
                         await toggleBookmark(
                           ref,
