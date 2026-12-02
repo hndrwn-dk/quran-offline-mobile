@@ -89,6 +89,10 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
   /// True once a two page spread fits this window (set in didChangeDependencies).
   bool _spread = false;
 
+  /// Whether the last build showed the turn stage (book/instant) rather than
+  /// the swipe pager. Null before the first build.
+  bool? _builtTurnStage;
+
   /// AppBar + badge visibility in framed mode (immersive reading).
   bool _chromeVisible = true;
   bool _chromeInitialized = false;
@@ -550,6 +554,10 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
     ref.watch(settingsProvider.select((s) => s.mushafFontSize));
     ref.watch(settingsProvider.select((s) => s.mushafPageTurn));
     final turnStyle = _turnStyle;
+    // The turn stage pages without moving [_controller]; coming back to the
+    // swipe pager, start it at the page in view instead of a stale one.
+    if (turnStyle == null && _builtTurnStage == true) _replaceController();
+    _builtTurnStage = turnStyle != null;
 
     ref.listen<bool>(
       settingsProvider.select((s) => s.mushafTwoPageSpread),

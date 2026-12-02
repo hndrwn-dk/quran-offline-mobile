@@ -3,6 +3,8 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quran_offline/core/providers/audio_player_provider.dart';
+import 'package:quran_offline/core/providers/settings_provider.dart';
 import 'package:quran_offline/features/reader/widgets/reader_app_bar.dart';
 import 'package:quran_offline/core/mushaf/mushaf_page_geometry.dart';
 import 'package:quran_offline/core/mushaf/qpc_v2_models.dart';
@@ -444,6 +446,46 @@ void main() {
       await pump(tester, const Size(390, 844));
       expect(styleOf(tester), isNull);
       expect(find.byType(PageView), findsOneWidget);
+    });
+
+    testWidgets('switching to slide keeps the page in view', (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'language': 'id',
+        'appLanguage': 'id',
+        'mushafPageTurn': 'none',
+      });
+      _setViewSize(tester, const Size(390, 844));
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const MaterialApp(home: MushafPageView(initialPage: 3)),
+        ),
+      );
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 40));
+      }
+      expect(styleOf(tester), MushafTurnStyle.none);
+
+      // Next page with the instant turn (swipe right = next, RTL).
+      await tester.drag(find.byType(MushafTurnStage), const Offset(300, 0));
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      expect(container.read(mushafVisiblePageProvider), 4);
+
+      await container
+          .read(settingsProvider.notifier)
+          .updateMushafPageTurn(MushafPageTurn.slide);
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 40));
+      }
+      expect(styleOf(tester), isNull);
+      expect(find.text('Mushaf - Halaman 4'), findsOneWidget);
+      expect(container.read(mushafVisiblePageProvider), 4);
+      final pager = tester.widget<PageView>(find.byType(PageView));
+      expect(pager.controller!.page, 3);
     });
 
     testWidgets('an explicit choice applies on every window', (tester) async {
