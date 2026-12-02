@@ -345,7 +345,8 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 50));
         expect(find.text('Mushaf - Halaman 4'), findsOneWidget);
-        expect(find.byType(ReaderTextSettingsAction), findsNothing);
+        // Phone-size window: Aa stays, for the page turn.
+        expect(find.byType(ReaderTextSettingsAction), findsOneWidget);
 
         tester.view.physicalSize = const Size(933, 704);
         tester.view.displayFeatures = [
