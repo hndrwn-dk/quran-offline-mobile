@@ -298,6 +298,12 @@ class _MushafTurnStageState extends State<MushafTurnStage>
   final ValueNotifier<int> _tick = ValueNotifier(0);
   Timer? _prewarmTimer;
   Timer? _prebuildTimer;
+
+  /// Hidden neighbours painted (nearly transparent) for one idle frame, so the
+  /// first on-screen raster of their page font happens while the reader is
+  /// still, not on the first frame of the turn that reveals them.
+  final Set<int> _warmPaint = {};
+  final Set<int> _warmed = {};
   Size? _lastSize;
   ColorScheme? _lastScheme;
   final PageTurnStats _stats = PageTurnStats();
@@ -609,8 +615,26 @@ class _MushafTurnStageState extends State<MushafTurnStage>
       _snapshot(int.parse(parts[0]), _Side.values.byName(parts[1]));
     }
     _trimCache();
+    _warmUpNeighbours();
     _prebuildTimer?.cancel();
     _prebuildTimer = Timer(kMushafTurnPrebuildDelay, _prebuild);
+  }
+
+  void _warmUpNeighbours() {
+    _warmed.removeWhere((i) => !_window.contains(i));
+    final cold = [_index + 1, _index - 1].where(
+      (i) =>
+          _window.contains(i) &&
+          !_warmed.contains(i) &&
+          (_slots[i]?.painted ?? false),
+    );
+    if (cold.isEmpty) return;
+    setState(() => _warmPaint.addAll(cold));
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _warmed.addAll(_warmPaint);
+      setState(_warmPaint.clear);
+    });
   }
 
   /// Real idle: build one more page ahead (then behind), so a later burst of
@@ -1034,7 +1058,9 @@ class _MushafTurnStageState extends State<MushafTurnStage>
     // ABOVE the top page, clipped to the leaf's side: only axis-aligned
     // rect clips, which the GPU applies as a scissor.
     final Rect? clip;
-    if (!visible) {
+    if (!visible && _warmPaint.contains(index) && turn == null) {
+      clip = null;
+    } else if (!visible) {
       clip = Rect.zero;
     } else if (turn != null && turn.curl && !top) {
       clip = _holeOf(turn) ?? Rect.zero;
@@ -1062,6 +1088,7 @@ class _MushafTurnStageState extends State<MushafTurnStage>
       key: ValueKey<int>(index),
       visible: visible,
       interactive: visible && (turn == null || top),
+      warm: !visible && clip == null,
       clipper: _TurnItemClipper(clip),
       offsetOf: turn != null && !turn.curl && visible
           ? () => _slideOffset(index)
@@ -1161,6 +1188,7 @@ class _TurnItemHost extends StatelessWidget {
     super.key,
     required this.visible,
     required this.interactive,
+    this.warm = false,
     required this.clipper,
     required this.offsetOf,
     required this.tick,
@@ -1169,6 +1197,9 @@ class _TurnItemHost extends StatelessWidget {
 
   final bool visible;
   final bool interactive;
+
+  /// Painted at 1/255 alpha for one frame (see `_warmPaint`).
+  final bool warm;
   final _TurnItemClipper clipper;
   final Offset Function()? offsetOf;
   final ValueListenable<int> tick;
@@ -1183,18 +1214,21 @@ class _TurnItemHost extends StatelessWidget {
         excluding: !visible,
         child: IgnorePointer(
           ignoring: !interactive,
-          child: ClipRect(
-            clipper: clipper,
-            child: offsetOf == null
-                ? child
-                : ValueListenableBuilder<int>(
-                    valueListenable: tick,
-                    child: child,
-                    builder: (context, _, child) => Transform.translate(
-                      offset: offsetOf(),
+          child: Opacity(
+            opacity: warm ? 1 / 255 : 1,
+            child: ClipRect(
+              clipper: clipper,
+              child: offsetOf == null
+                  ? child
+                  : ValueListenableBuilder<int>(
+                      valueListenable: tick,
                       child: child,
+                      builder: (context, _, child) => Transform.translate(
+                        offset: offsetOf(),
+                        child: child,
+                      ),
                     ),
-                  ),
+            ),
           ),
         ),
       ),

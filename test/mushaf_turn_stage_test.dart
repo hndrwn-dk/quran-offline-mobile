@@ -162,6 +162,33 @@ void main() {
     });
   });
 
+  testWidgets('idle paints the hidden neighbours once, nearly transparent',
+      (t) async {
+    await _pump(t);
+    Finder warm(String text) => find.ancestor(
+          of: find.text(text, skipOffstage: false),
+          matching: find.byWidgetPredicate(
+            (w) => w is Opacity && w.opacity < 0.01,
+          ),
+        );
+    expect(warm('page 6'), findsNothing);
+
+    // The idle prewarm runs once the pages have painted and the stage is
+    // still; that frame paints both neighbours under the current page.
+    await t.pump(kMushafTurnPrewarmDelay);
+    expect(warm('page 6'), findsOneWidget);
+    expect(warm('page 4'), findsOneWidget);
+    expect(warm('page 5'), findsNothing);
+
+    // One frame only, and not again for the same pages.
+    await t.pump();
+    expect(warm('page 6'), findsNothing);
+    expect(warm('page 4'), findsNothing);
+    await t.pump(kMushafTurnPrewarmDelay);
+    await t.pump();
+    expect(warm('page 6'), findsNothing);
+  });
+
   testWidgets('Tanpa turns instantly', (t) async {
     final h = await _pump(t, style: MushafTurnStyle.none);
     await t.timedDrag(
