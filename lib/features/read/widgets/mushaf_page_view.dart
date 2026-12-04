@@ -102,6 +102,9 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
   /// on a spread it can be the even one).
   int _settledPageNo = 1;
 
+  /// The reader's finger has moved the spread pager since it last settled.
+  bool _readerDragged = false;
+
   /// Whether the last build showed the turn stage (book/instant) rather than
   /// the swipe pager. Null before the first build.
   bool? _builtTurnStage;
@@ -286,17 +289,22 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
   /// turn stage: the next one opens on the page in view, and a pending swipe
   /// or jump dies with the old one, as does its flag.
   void _abandonSwipe() {
-    final readerSwipe = _pendingPagerIndex != null && !_programmaticPageChange;
+    final readerSwipe = _readerDragged ||
+        (_pendingPagerIndex != null && !_programmaticPageChange);
     if (readerSwipe && _visiblePageNo != _settledPageNo) {
       // The reader's swipe had not settled (it may have taken over a jump):
       // open on the page they last settled on, not on a jump target.
-      _visiblePageNo = _settledPageNo;
-      _activePageNo = null;
       final pageNo = _settledPageNo;
+      _visiblePageNo = pageNo;
+      _activePageNo = pageNo;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) ref.read(mushafVisiblePageProvider.notifier).state = pageNo;
+        if (!mounted) return;
+        ref.read(mushafVisiblePageProvider.notifier).state = pageNo;
+        // An earlier jump may have landed here without saving it.
+        ref.read(lastReadProvider.notifier).saveLastRead(PageSource(pageNo));
       });
     }
+    _readerDragged = false;
     _programmaticPageChange = false;
     _pendingPagerIndex = null;
     _settledPagerIndex = _pagerIndexForPage(_visiblePageNo);
@@ -572,6 +580,7 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
     if ((page - index).abs() > 0.01) return false;
     final pending = _pendingPagerIndex;
     _pendingPagerIndex = null;
+    _readerDragged = false;
     if (index != _settledPagerIndex) {
       // A new spread: the reader's own unless an untouched jump got here.
       _onPagerIndexChanged(index);
@@ -580,19 +589,21 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
     // Back on the spread the reader started from.
     final jumpAbandoned = _pagerIndexForPage(_visiblePageNo) != index;
     if (pending == null && !jumpAbandoned) return false;
+    // A jump that came back here on its own is not the reader's page change.
+    final readerOwned = !_programmaticPageChange || jumpAbandoned;
     _programmaticPageChange = false;
     if (jumpAbandoned) {
       // A jump published its target, then the reader pulled the spread
       // back before it arrived.
       final settledPage = _settledPageNo;
       _visiblePageNo = settledPage;
-      _activePageNo = null;
+      _activePageNo = settledPage;
       ref.read(mushafVisiblePageProvider.notifier).state = settledPage;
       // An earlier jump may have landed here without saving it.
       ref.read(lastReadProvider.notifier).saveLastRead(PageSource(settledPage));
     }
     // Keep this spread's page and recheck completion, which the swipe paused.
-    unawaited(_checkCompletionForPage(_visiblePageNo));
+    if (readerOwned) unawaited(_checkCompletionForPage(_visiblePageNo));
     return false;
   }
 
@@ -603,6 +614,7 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
         notification.dragDetails != null &&
         _spread) {
       _programmaticPageChange = false;
+      _readerDragged = true;
     }
     return false;
   }
