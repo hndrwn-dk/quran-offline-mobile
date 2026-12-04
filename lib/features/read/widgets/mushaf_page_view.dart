@@ -506,6 +506,9 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
           ref.read(audioPlayerProvider).isActive) {
         _userPagedDuringPlayback = true;
       }
+      // The spread in view is leaving: its end page no longer counts for
+      // completion while the swipe is held.
+      if (index != _pagerIndexForPage(_visiblePageNo)) _setEndVisible(false);
       _pendingPagerIndex = index;
     } else {
       _onPagerIndexChanged(index);
@@ -517,13 +520,25 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
     final index = _pendingPagerIndex;
     _pendingPagerIndex = null;
     if (index == null) return false;
-    final pageNo = _spread ? mushafSpreadPageForIndex(index) : index + 1;
-    if (pageNo == _visiblePageNo) {
-      // Swiped back to the spread already in view.
+    if (index == _pagerIndexForPage(_visiblePageNo)) {
+      // Swiped back to the spread already in view: keep its page and
+      // recheck completion, which the swipe paused.
       _programmaticPageChange = false;
+      unawaited(_checkCompletionForPage(_visiblePageNo));
       return false;
     }
     _onPagerIndexChanged(index);
+    return false;
+  }
+
+  /// A drag on a spread takes over any jump still animating, so the change
+  /// it leads to is the reader's own.
+  bool _onSwipePagerScrollStart(ScrollStartNotification notification) {
+    if (notification.depth == 0 &&
+        notification.dragDetails != null &&
+        _spread) {
+      _programmaticPageChange = false;
+    }
     return false;
   }
 
@@ -699,8 +714,11 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
                       _onPagerIndexChanged(index);
                     },
                   )
-                : NotificationListener<ScrollEndNotification>(
-                    onNotification: _onSwipePagerScrollEnd,
+                : NotificationListener<ScrollNotification>(
+                    onNotification: (n) => n is ScrollStartNotification
+                        ? _onSwipePagerScrollStart(n)
+                        : n is ScrollEndNotification &&
+                            _onSwipePagerScrollEnd(n),
                     child: PageView.builder(
                       key: ValueKey<bool>(_spread),
                       controller: _controller,
