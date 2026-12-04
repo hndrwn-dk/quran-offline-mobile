@@ -93,6 +93,11 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
   /// scroll ends so the page-change work does not land mid-swipe.
   int? _pendingPagerIndex;
 
+  /// Pager index the reader last settled on. A jump publishes its target
+  /// page before it arrives, so this, not [_visiblePageNo], says where a
+  /// spread swipe started.
+  int _settledPagerIndex = 0;
+
   /// Whether the last build showed the turn stage (book/instant) rather than
   /// the swipe pager. Null before the first build.
   bool? _builtTurnStage;
@@ -148,6 +153,7 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
     _visiblePageNo = widget.initialPage;
     _scrollToSurahId = widget.targetSurahId;
     _scrollToAyahNo = widget.targetAyahNo;
+    _settledPagerIndex = initialIndex;
     _controller = PageController(initialPage: initialIndex);
     // Defer provider writes: initState can run mid-build (e.g. a push triggered
     // while another widget is building), and writing during build throws.
@@ -254,13 +260,18 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
   }
 
   void _replaceController() {
-    // A pending spread change dies with this pager; so does its flag.
-    if (_pendingPagerIndex != null) _programmaticPageChange = false;
+    // The new pager opens on the page in view: a pending swipe or jump dies
+    // with the old one, and so does its flag.
+    final hadPendingSwipe = _pendingPagerIndex != null;
+    _programmaticPageChange = false;
     _pendingPagerIndex = null;
+    _settledPagerIndex = _pagerIndexForPage(_visiblePageNo);
+    // The abandoned swipe paused completion for the page kept in view.
+    if (hadPendingSwipe) unawaited(_checkCompletionForPage(_visiblePageNo));
     final old = _controller;
     old.removeListener(_onPageControllerTick);
     _controller = PageController(
-      initialPage: _pagerIndexForPage(_visiblePageNo),
+      initialPage: _settledPagerIndex,
     );
     _controller.addListener(_onPageControllerTick);
     _retiredControllers.add(old);
@@ -295,6 +306,9 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
         await db.getVersesByJuz(pageVerses.first.juz),
       );
       if (!mounted || _visiblePageNo != pageNo) return;
+      // A spread swipe held past halfway is leaving this page.
+      final pending = _pendingPagerIndex;
+      if (pending != null && pending != _settledPagerIndex) return;
       _setEndVisible(range?.endPage == pageNo);
     } catch (_) {
       // Completion must never affect reading.
@@ -460,6 +474,7 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
   /// turn settles).
   void _onPagerIndexChanged(int index) {
     final pageNo = _spread ? mushafSpreadPageForIndex(index) : index + 1;
+    _settledPagerIndex = index;
     _visiblePageNo = pageNo;
     _activePageNo = null;
     ref.read(mushafVisiblePageProvider.notifier).state = pageNo;
@@ -508,7 +523,7 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
       }
       // The spread in view is leaving: its end page no longer counts for
       // completion while the swipe is held.
-      if (index != _pagerIndexForPage(_visiblePageNo)) _setEndVisible(false);
+      if (index != _settledPagerIndex) _setEndVisible(false);
       _pendingPagerIndex = index;
     } else {
       _onPagerIndexChanged(index);
@@ -516,18 +531,36 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
   }
 
   bool _onSwipePagerScrollEnd(ScrollEndNotification notification) {
-    if (notification.depth != 0) return false;
-    final index = _pendingPagerIndex;
-    _pendingPagerIndex = null;
-    if (index == null) return false;
-    if (index == _pagerIndexForPage(_visiblePageNo)) {
-      // Swiped back to the spread already in view: keep its page and
-      // recheck completion, which the swipe paused.
-      _programmaticPageChange = false;
-      unawaited(_checkCompletionForPage(_visiblePageNo));
+    if (notification.depth != 0 || !_spread || !_controller.hasClients) {
       return false;
     }
-    _onPagerIndexChanged(index);
+    final page = _controller.page;
+    if (page == null) return false;
+    final index = page.round();
+    // A touch that stops a turn mid-way also ends a scroll; the turn has
+    // not settled yet, so wait for the end that follows the drag.
+    if ((page - index).abs() > 0.01) return false;
+    final pending = _pendingPagerIndex;
+    _pendingPagerIndex = null;
+    if (index != _settledPagerIndex) {
+      // A new spread: the reader's own unless an untouched jump got here.
+      _onPagerIndexChanged(index);
+      return false;
+    }
+    // Back on the spread the reader started from.
+    final jumpAbandoned = _pagerIndexForPage(_visiblePageNo) != index;
+    if (pending == null && !jumpAbandoned) return false;
+    _programmaticPageChange = false;
+    if (jumpAbandoned) {
+      // A jump published its target, then the reader pulled the spread
+      // back before it arrived.
+      final settledPage = mushafSpreadPageForIndex(index);
+      _visiblePageNo = settledPage;
+      _activePageNo = null;
+      ref.read(mushafVisiblePageProvider.notifier).state = settledPage;
+    }
+    // Keep this spread's page and recheck completion, which the swipe paused.
+    unawaited(_checkCompletionForPage(_visiblePageNo));
     return false;
   }
 

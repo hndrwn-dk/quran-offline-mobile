@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quran_offline/core/providers/audio_player_provider.dart';
+import 'package:quran_offline/core/providers/mushaf_navigation_provider.dart';
 import 'package:quran_offline/core/providers/settings_provider.dart';
 import 'package:quran_offline/features/reader/widgets/reader_app_bar.dart';
 import 'package:quran_offline/core/mushaf/mushaf_page_geometry.dart';
@@ -561,6 +562,69 @@ void main() {
         await tester.pump(const Duration(milliseconds: 60));
       }
       expect(container.read(mushafVisiblePageProvider), 2);
+    });
+
+    Future<ProviderContainer> pumpSlideSpread(WidgetTester tester) async {
+      SharedPreferences.setMockInitialValues({
+        'language': 'id',
+        'appLanguage': 'id',
+        'mushafPageTurn': 'slide',
+      });
+      _setViewSize(tester, const Size(933, 704));
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const MaterialApp(home: MushafPageView(initialPage: 3)),
+        ),
+      );
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 40));
+      }
+      expect(container.read(mushafVisiblePageProvider), 3);
+      // A jump to 5-6 starts animating.
+      container.read(mushafJumpRequestProvider.notifier).state =
+          const MushafJumpRequest(pageNo: 5, surahId: 2, token: 1);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 60));
+      return container;
+    }
+
+    testWidgets('a drag that takes over a jump saves the page it lands on',
+        (tester) async {
+      final container = await pumpSlideSpread(tester);
+      final gesture =
+          await tester.startGesture(tester.getCenter(find.byType(PageView)));
+      await gesture.moveBy(const Offset(40, 0));
+      await gesture.moveBy(const Offset(560, 0));
+      await tester.pump();
+      await gesture.up();
+      for (var i = 0; i < 15; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      expect(container.read(mushafVisiblePageProvider), 5);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getInt('last_read_position_id'), 5);
+    });
+
+    testWidgets('pulling a jump back keeps the spread it started from',
+        (tester) async {
+      final container = await pumpSlideSpread(tester);
+      final gesture =
+          await tester.startGesture(tester.getCenter(find.byType(PageView)));
+      await gesture.moveBy(const Offset(-40, 0));
+      await gesture.moveBy(const Offset(-120, 0));
+      await tester.pump();
+      await gesture.up();
+      for (var i = 0; i < 15; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      final pager = tester.widget<PageView>(find.byType(PageView));
+      expect(pager.controller!.page, 1);
+      expect(container.read(mushafVisiblePageProvider), 3);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getInt('last_read_position_id'), 3);
     });
 
     testWidgets('an explicit choice applies on every window', (tester) async {
