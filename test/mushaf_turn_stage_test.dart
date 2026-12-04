@@ -180,11 +180,18 @@ void main() {
     expect(warm('page 4'), findsOneWidget);
     expect(warm('page 5'), findsNothing);
 
-    // One frame only, and not again for the same pages.
+    // One frame only.
     await t.pump();
     expect(warm('page 6'), findsNothing);
     expect(warm('page 4'), findsNothing);
+
+    // The idle prebuild adds a page and runs the prewarm again; the same
+    // neighbours are not painted a second time.
+    await t.pump(kMushafTurnPrebuildDelay);
+    await t.pump();
     await t.pump(kMushafTurnPrewarmDelay);
+    expect(warm('page 6'), findsNothing);
+    expect(warm('page 4'), findsNothing);
     await t.pump();
     expect(warm('page 6'), findsNothing);
   });

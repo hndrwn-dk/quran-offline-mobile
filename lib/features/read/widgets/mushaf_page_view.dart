@@ -254,6 +254,8 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
   }
 
   void _replaceController() {
+    // A pending spread change dies with this pager; so does its flag.
+    if (_pendingPagerIndex != null) _programmaticPageChange = false;
     _pendingPagerIndex = null;
     final old = _controller;
     old.removeListener(_onPageControllerTick);
@@ -498,6 +500,12 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
   /// phones.
   void _onSwipePagerIndexChanged(int index) {
     if (_spread) {
+      // The reader is swiping away during recitation: stop the page sync
+      // now, not only when the swipe ends.
+      if (!_programmaticPageChange &&
+          ref.read(audioPlayerProvider).isActive) {
+        _userPagedDuringPlayback = true;
+      }
       _pendingPagerIndex = index;
     } else {
       _onPagerIndexChanged(index);
