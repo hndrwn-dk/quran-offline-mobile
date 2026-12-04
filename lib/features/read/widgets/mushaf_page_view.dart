@@ -267,13 +267,10 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
   void _replaceController() {
     // The new pager opens on the page in view: a pending swipe or jump dies
     // with the old one, and so does its flag.
-    final pending = _pendingPagerIndex;
-    final readerSwipe = pending != null && !_programmaticPageChange;
-    if (readerSwipe &&
-        pending == _settledPagerIndex &&
-        _visiblePageNo != _settledPageNo) {
-      // The reader pulled a jump back to where they were: open there, not
-      // on the target the jump published.
+    final readerSwipe = _pendingPagerIndex != null && !_programmaticPageChange;
+    if (readerSwipe && _visiblePageNo != _settledPageNo) {
+      // The reader's swipe had not settled (it may have taken over a jump):
+      // open on the page they last settled on, not on a jump target.
       _visiblePageNo = _settledPageNo;
       _activePageNo = null;
       final pageNo = _settledPageNo;
@@ -326,6 +323,9 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
         await db.getVersesByJuz(pageVerses.first.juz),
       );
       if (!mounted || _visiblePageNo != pageNo) return;
+      // A jump publishes its target before it arrives; only a page the
+      // reader has settled on counts.
+      if (_pagerIndexForPage(pageNo) != _settledPagerIndex) return;
       // A spread swipe held past halfway is leaving this page.
       final pending = _pendingPagerIndex;
       if (pending != null && pending != _settledPagerIndex) return;
@@ -466,6 +466,10 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
   /// Remembers which page of the spread the reader interacted with.
   void _markUserPage(int pageNo) {
     _activePageNo = pageNo;
+    // The reader picked this page of the spread they are on.
+    if (_pagerIndexForPage(pageNo) == _settledPagerIndex) {
+      _settledPageNo = pageNo;
+    }
     if (!mounted) return;
     ref.read(mushafVisiblePageProvider.notifier).state = pageNo;
     ref.read(lastReadProvider.notifier).saveLastRead(PageSource(pageNo));
