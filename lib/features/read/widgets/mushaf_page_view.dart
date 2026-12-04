@@ -265,8 +265,27 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
   }
 
   void _replaceController() {
-    // The new pager opens on the page in view: a pending swipe or jump dies
-    // with the old one, and so does its flag.
+    _abandonSwipe();
+    final old = _controller;
+    old.removeListener(_onPageControllerTick);
+    _controller = PageController(
+      initialPage: _settledPagerIndex,
+    );
+    _controller.addListener(_onPageControllerTick);
+    _retiredControllers.add(old);
+    // The old PageView is still attached during this build; dispose after it.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      for (final controller in _retiredControllers) {
+        controller.dispose();
+      }
+      _retiredControllers.clear();
+    });
+  }
+
+  /// The swipe pager is replaced (fold, spread setting) or gives way to the
+  /// turn stage: the next one opens on the page in view, and a pending swipe
+  /// or jump dies with the old one, as does its flag.
+  void _abandonSwipe() {
     final readerSwipe = _pendingPagerIndex != null && !_programmaticPageChange;
     if (readerSwipe && _visiblePageNo != _settledPageNo) {
       // The reader's swipe had not settled (it may have taken over a jump):
@@ -285,20 +304,6 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
     // The reader's abandoned swipe paused completion for the page kept in
     // view. An untouched jump is not the reader's own page change: no check.
     if (readerSwipe) unawaited(_checkCompletionForPage(_visiblePageNo));
-    final old = _controller;
-    old.removeListener(_onPageControllerTick);
-    _controller = PageController(
-      initialPage: _settledPagerIndex,
-    );
-    _controller.addListener(_onPageControllerTick);
-    _retiredControllers.add(old);
-    // The old PageView is still attached during this build; dispose after it.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      for (final controller in _retiredControllers) {
-        controller.dispose();
-      }
-      _retiredControllers.clear();
-    });
   }
 
   @override
@@ -583,6 +588,8 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
       _visiblePageNo = settledPage;
       _activePageNo = null;
       ref.read(mushafVisiblePageProvider.notifier).state = settledPage;
+      // An earlier jump may have landed here without saving it.
+      ref.read(lastReadProvider.notifier).saveLastRead(PageSource(settledPage));
     }
     // Keep this spread's page and recheck completion, which the swipe paused.
     unawaited(_checkCompletionForPage(_visiblePageNo));
@@ -681,6 +688,7 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
     // The turn stage pages without moving [_controller]; coming back to the
     // swipe pager, start it at the page in view instead of a stale one.
     if (turnStyle == null && _builtTurnStage == true) _replaceController();
+    if (turnStyle != null && _builtTurnStage == false) _abandonSwipe();
     _builtTurnStage = turnStyle != null;
 
     ref.listen<bool>(

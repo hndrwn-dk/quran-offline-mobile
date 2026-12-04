@@ -738,6 +738,34 @@ void main() {
       expect(container.read(mushafVisiblePageProvider), 3);
     });
 
+    testWidgets('pulling a second jump back saves the page the first one '
+        'reached', (tester) async {
+      final container = await pumpSlideSpread(tester);
+      // The first jump (to 5-6) lands untouched; jumps do not save progress.
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      expect(container.read(mushafVisiblePageProvider), 5);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getInt('last_read_position_id'), 3);
+
+      container.read(mushafJumpRequestProvider.notifier).state =
+          const MushafJumpRequest(pageNo: 9, surahId: 2, token: 2);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 60));
+      final gesture =
+          await tester.startGesture(tester.getCenter(find.byType(PageView)));
+      await gesture.moveBy(const Offset(-40, 0));
+      await gesture.moveBy(const Offset(-120, 0));
+      await tester.pump();
+      await gesture.up();
+      for (var i = 0; i < 15; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      expect(container.read(mushafVisiblePageProvider), 5);
+      expect(prefs.getInt('last_read_position_id'), 5);
+    });
+
     testWidgets('an explicit choice applies on every window', (tester) async {
       await pump(tester, const Size(933, 704), choice: 'slide');
       expect(styleOf(tester), isNull);
