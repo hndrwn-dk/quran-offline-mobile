@@ -89,6 +89,10 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
   /// True once a two page spread fits this window (set in didChangeDependencies).
   bool _spread = false;
 
+  /// Spread swipe pager index reported by onPageChanged, applied when the
+  /// scroll ends so the page-change work does not land mid-swipe.
+  int? _pendingPagerIndex;
+
   /// Whether the last build showed the turn stage (book/instant) rather than
   /// the swipe pager. Null before the first build.
   bool? _builtTurnStage;
@@ -156,9 +160,7 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
       ref.read(mushafSessionActiveProvider.notifier).state = true;
       ref.read(mushafVisiblePageProvider.notifier).state = _visiblePageNo;
       MushafWarmup.beginSession(priorityPage: widget.initialPage);
-      unawaited(
-        MushafLayout.prewarmNeighbors(context, widget.initialPage),
-      );
+      _prewarmAround(widget.initialPage);
       ref
           .read(lastReadProvider.notifier)
           .saveLastRead(PageSource(widget.initialPage));
@@ -170,7 +172,7 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
     if (!_controller.hasClients) return;
     final page = _controller.page;
     if (page == null) return;
-    MushafWarmup.prefetchDuringSwipe(page);
+    MushafWarmup.prefetchDuringSwipe(page, spread: _spread);
   }
 
   @override
@@ -252,6 +254,7 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
   }
 
   void _replaceController() {
+    _pendingPagerIndex = null;
     final old = _controller;
     old.removeListener(_onPageControllerTick);
     _controller = PageController(
@@ -458,22 +461,62 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
     _visiblePageNo = pageNo;
     _activePageNo = null;
     ref.read(mushafVisiblePageProvider.notifier).state = pageNo;
-    MushafLayout.prewarmNeighbors(context, pageNo);
+    _prewarmAround(pageNo);
     if (_programmaticPageChange) {
       _programmaticPageChange = false;
     } else {
       if (ref.read(audioPlayerProvider).isActive) {
         _userPagedDuringPlayback = true;
       }
-      setState(() {
-        _scrollToSurahId = null;
-        _scrollToAyahNo = null;
-        _selectedSurahId = null;
-        _selectedAyahNo = null;
-      });
+      // Rebuilding the pager rebuilds both pages; skip it when nothing is set.
+      if (_scrollToSurahId != null ||
+          _scrollToAyahNo != null ||
+          _selectedSurahId != null ||
+          _selectedAyahNo != null) {
+        setState(() {
+          _scrollToSurahId = null;
+          _scrollToAyahNo = null;
+          _selectedSurahId = null;
+          _selectedAyahNo = null;
+        });
+      }
       ref.read(lastReadProvider.notifier).saveLastRead(PageSource(pageNo));
       unawaited(_checkCompletionForPage(pageNo));
     }
+  }
+
+  /// Prewarms the pages around [pageNo]; with a spread, also the far page of
+  /// the next spread ([pageNo] is the spread's odd, right-hand page).
+  void _prewarmAround(int pageNo) {
+    unawaited(MushafLayout.prewarmNeighbors(context, pageNo));
+    if (_spread) unawaited(MushafLayout.prewarmNeighbors(context, pageNo + 1));
+  }
+
+  /// Swipe pager: onPageChanged fires halfway through the swipe. A spread
+  /// (two pages to rebuild) keeps the index and applies it when the scroll
+  /// ends; a single page applies it at once, which measured smoother on
+  /// phones.
+  void _onSwipePagerIndexChanged(int index) {
+    if (_spread) {
+      _pendingPagerIndex = index;
+    } else {
+      _onPagerIndexChanged(index);
+    }
+  }
+
+  bool _onSwipePagerScrollEnd(ScrollEndNotification notification) {
+    if (notification.depth != 0) return false;
+    final index = _pendingPagerIndex;
+    _pendingPagerIndex = null;
+    if (index == null) return false;
+    final pageNo = _spread ? mushafSpreadPageForIndex(index) : index + 1;
+    if (pageNo == _visiblePageNo) {
+      // Swiped back to the spread already in view.
+      _programmaticPageChange = false;
+      return false;
+    }
+    _onPagerIndexChanged(index);
+    return false;
   }
 
   /// Lembar/Tanpa use the turn stage; Geser (and "Remove animations") the
@@ -648,15 +691,18 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
                       _onPagerIndexChanged(index);
                     },
                   )
-                : PageView.builder(
-                    key: ValueKey<bool>(_spread),
-                    controller: _controller,
-                    // RTL direction: swipe right-to-left = next page/spread.
-                    reverse: true,
-                    onPageChanged: _onPagerIndexChanged,
-                    itemCount:
-                        _spread ? kMushafSpreadCount : kMushafTotalPages,
-                    itemBuilder: _buildPagerItem,
+                : NotificationListener<ScrollEndNotification>(
+                    onNotification: _onSwipePagerScrollEnd,
+                    child: PageView.builder(
+                      key: ValueKey<bool>(_spread),
+                      controller: _controller,
+                      // RTL direction: swipe right-to-left = next page/spread.
+                      reverse: true,
+                      onPageChanged: _onSwipePagerIndexChanged,
+                      itemCount:
+                          _spread ? kMushafSpreadCount : kMushafTotalPages,
+                      itemBuilder: _buildPagerItem,
+                    ),
                   ),
           ),
           if (_resumeHint?.mode == ResumeHintMode.page)

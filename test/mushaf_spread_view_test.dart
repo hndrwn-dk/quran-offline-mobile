@@ -488,6 +488,45 @@ void main() {
       expect(pager.controller!.page, 3);
     });
 
+    testWidgets('slide on a spread applies the page change once it settles',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'language': 'id',
+        'appLanguage': 'id',
+        'mushafPageTurn': 'slide',
+      });
+      _setViewSize(tester, const Size(933, 704));
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const MaterialApp(home: MushafPageView(initialPage: 3)),
+        ),
+      );
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 40));
+      }
+      expect(styleOf(tester), isNull);
+      expect(container.read(mushafVisiblePageProvider), 3);
+
+      // Past halfway (onPageChanged fires) but the finger is still down.
+      final gesture =
+          await tester.startGesture(tester.getCenter(find.byType(PageView)));
+      await gesture.moveBy(const Offset(40, 0));
+      await gesture.moveBy(const Offset(560, 0));
+      await tester.pump();
+      final pager = tester.widget<PageView>(find.byType(PageView));
+      expect(pager.controller!.page, greaterThan(1.5));
+      expect(container.read(mushafVisiblePageProvider), 3);
+
+      await gesture.up();
+      for (var i = 0; i < 15; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      expect(container.read(mushafVisiblePageProvider), 5);
+    });
+
     testWidgets('an explicit choice applies on every window', (tester) async {
       await pump(tester, const Size(933, 704), choice: 'slide');
       expect(styleOf(tester), isNull);
