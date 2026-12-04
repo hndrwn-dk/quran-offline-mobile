@@ -134,31 +134,39 @@ class MushafWarmup {
     await layout.prewarm(page);
   }
 
-  static void prefetchDuringSwipe(double pageIndex) {
+  /// [pageIndex] is the pager position. With [spread] each position is a
+  /// two-page spread (index i = pages 2i+1 and 2i+2), not a single page.
+  static void prefetchDuringSwipe(double pageIndex, {bool spread = false}) {
     if (pageIndex.isNaN) return;
     final tick = (pageIndex * 20).round();
     if (_lastSwipePrefetchTick == tick) return;
     _lastSwipePrefetchTick = tick;
 
-    final floor = pageIndex.floor().clamp(0, 603);
-    final ceil = pageIndex.ceil().clamp(0, 603);
-    final floorPage = floor + 1;
-    final ceilPage = ceil + 1;
+    final maxIndex = spread ? 301 : 603;
+    List<int> pagesAt(int index) =>
+        spread ? [index * 2 + 1, index * 2 + 2] : [index + 1];
+
+    final floor = pageIndex.floor().clamp(0, maxIndex);
+    final ceil = pageIndex.ceil().clamp(0, maxIndex);
     final towardCeil = pageIndex - floor > 0.06;
     final towardFloor = ceil - pageIndex > 0.06;
 
-    final fontPages = <int>{floorPage, ceilPage, 1};
-    if (towardCeil && ceilPage <= 604) fontPages.add(ceilPage + 1);
-    if (towardFloor && floorPage > 1) fontPages.add(floorPage - 1);
+    final fontPages = <int>{...pagesAt(floor), ...pagesAt(ceil), 1};
+    if (towardCeil && ceil < maxIndex) fontPages.addAll(pagesAt(ceil + 1));
+    if (towardFloor && floor > 0) fontPages.addAll(pagesAt(floor - 1));
     QpcV2FontLoader.prefetchPages(fontPages);
 
     // Mid-swipe: rows only; fonts wait in the idle queue.
     final layout = QpcV2MushafLayout(QpcV2MushafLayout.sharedRepository());
-    if (towardCeil && ceilPage <= 604) {
-      unawaited(layout.prewarm(ceilPage));
+    if (towardCeil) {
+      for (final page in pagesAt(ceil)) {
+        unawaited(layout.prewarm(page));
+      }
     }
-    if (towardFloor && floorPage >= 1) {
-      unawaited(layout.prewarm(floorPage));
+    if (towardFloor) {
+      for (final page in pagesAt(floor)) {
+        unawaited(layout.prewarm(page));
+      }
     }
   }
 }

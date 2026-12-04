@@ -89,6 +89,22 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
   /// True once a two page spread fits this window (set in didChangeDependencies).
   bool _spread = false;
 
+  /// Spread swipe pager index reported by onPageChanged, applied when the
+  /// scroll ends so the page-change work does not land mid-swipe.
+  int? _pendingPagerIndex;
+
+  /// Pager index the reader last settled on. A jump publishes its target
+  /// page before it arrives, so this, not [_visiblePageNo], says where a
+  /// spread swipe started.
+  int _settledPagerIndex = 0;
+
+  /// Reading page the reader last settled on ([_settledPagerIndex]'s page;
+  /// on a spread it can be the even one).
+  int _settledPageNo = 1;
+
+  /// The reader's finger has moved the spread pager since it last settled.
+  bool _readerDragged = false;
+
   /// Whether the last build showed the turn stage (book/instant) rather than
   /// the swipe pager. Null before the first build.
   bool? _builtTurnStage;
@@ -144,6 +160,8 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
     _visiblePageNo = widget.initialPage;
     _scrollToSurahId = widget.targetSurahId;
     _scrollToAyahNo = widget.targetAyahNo;
+    _settledPagerIndex = initialIndex;
+    _settledPageNo = widget.initialPage;
     _controller = PageController(initialPage: initialIndex);
     // Defer provider writes: initState can run mid-build (e.g. a push triggered
     // while another widget is building), and writing during build throws.
@@ -156,9 +174,7 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
       ref.read(mushafSessionActiveProvider.notifier).state = true;
       ref.read(mushafVisiblePageProvider.notifier).state = _visiblePageNo;
       MushafWarmup.beginSession(priorityPage: widget.initialPage);
-      unawaited(
-        MushafLayout.prewarmNeighbors(context, widget.initialPage),
-      );
+      _prewarmAround(widget.initialPage);
       ref
           .read(lastReadProvider.notifier)
           .saveLastRead(PageSource(widget.initialPage));
@@ -170,7 +186,7 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
     if (!_controller.hasClients) return;
     final page = _controller.page;
     if (page == null) return;
-    MushafWarmup.prefetchDuringSwipe(page);
+    MushafWarmup.prefetchDuringSwipe(page, spread: _spread);
   }
 
   @override
@@ -252,10 +268,11 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
   }
 
   void _replaceController() {
+    _abandonSwipe();
     final old = _controller;
     old.removeListener(_onPageControllerTick);
     _controller = PageController(
-      initialPage: _pagerIndexForPage(_visiblePageNo),
+      initialPage: _settledPagerIndex,
     );
     _controller.addListener(_onPageControllerTick);
     _retiredControllers.add(old);
@@ -266,6 +283,35 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
       }
       _retiredControllers.clear();
     });
+  }
+
+  /// The swipe pager is replaced (fold, spread setting) or gives way to the
+  /// turn stage: the next one opens on the page in view, and a pending swipe
+  /// or jump dies with the old one, as does its flag.
+  void _abandonSwipe() {
+    final readerSwipe = _readerDragged ||
+        (_pendingPagerIndex != null && !_programmaticPageChange);
+    if (readerSwipe && _visiblePageNo != _settledPageNo) {
+      // The reader's swipe had not settled (it may have taken over a jump):
+      // open on the page they last settled on, not on a jump target.
+      final pageNo = _settledPageNo;
+      _visiblePageNo = pageNo;
+      _activePageNo = pageNo;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        ref.read(mushafVisiblePageProvider.notifier).state = pageNo;
+        // An earlier jump may have landed here without saving it.
+        ref.read(lastReadProvider.notifier).saveLastRead(PageSource(pageNo));
+      });
+    }
+    _readerDragged = false;
+    _programmaticPageChange = false;
+    _pendingPagerIndex = null;
+    _settledPagerIndex = _pagerIndexForPage(_visiblePageNo);
+    _settledPageNo = _visiblePageNo;
+    // The reader's abandoned swipe paused completion for the page kept in
+    // view. An untouched jump is not the reader's own page change: no check.
+    if (readerSwipe) unawaited(_checkCompletionForPage(_visiblePageNo));
   }
 
   @override
@@ -290,6 +336,12 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
         await db.getVersesByJuz(pageVerses.first.juz),
       );
       if (!mounted || _visiblePageNo != pageNo) return;
+      // A jump publishes its target before it arrives; only a page the
+      // reader has settled on counts.
+      if (_pagerIndexForPage(pageNo) != _settledPagerIndex) return;
+      // A spread swipe held past halfway is leaving this page.
+      final pending = _pendingPagerIndex;
+      if (pending != null && pending != _settledPagerIndex) return;
       _setEndVisible(range?.endPage == pageNo);
     } catch (_) {
       // Completion must never affect reading.
@@ -427,6 +479,10 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
   /// Remembers which page of the spread the reader interacted with.
   void _markUserPage(int pageNo) {
     _activePageNo = pageNo;
+    // The reader picked this page of the spread they are on.
+    if (_pagerIndexForPage(pageNo) == _settledPagerIndex) {
+      _settledPageNo = pageNo;
+    }
     if (!mounted) return;
     ref.read(mushafVisiblePageProvider.notifier).state = pageNo;
     ref.read(lastReadProvider.notifier).saveLastRead(PageSource(pageNo));
@@ -455,25 +511,112 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
   /// turn settles).
   void _onPagerIndexChanged(int index) {
     final pageNo = _spread ? mushafSpreadPageForIndex(index) : index + 1;
+    _settledPagerIndex = index;
+    _settledPageNo = pageNo;
     _visiblePageNo = pageNo;
     _activePageNo = null;
     ref.read(mushafVisiblePageProvider.notifier).state = pageNo;
-    MushafLayout.prewarmNeighbors(context, pageNo);
+    _prewarmAround(pageNo);
     if (_programmaticPageChange) {
       _programmaticPageChange = false;
     } else {
       if (ref.read(audioPlayerProvider).isActive) {
         _userPagedDuringPlayback = true;
       }
-      setState(() {
-        _scrollToSurahId = null;
-        _scrollToAyahNo = null;
-        _selectedSurahId = null;
-        _selectedAyahNo = null;
-      });
+      // Rebuilding the pager rebuilds both pages; skip it when nothing is set.
+      if (_scrollToSurahId != null ||
+          _scrollToAyahNo != null ||
+          _selectedSurahId != null ||
+          _selectedAyahNo != null) {
+        setState(() {
+          _scrollToSurahId = null;
+          _scrollToAyahNo = null;
+          _selectedSurahId = null;
+          _selectedAyahNo = null;
+        });
+      }
       ref.read(lastReadProvider.notifier).saveLastRead(PageSource(pageNo));
       unawaited(_checkCompletionForPage(pageNo));
     }
+  }
+
+  /// Prewarms the pages around [pageNo]; with a spread, also the far page of
+  /// the next spread ([pageNo] is the spread's odd, right-hand page).
+  void _prewarmAround(int pageNo) {
+    unawaited(MushafLayout.prewarmNeighbors(context, pageNo));
+    if (_spread) unawaited(MushafLayout.prewarmNeighbors(context, pageNo + 1));
+  }
+
+  /// Swipe pager: onPageChanged fires halfway through the swipe. A spread
+  /// (two pages to rebuild) keeps the index and applies it when the scroll
+  /// ends; a single page applies it at once, which measured smoother on
+  /// phones.
+  void _onSwipePagerIndexChanged(int index) {
+    if (_spread) {
+      // The reader is swiping away during recitation: stop the page sync
+      // now, not only when the swipe ends.
+      if (!_programmaticPageChange &&
+          ref.read(audioPlayerProvider).isActive) {
+        _userPagedDuringPlayback = true;
+      }
+      // The spread in view is leaving: its end page no longer counts for
+      // completion while the swipe is held.
+      if (index != _settledPagerIndex) _setEndVisible(false);
+      _pendingPagerIndex = index;
+    } else {
+      _onPagerIndexChanged(index);
+    }
+  }
+
+  bool _onSwipePagerScrollEnd(ScrollEndNotification notification) {
+    if (notification.depth != 0 || !_spread || !_controller.hasClients) {
+      return false;
+    }
+    final page = _controller.page;
+    if (page == null) return false;
+    final index = page.round();
+    // A touch that stops a turn mid-way also ends a scroll; the turn has
+    // not settled yet, so wait for the end that follows the drag.
+    if ((page - index).abs() > 0.01) return false;
+    final pending = _pendingPagerIndex;
+    _pendingPagerIndex = null;
+    _readerDragged = false;
+    if (index != _settledPagerIndex) {
+      // A new spread: the reader's own unless an untouched jump got here.
+      _onPagerIndexChanged(index);
+      return false;
+    }
+    // Back on the spread the reader started from.
+    final jumpAbandoned = _pagerIndexForPage(_visiblePageNo) != index;
+    if (pending == null && !jumpAbandoned) return false;
+    // A jump that came back here on its own is not the reader's page change.
+    final readerOwned = !_programmaticPageChange || jumpAbandoned;
+    _programmaticPageChange = false;
+    if (jumpAbandoned) {
+      // A jump published its target, then the reader pulled the spread
+      // back before it arrived.
+      final settledPage = _settledPageNo;
+      _visiblePageNo = settledPage;
+      _activePageNo = settledPage;
+      ref.read(mushafVisiblePageProvider.notifier).state = settledPage;
+      // An earlier jump may have landed here without saving it.
+      ref.read(lastReadProvider.notifier).saveLastRead(PageSource(settledPage));
+    }
+    // Keep this spread's page and recheck completion, which the swipe paused.
+    if (readerOwned) unawaited(_checkCompletionForPage(_visiblePageNo));
+    return false;
+  }
+
+  /// A drag on a spread takes over any jump still animating, so the change
+  /// it leads to is the reader's own.
+  bool _onSwipePagerScrollStart(ScrollStartNotification notification) {
+    if (notification.depth == 0 &&
+        notification.dragDetails != null &&
+        _spread) {
+      _programmaticPageChange = false;
+      _readerDragged = true;
+    }
+    return false;
   }
 
   /// Lembar/Tanpa use the turn stage; Geser (and "Remove animations") the
@@ -557,6 +700,7 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
     // The turn stage pages without moving [_controller]; coming back to the
     // swipe pager, start it at the page in view instead of a stale one.
     if (turnStyle == null && _builtTurnStage == true) _replaceController();
+    if (turnStyle != null && _builtTurnStage == false) _abandonSwipe();
     _builtTurnStage = turnStyle != null;
 
     ref.listen<bool>(
@@ -648,15 +792,21 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
                       _onPagerIndexChanged(index);
                     },
                   )
-                : PageView.builder(
-                    key: ValueKey<bool>(_spread),
-                    controller: _controller,
-                    // RTL direction: swipe right-to-left = next page/spread.
-                    reverse: true,
-                    onPageChanged: _onPagerIndexChanged,
-                    itemCount:
-                        _spread ? kMushafSpreadCount : kMushafTotalPages,
-                    itemBuilder: _buildPagerItem,
+                : NotificationListener<ScrollNotification>(
+                    onNotification: (n) => n is ScrollStartNotification
+                        ? _onSwipePagerScrollStart(n)
+                        : n is ScrollEndNotification &&
+                            _onSwipePagerScrollEnd(n),
+                    child: PageView.builder(
+                      key: ValueKey<bool>(_spread),
+                      controller: _controller,
+                      // RTL direction: swipe right-to-left = next page/spread.
+                      reverse: true,
+                      onPageChanged: _onSwipePagerIndexChanged,
+                      itemCount:
+                          _spread ? kMushafSpreadCount : kMushafTotalPages,
+                      itemBuilder: _buildPagerItem,
+                    ),
                   ),
           ),
           if (_resumeHint?.mode == ResumeHintMode.page)

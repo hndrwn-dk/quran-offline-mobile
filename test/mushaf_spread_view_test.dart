@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quran_offline/core/providers/audio_player_provider.dart';
+import 'package:quran_offline/core/providers/mushaf_navigation_provider.dart';
 import 'package:quran_offline/core/providers/settings_provider.dart';
 import 'package:quran_offline/features/reader/widgets/reader_app_bar.dart';
 import 'package:quran_offline/core/mushaf/mushaf_page_geometry.dart';
@@ -486,6 +487,333 @@ void main() {
       expect(container.read(mushafVisiblePageProvider), 4);
       final pager = tester.widget<PageView>(find.byType(PageView));
       expect(pager.controller!.page, 3);
+    });
+
+    testWidgets('slide on a spread applies the page change once it settles',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'language': 'id',
+        'appLanguage': 'id',
+        'mushafPageTurn': 'slide',
+      });
+      _setViewSize(tester, const Size(933, 704));
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const MaterialApp(home: MushafPageView(initialPage: 3)),
+        ),
+      );
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 40));
+      }
+      expect(styleOf(tester), isNull);
+      expect(container.read(mushafVisiblePageProvider), 3);
+
+      // Past halfway (onPageChanged fires) but the finger is still down.
+      final gesture =
+          await tester.startGesture(tester.getCenter(find.byType(PageView)));
+      await gesture.moveBy(const Offset(40, 0));
+      await gesture.moveBy(const Offset(560, 0));
+      await tester.pump();
+      final pager = tester.widget<PageView>(find.byType(PageView));
+      expect(pager.controller!.page, greaterThan(1.5));
+      expect(container.read(mushafVisiblePageProvider), 3);
+
+      await gesture.up();
+      for (var i = 0; i < 15; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      expect(container.read(mushafVisiblePageProvider), 5);
+    });
+
+    testWidgets('a cancelled slide on a spread keeps the page in view',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'language': 'id',
+        'appLanguage': 'id',
+        'mushafPageTurn': 'slide',
+      });
+      _setViewSize(tester, const Size(933, 704));
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const MaterialApp(home: MushafPageView(initialPage: 2)),
+        ),
+      );
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 40));
+      }
+      expect(container.read(mushafVisiblePageProvider), 2);
+
+      // Past halfway towards 3-4, then back before letting go.
+      final gesture =
+          await tester.startGesture(tester.getCenter(find.byType(PageView)));
+      await gesture.moveBy(const Offset(40, 0));
+      await gesture.moveBy(const Offset(560, 0));
+      await tester.pump();
+      await gesture.moveBy(const Offset(-600, 0));
+      await tester.pump();
+      await gesture.up();
+      for (var i = 0; i < 15; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      expect(container.read(mushafVisiblePageProvider), 2);
+    });
+
+    Future<ProviderContainer> pumpSlideSpread(
+      WidgetTester tester, {
+      int initialPage = 3,
+      int jumpTo = 5,
+    }) async {
+      SharedPreferences.setMockInitialValues({
+        'language': 'id',
+        'appLanguage': 'id',
+        'mushafPageTurn': 'slide',
+      });
+      _setViewSize(tester, const Size(933, 704));
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(home: MushafPageView(initialPage: initialPage)),
+        ),
+      );
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 40));
+      }
+      expect(container.read(mushafVisiblePageProvider), initialPage);
+      // A jump to the next spread starts animating.
+      container.read(mushafJumpRequestProvider.notifier).state =
+          MushafJumpRequest(pageNo: jumpTo, surahId: 2, token: 1);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 60));
+      return container;
+    }
+
+    testWidgets('a drag that takes over a jump saves the page it lands on',
+        (tester) async {
+      final container = await pumpSlideSpread(tester);
+      final gesture =
+          await tester.startGesture(tester.getCenter(find.byType(PageView)));
+      await gesture.moveBy(const Offset(40, 0));
+      await gesture.moveBy(const Offset(560, 0));
+      await tester.pump();
+      await gesture.up();
+      for (var i = 0; i < 15; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      expect(container.read(mushafVisiblePageProvider), 5);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getInt('last_read_position_id'), 5);
+    });
+
+    testWidgets('pulling a jump back keeps the spread it started from',
+        (tester) async {
+      final container = await pumpSlideSpread(tester);
+      final gesture =
+          await tester.startGesture(tester.getCenter(find.byType(PageView)));
+      await gesture.moveBy(const Offset(-40, 0));
+      await gesture.moveBy(const Offset(-120, 0));
+      await tester.pump();
+      await gesture.up();
+      for (var i = 0; i < 15; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      final pager = tester.widget<PageView>(find.byType(PageView));
+      expect(pager.controller!.page, 1);
+      expect(container.read(mushafVisiblePageProvider), 3);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getInt('last_read_position_id'), 3);
+    });
+
+    testWidgets('pulling a jump back keeps the even page the reader was on',
+        (tester) async {
+      final container =
+          await pumpSlideSpread(tester, initialPage: 4, jumpTo: 7);
+      final gesture =
+          await tester.startGesture(tester.getCenter(find.byType(PageView)));
+      await gesture.moveBy(const Offset(-40, 0));
+      await gesture.moveBy(const Offset(-120, 0));
+      await tester.pump();
+      await gesture.up();
+      for (var i = 0; i < 15; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      expect(container.read(mushafVisiblePageProvider), 4);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getInt('last_read_position_id'), 4);
+    });
+
+    testWidgets('pulling a jump back keeps the page the reader picked',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'language': 'id',
+        'appLanguage': 'id',
+        'mushafPageTurn': 'slide',
+      });
+      _setViewSize(tester, const Size(933, 704));
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const MaterialApp(home: MushafPageView(initialPage: 3)),
+        ),
+      );
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 40));
+      }
+      // Tap an ayah on the left page (4) of the 3-4 spread.
+      final page4 = tester
+          .widgetList<MushafPageBody>(find.byType(MushafPageBody))
+          .firstWhere((body) => body.pageNo == 4);
+      page4.onAyahTap!(2, 30);
+      await tester.pump();
+      expect(container.read(mushafVisiblePageProvider), 4);
+
+      container.read(mushafJumpRequestProvider.notifier).state =
+          const MushafJumpRequest(pageNo: 7, surahId: 2, token: 1);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 60));
+      final gesture =
+          await tester.startGesture(tester.getCenter(find.byType(PageView)));
+      await gesture.moveBy(const Offset(-40, 0));
+      await gesture.moveBy(const Offset(-120, 0));
+      await tester.pump();
+      await gesture.up();
+      for (var i = 0; i < 15; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      expect(container.read(mushafVisiblePageProvider), 4);
+    });
+
+    testWidgets('folding while a jump is held back opens the page the reader '
+        'was on', (tester) async {
+      final container =
+          await pumpSlideSpread(tester, initialPage: 4, jumpTo: 7);
+      // Past halfway towards 7-8, then back to 3-4, still holding.
+      final gesture =
+          await tester.startGesture(tester.getCenter(find.byType(PageView)));
+      await gesture.moveBy(const Offset(40, 0));
+      await gesture.moveBy(const Offset(560, 0));
+      await tester.pump();
+      await gesture.moveBy(const Offset(-700, 0));
+      await tester.pump();
+      tester.view.physicalSize = const Size(475, 751);
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 40));
+      }
+      await gesture.up();
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      expect(container.read(mushafVisiblePageProvider), 4);
+      final pager = tester.widget<PageView>(find.byType(PageView));
+      expect(pager.controller!.page, 3);
+    });
+
+    testWidgets('folding while holding a long jump opens where the reader '
+        'settled', (tester) async {
+      final container =
+          await pumpSlideSpread(tester, initialPage: 3, jumpTo: 11);
+      // Take over the jump and hold one spread on (5-6).
+      final gesture =
+          await tester.startGesture(tester.getCenter(find.byType(PageView)));
+      await gesture.moveBy(const Offset(40, 0));
+      await gesture.moveBy(const Offset(560, 0));
+      await tester.pump();
+      tester.view.physicalSize = const Size(475, 751);
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 40));
+      }
+      await gesture.up();
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      expect(container.read(mushafVisiblePageProvider), 3);
+    });
+
+    testWidgets('pulling a second jump back saves the page the first one '
+        'reached', (tester) async {
+      final container = await pumpSlideSpread(tester);
+      // The first jump (to 5-6) lands untouched; jumps do not save progress.
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      expect(container.read(mushafVisiblePageProvider), 5);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getInt('last_read_position_id'), 3);
+
+      container.read(mushafJumpRequestProvider.notifier).state =
+          const MushafJumpRequest(pageNo: 9, surahId: 2, token: 2);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 60));
+      final gesture =
+          await tester.startGesture(tester.getCenter(find.byType(PageView)));
+      await gesture.moveBy(const Offset(-40, 0));
+      await gesture.moveBy(const Offset(-120, 0));
+      await tester.pump();
+      await gesture.up();
+      for (var i = 0; i < 15; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      expect(container.read(mushafVisiblePageProvider), 5);
+      expect(prefs.getInt('last_read_position_id'), 5);
+    });
+
+    testWidgets('folding while a jump is barely held back opens the page '
+        'the reader was on', (tester) async {
+      final container =
+          await pumpSlideSpread(tester, initialPage: 4, jumpTo: 7);
+      // A small drag back that never crosses a page threshold.
+      final gesture =
+          await tester.startGesture(tester.getCenter(find.byType(PageView)));
+      await gesture.moveBy(const Offset(-40, 0));
+      await gesture.moveBy(const Offset(-40, 0));
+      await tester.pump();
+      tester.view.physicalSize = const Size(475, 751);
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 40));
+      }
+      await gesture.up();
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      expect(container.read(mushafVisiblePageProvider), 4);
+    });
+
+    testWidgets('folding while a second jump is held back saves the page the '
+        'first one reached', (tester) async {
+      final container = await pumpSlideSpread(tester);
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      expect(container.read(mushafVisiblePageProvider), 5);
+      container.read(mushafJumpRequestProvider.notifier).state =
+          const MushafJumpRequest(pageNo: 9, surahId: 2, token: 2);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 60));
+      final gesture =
+          await tester.startGesture(tester.getCenter(find.byType(PageView)));
+      await gesture.moveBy(const Offset(-40, 0));
+      await gesture.moveBy(const Offset(-120, 0));
+      await tester.pump();
+      tester.view.physicalSize = const Size(475, 751);
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 40));
+      }
+      await gesture.up();
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      expect(container.read(mushafVisiblePageProvider), 5);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getInt('last_read_position_id'), 5);
     });
 
     testWidgets('an explicit choice applies on every window', (tester) async {
