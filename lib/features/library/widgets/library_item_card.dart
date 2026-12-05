@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:quran_offline/app/app_theme.dart';
 import 'package:quran_offline/core/widgets/app_surface.dart';
 import 'package:quran_offline/core/widgets/quran_arabic_text.dart';
+import 'package:quran_offline/core/utils/verse_translation.dart';
 
 /// Flat card for Koleksi list rows (bookmarks, notes, highlights).
 class LibraryItemCard extends StatelessWidget {
@@ -16,6 +17,7 @@ class LibraryItemCard extends StatelessWidget {
     this.accentColor,
     this.arabicText,
     this.translation,
+    this.translationLanguage = '',
     this.noteText,
     this.selected = false,
     this.selectionMode = false,
@@ -33,6 +35,9 @@ class LibraryItemCard extends StatelessWidget {
   final Color? accentColor;
   final String? arabicText;
   final String? translation;
+
+  /// Translation language code of [translation]; Urdu is laid out RTL.
+  final String translationLanguage;
   final String? noteText;
   final bool selected;
   final bool selectionMode;
@@ -162,15 +167,21 @@ class LibraryItemCard extends StatelessWidget {
                         ],
                         if (hasTranslation) ...[
                           const SizedBox(height: 6),
-                          Text(
-                            translation!,
-                            style: textTheme.bodyMedium?.copyWith(
-                              fontSize: 15,
-                              color: colorScheme.onSurfaceVariant,
-                              height: 1.45,
+                          VerseTranslation.wrap(
+                            translationLanguage,
+                            Text(
+                              translation!,
+                              style: VerseTranslation.style(
+                                translationLanguage,
+                                textTheme.bodyMedium?.copyWith(
+                                  fontSize: 15,
+                                  color: colorScheme.onSurfaceVariant,
+                                  height: 1.45,
+                                ),
+                              ),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
                             ),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
                           ),
                         ],
                         if (hasNote) ...[

@@ -16,6 +16,7 @@ import 'package:quran_offline/features/home/widgets/home_cta_buttons.dart';
 import 'package:quran_offline/features/read/widgets/mushaf_page_view.dart';
 import 'package:quran_offline/features/reader/reader_screen.dart';
 import 'package:quran_offline/features/search/widgets/inset_clamping_scroll.dart';
+import 'package:quran_offline/core/utils/verse_translation.dart';
 
 /// Bold-only highlight: first match only; case-insensitive for text, exact for numbers.
 List<TextSpan> searchHighlightSpans(
@@ -130,7 +131,9 @@ class SearchResultTile extends ConsumerWidget {
         : subtitleStyle.copyWith(fontWeight: FontWeight.bold);
 
     final isArabicTitle = result.verseMatchKind == SearchVerseMatchKind.arabic;
-    final titleAlign = isArabicTitle ? TextAlign.right : TextAlign.start;
+    // Urdu translation matches are RTL too, but keep the UI font.
+    final isRtlTitle = isArabicTitle || VerseTranslation.looksRtl(result.title);
+    final titleAlign = isRtlTitle ? TextAlign.right : TextAlign.start;
     final highlightQuery = isArabicTitle
         ? ArabicSearchNormalizer.normalizeForSearch(query)
         : query;
@@ -163,7 +166,7 @@ class SearchResultTile extends ConsumerWidget {
               ),
             ),
           );
-    if (isArabicTitle) {
+    if (isRtlTitle) {
       titleWidget = Directionality(
         textDirection: TextDirection.rtl,
         child: titleWidget,

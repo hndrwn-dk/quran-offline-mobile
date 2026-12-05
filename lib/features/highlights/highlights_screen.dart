@@ -15,6 +15,7 @@ import 'package:quran_offline/features/library/widgets/library_empty_state.dart'
 import 'package:quran_offline/features/library/widgets/library_item_card.dart';
 import 'package:quran_offline/features/reader/reader_screen.dart';
 import 'package:quran_offline/features/reader/widgets/highlight_color_picker.dart';
+import 'package:quran_offline/core/utils/verse_translation.dart';
 
 class HighlightsScreen extends ConsumerStatefulWidget {
   const HighlightsScreen({super.key});
@@ -167,6 +168,7 @@ class _HighlightsScreenState extends ConsumerState<HighlightsScreen> {
                             ayahNo: highlight.ayahNo,
                             arabicText: arabicText,
                             translation: translation,
+                            translationLanguage: settings.language,
                             accentColor: highlightColor,
                             marginBottom: index == filtered.length - 1 ? 0 : 8,
                             showChevron: false,
@@ -434,13 +436,7 @@ class _HighlightsScreenState extends ConsumerState<HighlightsScreen> {
 
   String _getTranslation(Verse? verse, String language) {
     if (verse == null) return '';
-    final raw = switch (language) {
-      'en' => verse.trEn ?? '',
-      'id' => verse.trId ?? '',
-      'zh' => verse.trZh ?? '',
-      'ja' => verse.trJa ?? '',
-      _ => verse.trId ?? verse.trEn ?? '',
-    };
+    final raw = VerseTranslation.orFallback(verse, language);
     return TranslationCleaner.clean(raw);
   }
 }

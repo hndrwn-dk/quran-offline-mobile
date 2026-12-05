@@ -5,6 +5,7 @@ import 'package:quran_offline/core/providers/settings_provider.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
 import 'package:quran_offline/core/utils/translation_cleaner.dart';
 import 'package:quran_offline/core/widgets/quran_arabic_text.dart';
+import 'package:quran_offline/core/utils/verse_translation.dart';
 
 /// Layout constants for share-card eligibility (two-path share).
 const double kVerseShareCardWidth = 340;
@@ -43,13 +44,7 @@ class VerseShareContent {
   }
 
   String? get translation {
-    final raw = switch (contentLanguage) {
-      'en' => verse.trEn,
-      'id' => verse.trId,
-      'zh' => verse.trZh,
-      'ja' => verse.trJa,
-      _ => verse.trId,
-    };
+    final raw = VerseTranslation.of(verse, contentLanguage);
     return raw != null ? TranslationCleaner.clean(raw) : null;
   }
 

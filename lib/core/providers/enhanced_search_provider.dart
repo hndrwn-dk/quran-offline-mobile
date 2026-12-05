@@ -7,6 +7,7 @@ import 'package:quran_offline/core/providers/surah_names_provider.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
 import 'package:quran_offline/core/utils/arabic_search_normalizer.dart';
 import 'package:quran_offline/core/utils/translation_cleaner.dart';
+import 'package:quran_offline/core/utils/verse_translation.dart';
 
 enum SearchVerseMatchKind { reference, translation, arabic }
 
@@ -188,9 +189,7 @@ final enhancedSearchResultsProvider = FutureProvider<List<SearchResult>>((ref) a
   final verseResults = await db.searchVerses(query, lang);
 
   for (final verse in verseResults) {
-    final rawTranslation = lang == 'en'
-        ? (verse.trEn ?? verse.trId ?? '')
-        : (verse.trId ?? verse.trEn ?? '');
+    final rawTranslation = VerseTranslation.orFallback(verse, lang);
     addVerseResult(
       SearchResult(
         type: 'verse',

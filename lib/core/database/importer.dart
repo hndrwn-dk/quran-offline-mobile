@@ -12,7 +12,7 @@ class DataImporter {
   final void Function(ImportProgress)? onProgress;
   static const String _versionKey = 'quran_data_version';
   static const String currentVersion =
-      'v11-uthmani+EN(SI)+ID(KEMENAG)+ZH(MaJian)+JA(Mita)-no-tajweed-in-json-no-tl-fn-sup';
+      'v12-uthmani+EN(SI)+ID(KEMENAG)+ZH(MaJian)+JA(Mita)+UR(Junagarhi)-no-tajweed-in-json-no-tl-fn-sup';
 
   DataImporter(this._db, {this.onProgress});
 
@@ -77,6 +77,9 @@ class DataImporter {
                       : null),
                   trJa: Value(verse.translations?['ja'] != null 
                       ? TranslationCleaner.clean(verse.translations!['ja']) 
+                      : null),
+                  trUr: Value(verse.translations?['ur'] != null
+                      ? TranslationCleaner.clean(verse.translations!['ur'])
                       : null),
                 ),
                 mode: InsertMode.replace,
