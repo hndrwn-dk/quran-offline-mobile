@@ -18,8 +18,7 @@ Future<ProviderContainer> _container(Map<String, Object> prefs) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('choosing Urdu changes the translation, not the menu language',
-      () async {
+  test('choosing Urdu switches the translation and the menus', () async {
     final container =
         await _container({'language': 'id', 'appLanguage': 'id'});
     addTearDown(container.dispose);
@@ -27,11 +26,20 @@ void main() {
     await container.read(settingsProvider.notifier).updateLocale('ur');
     final settings = container.read(settingsProvider);
     expect(settings.language, 'ur');
-    expect(settings.appLanguage, 'id');
+    expect(settings.appLanguage, 'ur');
 
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('language'), 'ur');
-    expect(prefs.getString('appLanguage'), 'id');
+    expect(prefs.getString('appLanguage'), 'ur');
+  });
+
+  test('Urdu with a saved Indonesian menu loads with Urdu menus', () async {
+    final container =
+        await _container({'language': 'ur', 'appLanguage': 'id'});
+    addTearDown(container.dispose);
+
+    final settings = container.read(settingsProvider);
+    expect(settings.appLanguage, 'ur');
   });
 
   test('choosing a menu language still sets both', () async {
@@ -45,17 +53,16 @@ void main() {
     expect(settings.appLanguage, 'ja');
   });
 
-  test('a stored translation-only menu language loads as English', () async {
+  test('an unknown stored menu language loads as English', () async {
     final container =
-        await _container({'language': 'ur', 'appLanguage': 'ur'});
+        await _container({'language': 'en', 'appLanguage': 'fr'});
     addTearDown(container.dispose);
 
     final settings = container.read(settingsProvider);
-    expect(settings.language, 'ur');
     expect(settings.appLanguage, 'en');
   });
 
-  test('search also looks in the menu language when Urdu is the translation',
+  test('search also looks in the menu language when it differs',
       () {
     expect(
       searchTranslationLanguages(AppSettings(language: 'ur', appLanguage: 'id')),
@@ -67,10 +74,10 @@ void main() {
     );
   });
 
-  test('AI search uses the menu language for Urdu readers', () {
+  test('AI search uses the translation language when it has menus', () {
     expect(
-      aiSearchLanguageFor(AppSettings(language: 'ur', appLanguage: 'id')),
-      'id',
+      aiSearchLanguageFor(AppSettings(language: 'ur', appLanguage: 'ur')),
+      'ur',
     );
     expect(
       aiSearchLanguageFor(AppSettings(language: 'en', appLanguage: 'en')),

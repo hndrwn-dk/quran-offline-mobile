@@ -21,6 +21,7 @@ const List<_Option> _languageOptions = [
   _Option(lang: 'en', label: 'English', code: 'EN', subtitle: 'International'),
   _Option(lang: 'zh', label: '中文', code: 'ZH', subtitle: 'Chinese'),
   _Option(lang: 'ja', label: '日本語', code: 'JA', subtitle: 'Japanese'),
+  _Option(lang: 'ur', label: 'اردو', code: 'UR', subtitle: 'Urdu'),
 ];
 
 Future<bool> _hasCompletedLanguageSelection() async {
