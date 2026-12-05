@@ -20,7 +20,8 @@ class TafsirRepository {
 
   static String _ayahKey(int surahId, int ayahNo) => '$surahId:$ayahNo';
 
-  Future<void> ensureLanguageReady(String translationLanguage) {
+  Future<void> ensureLanguageReady(String language) {
+    final translationLanguage = TafsirConfig.tafsirLanguageFor(language);
     final assetPath = TafsirConfig.assetPathForLanguage(translationLanguage);
     if (assetPath == null) return Future.value();
 
@@ -66,10 +67,11 @@ class TafsirRepository {
   }
 
   Future<TafsirEntry?> getForAyah(
-    String translationLanguage,
+    String language,
     int surahId,
     int ayahNo,
   ) async {
+    final translationLanguage = TafsirConfig.tafsirLanguageFor(language);
     final assetPath = TafsirConfig.assetPathForLanguage(translationLanguage);
     if (assetPath == null) return null;
 

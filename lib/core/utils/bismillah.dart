@@ -16,6 +16,10 @@ class Bismillah {
   static const String chinese = '奉至仁至慈的真主之名';
   
   /// Japanese translation
+  /// Junagarhi (Quran.com 54), 1:1 without its footnote marker.
+  static const String urdu =
+      'شروع کرتا ہوں اللہ تعالیٰ کے نام سے جو بڑا مہربان نہایت رحم والا ہے۔';
+
   static const String japanese = '慈悲あまねく慈愛深きアッラーの御名において';
   
   /// Playlist / player value for the standalone Bismillah clip (everyayah `{SSS}000.mp3`).
@@ -62,7 +66,8 @@ class Bismillah {
       'id' => indonesian,
       'zh' => chinese,
       'ja' => japanese,
-      _ => indonesian,
+      'ur' => urdu,
+      _ => english,
     };
   }
 }

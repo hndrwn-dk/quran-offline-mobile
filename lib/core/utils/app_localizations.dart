@@ -4613,6 +4613,7 @@ class AppLocalizations {
       'language_english_desc' => _getLanguageEnglishDesc(language),
       'language_chinese_desc' => _getLanguageChineseDesc(language),
       'language_japanese_desc' => _getLanguageJapaneseDesc(language),
+      'language_urdu_desc' => _getLanguageUrduDesc(language),
       'app_language_indonesian_desc' => _getAppLanguageIndonesianDesc(language),
       'app_language_english_desc' => _getAppLanguageEnglishDesc(language),
       'app_language_chinese_desc' => _getAppLanguageChineseDesc(language),
@@ -4779,6 +4780,7 @@ class AppLocalizations {
       'language_name_english' => _getLanguageNameEnglish(language),
       'language_name_chinese' => _getLanguageNameChinese(language),
       'language_name_japanese' => _getLanguageNameJapanese(language),
+      'language_name_urdu' => _getLanguageNameUrdu(language),
       _ => key,
     };
   }
@@ -5148,6 +5150,16 @@ class AppLocalizations {
       'zh' => '菜单和内容使用中文',
       'ja' => 'メニューとコンテンツは中国語',
       _ => 'Menu and content in Chinese',
+    };
+  }
+
+  static String _getLanguageUrduDesc(String language) {
+    return switch (language) {
+      'id' => 'Terjemahan Urdu oleh Maulana Muhammad Junagarhi',
+      'en' => 'Urdu translation by Maulana Muhammad Junagarhi',
+      'zh' => '乌尔都语译本（Maulana Muhammad Junagarhi）',
+      'ja' => 'ウルドゥー語訳（Maulana Muhammad Junagarhi）',
+      _ => 'Urdu translation by Maulana Muhammad Junagarhi',
     };
   }
 
@@ -6401,6 +6413,16 @@ class AppLocalizations {
       'zh' => '中文',
       'ja' => '中国語',
       _ => 'Chinese',
+    };
+  }
+
+  static String _getLanguageNameUrdu(String language) {
+    return switch (language) {
+      'id' => 'Bahasa Urdu',
+      'en' => 'Urdu',
+      'zh' => '乌尔都语',
+      'ja' => 'ウルドゥー語',
+      _ => 'Urdu',
     };
   }
 
