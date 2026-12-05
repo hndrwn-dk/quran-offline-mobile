@@ -241,12 +241,14 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
   static const uiLanguages = {'id', 'en', 'zh', 'ja', 'ur'};
 
   Future<void> updateLocale(String locale) async {
+    final prefs = await SharedPreferences.getInstance();
+    // Read the menu language and publish it before the writes, so a second
+    // pick made while these writes run builds on this one.
     final appLanguage =
         uiLanguages.contains(locale) ? locale : state.appLanguage;
-    final prefs = await SharedPreferences.getInstance();
+    state = state.copyWith(language: locale, appLanguage: appLanguage);
     await prefs.setString('language', locale);
     await prefs.setString('appLanguage', appLanguage);
-    state = state.copyWith(language: locale, appLanguage: appLanguage);
     await _applyWeeklyReminderSchedule();
   }
 

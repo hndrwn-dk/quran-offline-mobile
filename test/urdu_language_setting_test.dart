@@ -42,6 +42,24 @@ void main() {
     expect(settings.appLanguage, 'ur');
   });
 
+  test('a second pick made while the first is saving keeps the first menu',
+      () async {
+    final container =
+        await _container({'language': 'en', 'appLanguage': 'en'});
+    addTearDown(container.dispose);
+
+    final notifier = container.read(settingsProvider.notifier);
+    final first = notifier.updateLocale('id');
+    final second = notifier.updateLocale('ur');
+    await Future.wait([first, second]);
+
+    final settings = container.read(settingsProvider);
+    expect(settings.language, 'ur');
+    expect(settings.appLanguage, 'id');
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('appLanguage'), 'id');
+  });
+
   test('choosing a menu language still sets both', () async {
     final container =
         await _container({'language': 'ur', 'appLanguage': 'id'});

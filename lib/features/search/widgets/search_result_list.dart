@@ -121,7 +121,12 @@ class SearchResultTile extends ConsumerWidget {
         icon = AppIcons.hash;
     }
 
-    final titleStyle = textTheme.titleMedium ?? const TextStyle();
+    final baseTitleStyle = textTheme.titleMedium ?? const TextStyle();
+    // Urdu translation matches get the Urdu locale and taller line height.
+    final matchLanguage = result.matchLanguage;
+    final titleStyle = matchLanguage == null
+        ? baseTitleStyle
+        : VerseTranslation.style(matchLanguage, baseTitleStyle)!;
     final subtitleStyle = textTheme.bodySmall ?? const TextStyle();
     final highlightStyle = query.isEmpty
         ? titleStyle
@@ -132,7 +137,9 @@ class SearchResultTile extends ConsumerWidget {
 
     final isArabicTitle = result.verseMatchKind == SearchVerseMatchKind.arabic;
     // Urdu translation matches are RTL too, but keep the UI font.
-    final isRtlTitle = isArabicTitle || VerseTranslation.looksRtl(result.title);
+    final isRtlTitle = isArabicTitle ||
+        (matchLanguage != null && VerseTranslation.isRtl(matchLanguage)) ||
+        VerseTranslation.looksRtl(result.title);
     final titleAlign = isRtlTitle ? TextAlign.right : TextAlign.start;
     final highlightQuery = isArabicTitle
         ? ArabicSearchNormalizer.normalizeForSearch(query)
@@ -144,6 +151,7 @@ class SearchResultTile extends ConsumerWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             textAlign: titleAlign,
+            style: titleStyle,
           )
         : RichText(
             maxLines: 2,

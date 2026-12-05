@@ -118,7 +118,11 @@ def map_verse(api_verse: dict) -> dict:
         code = TR_CODE_BY_RESOURCE_ID.get(rid)
         text = item.get("text")
         if code and isinstance(text, str):
-            tr[code] = normalize_urdu(text) if code == "ur" else text
+            if code == "ur":
+                text = normalize_urdu(text)
+                if not text:
+                    raise ValueError(f"empty Urdu translation for {key}")
+            tr[code] = text
     missing = [c for c in TR_CODES if c not in tr]
     if missing:
         raise ValueError(f"missing translations {missing} for {key}")

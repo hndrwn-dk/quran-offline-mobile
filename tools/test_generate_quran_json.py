@@ -64,8 +64,6 @@ class MapVerseTest(unittest.TestCase):
         self.assertEqual(pages["2"], [{"s": 2, "a1": 1, "a2": 1}])
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class NormalizeUrduTest(unittest.TestCase):
@@ -97,3 +95,24 @@ class NormalizeUrduTest(unittest.TestCase):
         }
         with self.assertRaises(ValueError):
             map_verse(api)
+
+
+class EmptyUrduTest(unittest.TestCase):
+    def test_rejects_blank_urdu_translation(self):
+        verse = {
+            "verse_key": "1:1",
+            "text_uthmani": "x",
+            "translations": [
+                {"resource_id": 20, "text": "en"},
+                {"resource_id": 33, "text": "id"},
+                {"resource_id": 109, "text": "zh"},
+                {"resource_id": 35, "text": "ja"},
+                {"resource_id": 54, "text": "  \n "},
+            ],
+        }
+        with self.assertRaises(ValueError):
+            map_verse(verse)
+
+
+if __name__ == "__main__":
+    unittest.main()
