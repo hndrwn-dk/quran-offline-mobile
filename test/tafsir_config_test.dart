@@ -7,7 +7,7 @@ import 'package:sqlite3/sqlite3.dart';
 
 void main() {
   test('TafsirConfig maps all app translation languages', () {
-    for (final lang in ['id', 'en', 'zh', 'ja']) {
+    for (final lang in ['id', 'en', 'zh', 'ja', 'ur']) {
       expect(TafsirConfig.assetPathForLanguage(lang), isNotNull);
       expect(TafsirConfig.fileNameForLanguage(lang), endsWith('.sqlite'));
     }

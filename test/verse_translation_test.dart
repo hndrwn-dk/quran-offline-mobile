@@ -71,11 +71,11 @@ void main() {
     });
   });
 
-  test('Urdu readers get the English tafsir', () {
-    expect(TafsirConfig.tafsirLanguageFor('ur'), 'en');
+  test('Urdu readers get the Urdu tafsir (As-Saadi)', () {
+    expect(TafsirConfig.tafsirLanguageFor('ur'), 'ur');
     expect(
       TafsirConfig.assetPathForLanguage('ur'),
-      TafsirConfig.assetPathForLanguage('en'),
+      'assets/tafsir/ur_as_saadi.sqlite',
     );
   });
 

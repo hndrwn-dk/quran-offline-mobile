@@ -45,11 +45,14 @@ class SurahQulInfoEntry {
   }
 }
 
-/// QUL bundles English and Indonesian only. Follow [translationLanguage];
-/// Chinese, Japanese, and other codes fall back to English.
+/// QUL surah info is bundled in English, Indonesian and Urdu. Follow
+/// [translationLanguage]; Chinese, Japanese, and other codes fall back to
+/// English.
 String qulSurahInfoLanguage(String translationLanguage) {
-  if (translationLanguage == 'id') return 'id';
-  return 'en';
+  return switch (translationLanguage) {
+    'id' || 'ur' => translationLanguage,
+    _ => 'en',
+  };
 }
 
 class SurahQulInfoBundle {
