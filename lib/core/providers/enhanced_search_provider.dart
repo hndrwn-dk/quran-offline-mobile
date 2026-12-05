@@ -18,12 +18,17 @@ class SearchResult {
   final ReaderSource source;
   final SearchVerseMatchKind? verseMatchKind;
 
+  /// Translation language of a translation match, so the title can be laid
+  /// out and styled for that language (Urdu). Null for other results.
+  final String? matchLanguage;
+
   SearchResult({
     required this.type,
     required this.title,
     this.subtitle,
     required this.source,
     this.verseMatchKind,
+    this.matchLanguage,
   });
 }
 
@@ -210,6 +215,7 @@ final enhancedSearchResultsProvider =FutureProvider<List<SearchResult>>((ref) as
           subtitle: 'QS ${verse.surahId}:${verse.ayahNo}',
           source: SurahSource(verse.surahId, targetAyahNo: verse.ayahNo),
           verseMatchKind: SearchVerseMatchKind.translation,
+          matchLanguage: lang,
         ),
         verse.surahId,
         verse.ayahNo,
