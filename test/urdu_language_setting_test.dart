@@ -49,12 +49,13 @@ void main() {
     addTearDown(container.dispose);
 
     final notifier = container.read(settingsProvider.notifier);
+    // 'xx' stands for a translation-only language (outside uiLanguages).
     final first = notifier.updateLocale('id');
-    final second = notifier.updateLocale('ur');
+    final second = notifier.updateLocale('xx');
     await Future.wait([first, second]);
 
     final settings = container.read(settingsProvider);
-    expect(settings.language, 'ur');
+    expect(settings.language, 'xx');
     expect(settings.appLanguage, 'id');
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('appLanguage'), 'id');
