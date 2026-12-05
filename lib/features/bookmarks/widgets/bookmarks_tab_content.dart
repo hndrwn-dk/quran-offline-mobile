@@ -13,6 +13,7 @@ import 'package:quran_offline/core/widgets/app_search_field.dart';
 import 'package:quran_offline/features/library/widgets/library_empty_state.dart';
 import 'package:quran_offline/features/library/widgets/library_item_card.dart';
 import 'package:quran_offline/features/bookmarks/open_bookmark.dart';
+import 'package:quran_offline/core/utils/verse_translation.dart';
 
 // Extract from BookmarksScreen for use in TabBarView
 class BookmarksTabContent extends ConsumerStatefulWidget {
@@ -261,6 +262,7 @@ class _BookmarksTabContentState extends ConsumerState<BookmarksTabContent> {
                                   ayahNo: bookmark.ayahNo,
                                   arabicText: arabicText,
                                   translation: translation,
+                                  translationLanguage: settings.language,
                                   accentColor: bookmark.color != null
                                       ? Color(bookmark.color!)
                                       : null,
@@ -347,13 +349,7 @@ class _BookmarksTabContentState extends ConsumerState<BookmarksTabContent> {
 
   String _getTranslation(Verse? verse, String language) {
     if (verse == null) return '';
-    final raw = switch (language) {
-      'en' => verse.trEn ?? '',
-      'id' => verse.trId ?? '',
-      'zh' => verse.trZh ?? '',
-      'ja' => verse.trJa ?? '',
-      _ => verse.trId ?? verse.trEn ?? '',
-    };
+    final raw = VerseTranslation.orFallback(verse, language);
     return TranslationCleaner.clean(raw);
   }
 

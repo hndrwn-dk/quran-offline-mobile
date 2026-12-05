@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
 import 'package:quran_offline/core/utils/arabic_search_normalizer.dart';
@@ -17,6 +18,7 @@ class Verses extends Table {
   TextColumn get trId => text().nullable()();
   TextColumn get trZh => text().nullable()();
   TextColumn get trJa => text().nullable()();
+  TextColumn get trUr => text().nullable()();
 
   @override
   Set<Column> get primaryKey => {surahId, ayahNo};
@@ -70,8 +72,12 @@ class AppDatabase extends _$AppDatabase {
 
   factory AppDatabase() => openAppDatabase();
 
+  /// A database on [executor], for tests (migrations, queries).
+  @visibleForTesting
+  AppDatabase.forTesting(QueryExecutor executor) : super(executor);
+
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration {
@@ -124,6 +130,10 @@ class AppDatabase extends _$AppDatabase {
           if (names.contains('translit_tj')) {
             await customStatement('ALTER TABLE verses DROP COLUMN translit_tj');
           }
+        }
+        if (from < 7) {
+          // Urdu translation; filled by the next verse re-import.
+          await m.addColumn(verses, verses.trUr);
         }
       },
     );
@@ -211,7 +221,8 @@ class AppDatabase extends _$AppDatabase {
       'id' => verses.trId,
       'zh' => verses.trZh,
       'ja' => verses.trJa,
-      _ => verses.trId,
+      'ur' => verses.trUr,
+      _ => verses.trEn,
     };
 
     return (select(verses)

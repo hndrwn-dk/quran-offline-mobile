@@ -9,6 +9,7 @@ import 'package:quran_offline/core/providers/surah_names_provider.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
 import 'package:quran_offline/core/utils/bismillah.dart';
 import 'package:quran_offline/core/widgets/quran_arabic_text.dart';
+import 'package:quran_offline/core/utils/verse_translation.dart';
 
 /// Bismillah block shown before ayah 1 (surahs other than 1 and 9).
 class ReaderBismillahBlock extends ConsumerWidget {
@@ -129,12 +130,18 @@ class ReaderBismillahBlock extends ConsumerWidget {
               ),
             ],
             const SizedBox(height: 8),
-            SelectableText(
-              Bismillah.getTranslation(settings.language),
-              style: TextStyle(
-                fontSize: settings.translationFontSize,
-                color: colorScheme.onSurfaceVariant,
-                height: 1.5,
+            VerseTranslation.wrap(
+              settings.language,
+              SelectableText(
+                Bismillah.getTranslation(settings.language),
+                style: VerseTranslation.style(
+                  settings.language,
+                  TextStyle(
+                    fontSize: settings.translationFontSize,
+                    color: colorScheme.onSurfaceVariant,
+                    height: 1.5,
+                  ),
+                ),
               ),
             ),
           ],

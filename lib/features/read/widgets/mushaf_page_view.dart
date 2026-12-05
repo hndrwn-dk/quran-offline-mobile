@@ -53,6 +53,7 @@ import 'package:quran_offline/features/reader/widgets/reader_back_button.dart';
 import 'package:quran_offline/features/reader/widgets/resume_hint_chip.dart';
 import 'package:quran_offline/features/read/widgets/qpc_v2_mushaf_text.dart';
 import 'package:quran_offline/core/widgets/app_icons.dart';
+import 'package:quran_offline/core/utils/verse_translation.dart';
 
 class MushafPageView extends ConsumerStatefulWidget {
   final int initialPage;
@@ -2398,13 +2399,7 @@ class _MushafAyahSheetState extends ConsumerState<_MushafAyahSheet> {
   }
 
   static String? _getTranslation(Verse verse, String lang) {
-    final raw = switch (lang) {
-      'en' => verse.trEn,
-      'id' => verse.trId,
-      'zh' => verse.trZh,
-      'ja' => verse.trJa,
-      _ => verse.trId,
-    };
+    final raw = VerseTranslation.of(verse, lang);
     return raw != null ? TranslationCleaner.clean(raw) : null;
   }
 
@@ -2635,12 +2630,18 @@ class _MushafAyahSheetState extends ConsumerState<_MushafAyahSheet> {
                         ),
                   ),
                   const SizedBox(height: 8),
-                  Text(
-                    translation ?? '—',
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: colorScheme.onSurface,
-                          height: 1.5,
-                        ),
+                  VerseTranslation.wrap(
+                    settings.language,
+                    Text(
+                      translation ?? '—',
+                      style: VerseTranslation.style(
+                        settings.language,
+                        Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              color: colorScheme.onSurface,
+                              height: 1.5,
+                            ),
+                      ),
+                    ),
                   ),
                 ],
               ),

@@ -17,6 +17,7 @@ import 'package:quran_offline/core/widgets/surah_name_glyph.dart';
 import 'package:quran_offline/core/explore/explore_favorite.dart';
 import 'package:quran_offline/core/providers/explore_favorites_provider.dart';
 import 'package:quran_offline/core/widgets/quran_arabic_text.dart';
+import 'package:quran_offline/core/utils/verse_translation.dart';
 import 'package:quran_offline/features/dua/open_explore_favorite.dart'
     show ExploreFavoritesPage;
 
@@ -376,13 +377,7 @@ class ExploreDetailSheet extends ConsumerWidget {
 }
 
 String? exploreVerseTranslation(Verse verse, String translationLang) {
-  final raw = switch (translationLang) {
-    'en' => verse.trEn,
-    'id' => verse.trId,
-    'zh' => verse.trZh,
-    'ja' => verse.trJa,
-    _ => verse.trId,
-  };
+  final raw = VerseTranslation.of(verse, translationLang);
   return raw != null ? TranslationCleaner.clean(raw) : null;
 }
 
@@ -560,12 +555,18 @@ class ExploreVersePassage extends StatelessWidget {
           ),
           if (translation != null) ...[
             const SizedBox(height: 12),
-            SelectableText(
-              translation,
-              style: TextStyle(
-                fontSize: translationSize,
-                color: colorScheme.onSurfaceVariant,
-                height: 1.55,
+            VerseTranslation.wrap(
+              translationLang,
+              SelectableText(
+                translation,
+                style: VerseTranslation.style(
+                  translationLang,
+                  TextStyle(
+                    fontSize: translationSize,
+                    color: colorScheme.onSurfaceVariant,
+                    height: 1.55,
+                  ),
+                ),
               ),
             ),
           ],

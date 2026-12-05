@@ -7,6 +7,7 @@ import 'package:quran_offline/core/providers/surah_names_provider.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
 import 'package:quran_offline/core/utils/arabic_search_normalizer.dart';
 import 'package:quran_offline/core/utils/translation_cleaner.dart';
+import 'package:quran_offline/core/utils/verse_translation.dart';
 
 enum SearchVerseMatchKind { reference, translation, arabic }
 
@@ -28,7 +29,17 @@ class SearchResult {
 
 String _verseResultKey(int surahId, int ayahNo) => '$surahId:$ayahNo';
 
-final enhancedSearchResultsProvider = FutureProvider<List<SearchResult>>((ref) async {
+/// Translation columns verse search looks in: the translation language
+/// first, then the menu language when it differs.
+List<String> searchTranslationLanguages(AppSettings settings) {
+  final langs = [settings.language];
+  if (settings.appLanguage != settings.language) {
+    langs.add(settings.appLanguage);
+  }
+  return langs;
+}
+
+final enhancedSearchResultsProvider =FutureProvider<List<SearchResult>>((ref) async {
   final query = ref.watch(searchQueryProvider);
   final settings = ref.watch(settingsProvider);
   final appLanguage = settings.appLanguage;
@@ -183,25 +194,27 @@ final enhancedSearchResultsProvider = FutureProvider<List<SearchResult>>((ref) a
     }
   }
 
-  // Search verses (translation text)
-  final lang = settings.language;
-  final verseResults = await db.searchVerses(query, lang);
+  // Search verses (translation text). When the translation language differs
+  // from the menu language (Urdu with Indonesian menus), also search the
+  // menu language, so words typed in the menu language and the suggestion
+  // chips still find ayahs. Each result shows the text that matched.
+  for (final lang in searchTranslationLanguages(settings)) {
+    final verseResults = await db.searchVerses(query, lang);
 
-  for (final verse in verseResults) {
-    final rawTranslation = lang == 'en'
-        ? (verse.trEn ?? verse.trId ?? '')
-        : (verse.trId ?? verse.trEn ?? '');
-    addVerseResult(
-      SearchResult(
-        type: 'verse',
-        title: TranslationCleaner.clean(rawTranslation),
-        subtitle: 'QS ${verse.surahId}:${verse.ayahNo}',
-        source: SurahSource(verse.surahId, targetAyahNo: verse.ayahNo),
-        verseMatchKind: SearchVerseMatchKind.translation,
-      ),
-      verse.surahId,
-      verse.ayahNo,
-    );
+    for (final verse in verseResults) {
+      final rawTranslation = VerseTranslation.orFallback(verse, lang);
+      addVerseResult(
+        SearchResult(
+          type: 'verse',
+          title: TranslationCleaner.clean(rawTranslation),
+          subtitle: 'QS ${verse.surahId}:${verse.ayahNo}',
+          source: SurahSource(verse.surahId, targetAyahNo: verse.ayahNo),
+          verseMatchKind: SearchVerseMatchKind.translation,
+        ),
+        verse.surahId,
+        verse.ayahNo,
+      );
+    }
   }
 
   return results;
