@@ -2985,6 +2985,7 @@ class AppLocalizations {
           'en' => '${milestone.completedJuz} juz read',
           'zh' => '已读完${milestone.completedJuz}卷',
           'ja' => '${milestone.completedJuz}ジュズを読み終えました',
+          'ur' => '${milestone.completedJuz} پارے پڑھ لیے',
           _ => '${milestone.completedJuz} juz read',
         },
       ReadingMilestoneKind.juz => switch (language) {
@@ -5395,7 +5396,7 @@ class AppLocalizations {
           'en' => '$count $ayah until the end of the surah',
           'zh' => '距离本章结束还有 $count 节',
           'ja' => 'このスーラの終わりまであと $count 節',
-          'ur' => 'سورہ کے اختتام تک $count $ayah',
+          'ur' => 'سورہ کے اختتام تک $count آیات',
           _ => '$count $ayah until the end of the surah',
         },
       ResumeBoundaryKind.juzEndAyahs => switch (language) {
@@ -5403,7 +5404,7 @@ class AppLocalizations {
           'en' => '$count $ayah until the end of Juz $juz',
           'zh' => '距离第 $juz 卷结束还有 $count 节',
           'ja' => 'ジュズ $juz の終わりまであと $count 節',
-          'ur' => 'پارہ $juz کے اختتام تک $count $ayah',
+          'ur' => 'پارہ $juz کے اختتام تک $count آیات',
           _ => '$count $ayah until the end of Juz $juz',
         },
       ResumeBoundaryKind.juzEndPages => switch (language) {
@@ -5411,7 +5412,7 @@ class AppLocalizations {
           'en' => '$count $page until the end of Juz $juz',
           'zh' => '距离第 $juz 卷结束还有 $count 页',
           'ja' => 'ジュズ $juz の終わりまであと $count ページ',
-          'ur' => 'پارہ $juz کے اختتام تک $count $page',
+          'ur' => 'پارہ $juz کے اختتام تک $count صفحات',
           _ => '$count $page until the end of Juz $juz',
         },
     };

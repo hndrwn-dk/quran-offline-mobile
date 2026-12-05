@@ -7,11 +7,16 @@ void main() {
   test('every language switch with Japanese also has Urdu', () {
     final lines =
         File('lib/core/utils/app_localizations.dart').readAsLinesSync();
+    final header = RegExp(r'switch \(\s*language\) \{\s*$');
     final missing = <int>[];
     for (var i = 0; i < lines.length; i++) {
-      if (!RegExp(r'switch \(language\) \{\s*$').hasMatch(lines[i])) continue;
+      // A header may wrap: "switch (" on one line, "language) {" on the next.
+      final wrapped = i + 1 < lines.length &&
+          lines[i].trimRight().endsWith('switch (') &&
+          header.hasMatch('switch (${lines[i + 1].trim()}');
+      if (!header.hasMatch(lines[i]) && !wrapped) continue;
       var depth = 0;
-      var j = i;
+      var j = wrapped ? i + 1 : i;
       final body = StringBuffer();
       do {
         depth += '{'.allMatches(lines[j]).length - '}'.allMatches(lines[j]).length;
