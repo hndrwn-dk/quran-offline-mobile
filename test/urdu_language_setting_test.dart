@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quran_offline/core/providers/enhanced_search_provider.dart';
 import 'package:quran_offline/core/providers/settings_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -51,5 +52,17 @@ void main() {
     final settings = container.read(settingsProvider);
     expect(settings.language, 'ur');
     expect(settings.appLanguage, 'en');
+  });
+
+  test('search also looks in the menu language when Urdu is the translation',
+      () {
+    expect(
+      searchTranslationLanguages(AppSettings(language: 'ur', appLanguage: 'id')),
+      ['ur', 'id'],
+    );
+    expect(
+      searchTranslationLanguages(AppSettings(language: 'id', appLanguage: 'id')),
+      ['id'],
+    );
   });
 }

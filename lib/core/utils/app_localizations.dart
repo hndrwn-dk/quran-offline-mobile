@@ -5155,11 +5155,11 @@ class AppLocalizations {
 
   static String _getLanguageUrduDesc(String language) {
     return switch (language) {
-      'id' => 'Terjemahan Urdu oleh Maulana Muhammad Junagarhi',
-      'en' => 'Urdu translation by Maulana Muhammad Junagarhi',
-      'zh' => '乌尔都语译本（Maulana Muhammad Junagarhi）',
-      'ja' => 'ウルドゥー語訳（Maulana Muhammad Junagarhi）',
-      _ => 'Urdu translation by Maulana Muhammad Junagarhi',
+      'id' => 'Terjemahan Urdu (Junagarhi). Menu tidak berubah, tafsir dan info surat dalam bahasa Inggris',
+      'en' => 'Urdu translation (Junagarhi). Menus stay as they are; tafsir and surah info in English',
+      'zh' => '乌尔都语译本（Junagarhi）。菜单不变，经注和章节简介为英文',
+      'ja' => 'ウルドゥー語訳（Junagarhi）。メニューはそのまま、タフスィールとスーラ解説は英語',
+      _ => 'Urdu translation (Junagarhi). Menus stay as they are; tafsir and surah info in English',
     };
   }
 
