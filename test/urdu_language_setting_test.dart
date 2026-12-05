@@ -1,0 +1,55 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:quran_offline/core/providers/settings_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+Future<ProviderContainer> _container(Map<String, Object> prefs) async {
+  SharedPreferences.setMockInitialValues(prefs);
+  final container = ProviderContainer();
+  container.read(settingsProvider);
+  // Let _loadSettings finish.
+  await Future<void>.delayed(Duration.zero);
+  await Future<void>.delayed(Duration.zero);
+  return container;
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('choosing Urdu changes the translation, not the menu language',
+      () async {
+    final container =
+        await _container({'language': 'id', 'appLanguage': 'id'});
+    addTearDown(container.dispose);
+
+    await container.read(settingsProvider.notifier).updateLocale('ur');
+    final settings = container.read(settingsProvider);
+    expect(settings.language, 'ur');
+    expect(settings.appLanguage, 'id');
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('language'), 'ur');
+    expect(prefs.getString('appLanguage'), 'id');
+  });
+
+  test('choosing a menu language still sets both', () async {
+    final container =
+        await _container({'language': 'ur', 'appLanguage': 'id'});
+    addTearDown(container.dispose);
+
+    await container.read(settingsProvider.notifier).updateLocale('ja');
+    final settings = container.read(settingsProvider);
+    expect(settings.language, 'ja');
+    expect(settings.appLanguage, 'ja');
+  });
+
+  test('a stored translation-only menu language loads as English', () async {
+    final container =
+        await _container({'language': 'ur', 'appLanguage': 'ur'});
+    addTearDown(container.dispose);
+
+    final settings = container.read(settingsProvider);
+    expect(settings.language, 'ur');
+    expect(settings.appLanguage, 'en');
+  });
+}
