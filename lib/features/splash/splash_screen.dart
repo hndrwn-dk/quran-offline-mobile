@@ -132,7 +132,9 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
         : 'assets/icon/splash_logo_green.png';
     final isInitializing = progress != null && !progress.isComplete;
     final splashLang = AppLocalizations.normalizeLanguageCode(
-      Localizations.localeOf(context).languageCode,
+      // MaterialApp declares no locales, so Localizations resolves every
+      // device to English; read the device language itself.
+      View.of(context).platformDispatcher.locale.languageCode,
     );
 
     return Scaffold(

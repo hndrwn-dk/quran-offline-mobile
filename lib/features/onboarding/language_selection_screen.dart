@@ -126,7 +126,9 @@ class _LanguageSelectionScreenState extends ConsumerState<LanguageSelectionScree
     final textTheme = Theme.of(context).textTheme;
     final isDark = colorScheme.brightness == Brightness.dark;
     final hintLang = AppLocalizations.normalizeLanguageCode(
-      Localizations.localeOf(context).languageCode,
+      // MaterialApp declares no locales, so Localizations resolves every
+      // device to English; read the device language itself.
+      View.of(context).platformDispatcher.locale.languageCode,
     );
 
     return Scaffold(
