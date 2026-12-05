@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quran_offline/core/providers/ai_search_provider.dart';
 import 'package:quran_offline/core/providers/enhanced_search_provider.dart';
 import 'package:quran_offline/core/providers/settings_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -63,6 +64,17 @@ void main() {
     expect(
       searchTranslationLanguages(AppSettings(language: 'id', appLanguage: 'id')),
       ['id'],
+    );
+  });
+
+  test('AI search uses the menu language for Urdu readers', () {
+    expect(
+      aiSearchLanguageFor(AppSettings(language: 'ur', appLanguage: 'id')),
+      'id',
+    );
+    expect(
+      aiSearchLanguageFor(AppSettings(language: 'en', appLanguage: 'en')),
+      'en',
     );
   });
 }
