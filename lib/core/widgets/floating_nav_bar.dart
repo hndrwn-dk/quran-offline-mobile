@@ -13,11 +13,28 @@ import 'package:quran_offline/features/audio/global_recitation_bar.dart';
 ///
 /// Uses [MediaQueryData.viewPadding], so a [Scaffold] that already reports the
 /// bar through [MediaQueryData.padding] does not add the height twice.
-double floatingNavBarBottomPadding(MediaQueryData mediaQuery) {
+/// [systemBottomInset] overrides the system nav/gesture bar height when the
+/// caller knows it better than [mediaQuery] (see [FloatingNavBarInset]).
+double floatingNavBarBottomPadding(
+  MediaQueryData mediaQuery, {
+  double? systemBottomInset,
+}) {
   if (imeVisible(mediaQuery)) return 0;
   return FloatingNavBar.barHeight +
       FloatingNavBar.bottomMargin +
-      mediaQuery.viewPadding.bottom;
+      (systemBottomInset ?? mediaQuery.viewPadding.bottom);
+}
+
+/// Height of the system nav/gesture bar under the floating pill.
+///
+/// The home [Scaffold] has a `bottomNavigationBar`, so it strips the bottom
+/// [MediaQueryData.viewPadding] from its body. Tab content would then see 0
+/// and stop short by that height, so the window's own inset is read too.
+double _windowBottomInset(BuildContext context, MediaQueryData mediaQuery) {
+  final view = View.maybeOf(context);
+  final fromView =
+      view == null ? 0.0 : view.viewPadding.bottom / view.devicePixelRatio;
+  return math.max(mediaQuery.viewPadding.bottom, fromView);
 }
 
 /// Insets [child] by [floatingNavBarBottomPadding], plus the mini player's
@@ -29,7 +46,11 @@ class FloatingNavBarInset extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final navBar = floatingNavBarBottomPadding(MediaQuery.of(context));
+    final mediaQuery = MediaQuery.of(context);
+    final navBar = floatingNavBarBottomPadding(
+      mediaQuery,
+      systemBottomInset: _windowBottomInset(context, mediaQuery),
+    );
     if (navBar <= 0) return child;
     final bottom = navBar +
         (ref.watch(showGlobalRecitationBarProvider)
