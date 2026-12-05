@@ -21,6 +21,7 @@ import 'package:quran_offline/features/settings/audio_downloads_screen.dart';
 import 'package:quran_offline/features/settings/settings_link_actions.dart';
 import 'package:quran_offline/features/settings/widgets/about_data_sources_tile.dart';
 import 'package:quran_offline/features/support/support_sheet.dart';
+import 'package:quran_offline/core/utils/verse_translation.dart';
 
 String settingsLanguageName(String lang) {
   return switch (lang) {
@@ -28,6 +29,7 @@ String settingsLanguageName(String lang) {
     'en' => 'English',
     'zh' => 'Chinese',
     'ja' => 'Japanese',
+    'ur' => 'Urdu (اردو)',
     _ => lang,
   };
 }
@@ -172,12 +174,13 @@ class SettingsQuranSection extends ConsumerWidget {
               ],
             ),
             childrenPadding: EdgeInsets.zero,
-            children: ['id', 'en', 'zh', 'ja'].map((lang) {
+            children: VerseTranslation.codes.map((lang) {
               final descKey = switch (lang) {
                 'id' => 'language_indonesian_desc',
                 'en' => 'language_english_desc',
                 'zh' => 'language_chinese_desc',
                 'ja' => 'language_japanese_desc',
+                'ur' => 'language_urdu_desc',
                 _ => 'language_indonesian_desc',
               };
               return ListTile(

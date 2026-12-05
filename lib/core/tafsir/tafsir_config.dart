@@ -9,8 +9,17 @@ abstract final class TafsirConfig {
     'ja': 'assets/tafsir/ja_mokhtasar.sqlite',
   };
 
+  /// Translation languages without their own bundled tafsir use another
+  /// language's tafsir: Urdu readers get English (Ibn Kathir).
+  static const _tafsirLanguageFallback = <String, String>{'ur': 'en'};
+
+  /// The tafsir language used for [translationLanguage].
+  static String tafsirLanguageFor(String translationLanguage) {
+    return _tafsirLanguageFallback[translationLanguage] ?? translationLanguage;
+  }
+
   static String? assetPathForLanguage(String translationLanguage) {
-    return assetByLanguage[translationLanguage];
+    return assetByLanguage[tafsirLanguageFor(translationLanguage)];
   }
 
   static String fileNameForLanguage(String translationLanguage) {

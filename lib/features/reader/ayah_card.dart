@@ -26,6 +26,7 @@ import 'package:quran_offline/features/reader/widgets/highlight_color_picker.dar
 import 'package:quran_offline/features/reader/widgets/note_editor_dialog.dart';
 import 'package:quran_offline/features/reader/widgets/reader_app_bar.dart';
 import 'package:quran_offline/features/reader/widgets/reader_action_button.dart';
+import 'package:quran_offline/core/utils/verse_translation.dart';
 
 class AyahCard extends ConsumerStatefulWidget {
   final Verse verse;
@@ -83,13 +84,7 @@ class _AyahCardState extends ConsumerState<AyahCard> {
   }
 
   String? _getTranslation(String lang) {
-    final rawTranslation = switch (lang) {
-      'en' => widget.verse.trEn,
-      'id' => widget.verse.trId,
-      'zh' => widget.verse.trZh,
-      'ja' => widget.verse.trJa,
-      _ => widget.verse.trId,
-    };
+    final rawTranslation = VerseTranslation.of(widget.verse, lang);
     return rawTranslation != null ? TranslationCleaner.clean(rawTranslation) : null;
   }
 
@@ -253,12 +248,18 @@ class _AyahCardState extends ConsumerState<AyahCard> {
             ],
             if (settings.showTranslation && translation != null) ...[
               const SizedBox(height: 8),
-              SelectableText(
-                translation,
-                style: TextStyle(
-                  fontSize: settings.translationFontSize,
-                  color: colorScheme.onSurface,
-                  height: 1.5,
+              VerseTranslation.wrap(
+                settings.language,
+                SelectableText(
+                  translation,
+                  style: VerseTranslation.style(
+                    settings.language,
+                    TextStyle(
+                      fontSize: settings.translationFontSize,
+                      color: colorScheme.onSurface,
+                      height: 1.5,
+                    ),
+                  ),
                 ),
               ),
             ],

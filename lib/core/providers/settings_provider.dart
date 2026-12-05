@@ -161,7 +161,10 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
   Future<void> _loadSettings() async {
     final prefs = await SharedPreferences.getInstance();
     final language = prefs.getString('language') ?? 'en';
-    final appLanguage = prefs.getString('appLanguage') ?? language; // Default to language for backward compatibility
+    final storedAppLanguage = prefs.getString('appLanguage') ?? language; // Default to language for backward compatibility
+    // Menus exist only in uiLanguages; a translation-only code means English.
+    final appLanguage =
+        uiLanguages.contains(storedAppLanguage) ? storedAppLanguage : 'en';
     final showTransliteration = prefs.getBool('showTransliteration') ?? true;
     final showTranslation = prefs.getBool('showTranslation') ?? true; // Default to true for backward compatibility
     final showTafsir = prefs.getBool('showTafsir') ?? true;
@@ -185,14 +188,17 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
     final onboarded = prefs.getBool(kLanguageSelectionDoneKey) ??
         prefs.getString('appLanguage') != null;
 
-    final syncedLanguage = language;
-    if (appLanguage != syncedLanguage) {
-      await prefs.setString('appLanguage', syncedLanguage);
+    // Menus follow the translation language, except for translation-only
+    // languages (Urdu), which keep the saved menu language.
+    final syncedAppLanguage =
+        uiLanguages.contains(language) ? language : appLanguage;
+    if (storedAppLanguage != syncedAppLanguage) {
+      await prefs.setString('appLanguage', syncedAppLanguage);
     }
 
     state = AppSettings(
-      language: syncedLanguage,
-      appLanguage: syncedLanguage,
+      language: language,
+      appLanguage: syncedAppLanguage,
       showTransliteration: showTransliteration,
       showTranslation: showTranslation,
       showTafsir: showTafsir,
@@ -230,11 +236,19 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
   }
 
   /// Sets menu UI and Qur'an content language together.
+  /// Languages the menus are translated into. Others (Urdu) are
+  /// translation-only: choosing one keeps the current menu language.
+  static const uiLanguages = {'id', 'en', 'zh', 'ja'};
+
   Future<void> updateLocale(String locale) async {
     final prefs = await SharedPreferences.getInstance();
+    // Read the menu language and publish it before the writes, so a second
+    // pick made while these writes run builds on this one.
+    final appLanguage =
+        uiLanguages.contains(locale) ? locale : state.appLanguage;
+    state = state.copyWith(language: locale, appLanguage: appLanguage);
     await prefs.setString('language', locale);
-    await prefs.setString('appLanguage', locale);
-    state = state.copyWith(language: locale, appLanguage: locale);
+    await prefs.setString('appLanguage', appLanguage);
     await _applyWeeklyReminderSchedule();
   }
 

@@ -16,6 +16,7 @@ import 'package:quran_offline/features/home/widgets/home_cta_buttons.dart';
 import 'package:quran_offline/features/read/widgets/mushaf_page_view.dart';
 import 'package:quran_offline/features/reader/reader_screen.dart';
 import 'package:quran_offline/features/search/widgets/inset_clamping_scroll.dart';
+import 'package:quran_offline/core/utils/verse_translation.dart';
 
 /// Bold-only highlight: first match only; case-insensitive for text, exact for numbers.
 List<TextSpan> searchHighlightSpans(
@@ -120,7 +121,12 @@ class SearchResultTile extends ConsumerWidget {
         icon = AppIcons.hash;
     }
 
-    final titleStyle = textTheme.titleMedium ?? const TextStyle();
+    final baseTitleStyle = textTheme.titleMedium ?? const TextStyle();
+    // Urdu translation matches get the Urdu locale and taller line height.
+    final matchLanguage = result.matchLanguage;
+    final titleStyle = matchLanguage == null
+        ? baseTitleStyle
+        : VerseTranslation.style(matchLanguage, baseTitleStyle)!;
     final subtitleStyle = textTheme.bodySmall ?? const TextStyle();
     final highlightStyle = query.isEmpty
         ? titleStyle
@@ -130,7 +136,11 @@ class SearchResultTile extends ConsumerWidget {
         : subtitleStyle.copyWith(fontWeight: FontWeight.bold);
 
     final isArabicTitle = result.verseMatchKind == SearchVerseMatchKind.arabic;
-    final titleAlign = isArabicTitle ? TextAlign.right : TextAlign.start;
+    // Urdu translation matches are RTL too, but keep the UI font.
+    final isRtlTitle = isArabicTitle ||
+        (matchLanguage != null && VerseTranslation.isRtl(matchLanguage)) ||
+        VerseTranslation.looksRtl(result.title);
+    final titleAlign = isRtlTitle ? TextAlign.right : TextAlign.start;
     final highlightQuery = isArabicTitle
         ? ArabicSearchNormalizer.normalizeForSearch(query)
         : query;
@@ -141,6 +151,7 @@ class SearchResultTile extends ConsumerWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             textAlign: titleAlign,
+            style: titleStyle,
           )
         : RichText(
             maxLines: 2,
@@ -163,7 +174,7 @@ class SearchResultTile extends ConsumerWidget {
               ),
             ),
           );
-    if (isArabicTitle) {
+    if (isRtlTitle) {
       titleWidget = Directionality(
         textDirection: TextDirection.rtl,
         child: titleWidget,

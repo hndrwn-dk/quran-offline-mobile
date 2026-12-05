@@ -18,6 +18,7 @@ import argparse
 import json
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -30,12 +31,13 @@ FIELDS = (
     "text_uthmani,verse_key,juz_number,hizb_number,"
     "page_number,ruku_number,rub_el_hizb_number"
 )
-TRANSLATION_IDS = (20, 33, 109, 35)
+TRANSLATION_IDS = (20, 33, 109, 35, 54)
 TR_CODE_BY_RESOURCE_ID = {
     20: "en",
     33: "id",
     109: "zh",
     35: "ja",
+    54: "ur",
 }
 TRANSLATION_META = {
     "en": {"id": 20, "name": "Saheeh International", "language": "english"},
@@ -46,6 +48,7 @@ TRANSLATION_META = {
     },
     "zh": {"id": 109, "name": "Muhammad Makin", "language": "chinese"},
     "ja": {"id": 35, "name": "Ryoichi Mita", "language": "japanese"},
+    "ur": {"id": 54, "name": "Maulana Muhammad Junagarhi", "language": "urdu"},
 }
 PER_PAGE = 50
 EXPECTED_AYAHS = (
@@ -57,8 +60,43 @@ EXPECTED_AYAHS = (
     36, 25, 22, 17, 19, 26, 30, 20, 15, 21, 11, 8, 8, 19, 5, 8, 8, 11, 11,
     8, 3, 9, 5, 4, 7, 3, 6, 3, 5, 4, 5, 6,
 )
+MANIFEST_VERSION = (
+    "v11-uthmani+EN(SI)+ID(KEMENAG)+ZH(MaJian)+JA(Mita)+UR(Junagarhi)"
+    "-no-tajweed-in-json-no-tl"
+)
+TR_CODES = ("en", "id", "zh", "ja", "ur")
 USER_AGENT = "quran-offline-mobile-generate-quran-json/1.0"
 MAX_RETRIES = 8
+
+
+def is_foldable_presentation_form(ch: str) -> bool:
+    """Arabic letter/ligature presentation forms that stand for plain letters.
+
+    Kept as-is: the ornate brackets U+FD3E/U+FD3F (used around honorifics) and
+    the word ligatures U+FDF0-U+FDFF (for example U+FDFA), whose NFKC form
+    spells out a whole phrase.
+    """
+    cp = ord(ch)
+    if 0xFE70 <= cp <= 0xFEFC:
+        return True
+    if 0xFB50 <= cp <= 0xFDEF and cp not in (0xFD3E, 0xFD3F):
+        return unicodedata.normalize("NFKC", ch) != ch
+    return False
+
+
+def _fold_presentation_form(ch: str) -> str:
+    if is_foldable_presentation_form(ch):
+        return unicodedata.normalize("NFKC", ch)
+    return ch
+
+
+def normalize_urdu(text: str) -> str:
+    """Junagarhi (54) writes some laam-alif as U+FEFB; store plain letters.
+
+    Only letter presentation forms are folded, so Urdu letters, U+06D4,
+    brackets, honorific ligatures and footnote markup stay as the API sends them.
+    """
+    return "".join(_fold_presentation_form(ch) for ch in text).strip()
 
 
 def map_verse(api_verse: dict) -> dict:
@@ -80,8 +118,12 @@ def map_verse(api_verse: dict) -> dict:
         code = TR_CODE_BY_RESOURCE_ID.get(rid)
         text = item.get("text")
         if code and isinstance(text, str):
+            if code == "ur":
+                text = normalize_urdu(text)
+                if not text:
+                    raise ValueError(f"empty Urdu translation for {key}")
             tr[code] = text
-    missing = [c for c in ("en", "id", "zh", "ja") if c not in tr]
+    missing = [c for c in TR_CODES if c not in tr]
     if missing:
         raise ValueError(f"missing translations {missing} for {key}")
 
@@ -94,6 +136,7 @@ def map_verse(api_verse: dict) -> dict:
             "id": tr["id"],
             "zh": tr["zh"],
             "ja": tr["ja"],
+            "ur": tr["ur"],
         },
         "m": {
             "juz": int(api_verse["juz_number"]),
@@ -213,7 +256,9 @@ def assert_schema(verse: dict) -> None:
 def write_json(path: Path, data: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(data, ensure_ascii=False, indent=2)
-    path.write_text(text + "\n", encoding="utf-8")
+    # LF on every OS: the release data must be byte-identical on Windows and CI.
+    with path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text + "\n")
 
 
 def main() -> int:
@@ -280,7 +325,7 @@ def main() -> int:
         raise SystemExit(f"expected 604 pages, got {len(index_pages)}")
 
     manifest = {
-        "version": "v10-uthmani+EN(SI)+ID(KEMENAG)+ZH(MaJian)+JA(Mita)-no-tajweed-in-json-no-tl",
+        "version": MANIFEST_VERSION,
         "source": "Quran Foundation / Quran.com API v4",
         "endpoint": "https://api.quran.com/api/v4/verses/by_chapter/{n}",
         "query": query,

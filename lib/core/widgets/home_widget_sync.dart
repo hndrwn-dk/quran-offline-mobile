@@ -21,6 +21,7 @@ import 'package:quran_offline/core/widgets/home_widget_mapping.dart';
 import 'package:quran_offline/core/widgets/home_widget_payload.dart';
 import 'package:quran_offline/core/widgets/home_widget_progress.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:quran_offline/core/utils/verse_translation.dart';
 
 /// Reads a provider; satisfied by both `WidgetRef.read` and
 /// `ProviderContainer.read`.
@@ -315,12 +316,7 @@ class HomeWidgetSync {
   }
 
   static String? _translation(Verse verse, String lang) {
-    final raw = switch (lang) {
-      'en' => verse.trEn,
-      'zh' => verse.trZh,
-      'ja' => verse.trJa,
-      _ => verse.trId,
-    };
+    final raw = VerseTranslation.of(verse, lang);
     if (raw == null) return null;
     final text = TranslationCleaner.clean(raw).trim();
     return text.isEmpty ? null : text;

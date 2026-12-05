@@ -4,6 +4,7 @@ import 'package:quran_offline/core/share/verse_share_content.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
 import 'package:quran_offline/core/widgets/quran_arabic_text.dart';
 import 'package:quran_offline/core/widgets/app_icons.dart';
+import 'package:quran_offline/core/utils/verse_translation.dart';
 
 /// Branded share card (RepaintBoundary → PNG). Cream backdrop, white inset, Play link.
 class VerseShareCard extends StatelessWidget {
@@ -120,11 +121,17 @@ class VerseShareCard extends StatelessWidget {
                               maxLines: 4,
                               overflow: TextOverflow.ellipsis,
                               textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                    color: colorScheme.onSurface.withValues(alpha: 0.72),
-                                    height: 1.5,
-                                    fontStyle: FontStyle.italic,
-                                  ),
+                              textDirection: VerseTranslation.direction(
+                                content.contentLanguage,
+                              ),
+                              style: VerseTranslation.style(
+                                content.contentLanguage,
+                                Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      color: colorScheme.onSurface.withValues(alpha: 0.72),
+                                      height: 1.5,
+                                      fontStyle: FontStyle.italic,
+                                    ),
+                              ),
                             ),
                           ],
                         ],

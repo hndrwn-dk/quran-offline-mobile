@@ -21,6 +21,7 @@ import 'package:quran_offline/core/utils/translation_cleaner.dart';
 import 'package:quran_offline/core/widgets/explore_detail_sheet.dart';
 import 'package:quran_offline/features/reader/open_reader_screen.dart';
 import 'package:quran_offline/core/widgets/app_icons.dart';
+import 'package:quran_offline/core/utils/verse_translation.dart';
 
 bool aiSearchShowsKurasiBadge(String type) =>
     type == 'science' || type == 'theme';
@@ -64,12 +65,7 @@ String _clip(String text, [int max = 140]) {
 }
 
 String _verseTranslation(Verse verse, String lang) {
-  final raw = switch (lang) {
-    'en' => verse.trEn ?? verse.trId ?? '',
-    'zh' => verse.trZh ?? verse.trEn ?? '',
-    'ja' => verse.trJa ?? verse.trEn ?? '',
-    _ => verse.trId ?? verse.trEn ?? '',
-  };
+  final raw = VerseTranslation.orFallback(verse, lang);
   return TranslationCleaner.clean(raw);
 }
 
@@ -343,6 +339,12 @@ class AiResultCard extends StatelessWidget {
           title,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
+          textDirection: VerseTranslation.looksRtl(title)
+              ? TextDirection.rtl
+              : null,
+          textAlign: VerseTranslation.looksRtl(title)
+              ? TextAlign.right
+              : null,
           style: textTheme.titleMedium?.copyWith(
             fontSize: 16,
             fontWeight: FontWeight.w600,

@@ -76,8 +76,18 @@ final searchIndexRepositoryProvider = Provider<SearchIndexRepository>((ref) {
 });
 
 final aiSearchLangProvider = Provider<String>((ref) {
-  return ref.watch(settingsProvider).language;
+  final settings = ref.watch(settingsProvider);
+  return aiSearchLanguageFor(settings);
 });
+
+/// The search index has no translation-only languages (Urdu); those
+/// readers type in their menu language, so search that one instead.
+String aiSearchLanguageFor(AppSettings settings) {
+  if (SettingsNotifier.uiLanguages.contains(settings.language)) {
+    return settings.language;
+  }
+  return settings.appLanguage;
+}
 
 Future<List<List<String>>> loadSynonymGroupsFromAsset() async {
   try {

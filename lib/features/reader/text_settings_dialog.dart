@@ -3,6 +3,7 @@ import 'package:quran_offline/app/app_theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/providers/settings_provider.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
+import 'package:quran_offline/core/utils/verse_translation.dart';
 
 class TextSettingsDialog extends ConsumerStatefulWidget {
   const TextSettingsDialog({super.key});
@@ -37,6 +38,7 @@ class _TextSettingsDialogState extends ConsumerState<TextSettingsDialog> {
       'en' => AppLocalizations.getSettingsText('language_name_english', appLanguage),
       'zh' => AppLocalizations.getSettingsText('language_name_chinese', appLanguage),
       'ja' => AppLocalizations.getSettingsText('language_name_japanese', appLanguage),
+      'ur' => AppLocalizations.getSettingsText('language_name_urdu', appLanguage),
       _ => lang,
     };
   }
@@ -225,7 +227,7 @@ class _TextSettingsDialogState extends ConsumerState<TextSettingsDialog> {
                               color: colorScheme.onSurfaceVariant,
                             ),
                           ),
-                          children: ['id', 'en', 'zh', 'ja'].map((lang) {
+                          children: VerseTranslation.codes.map((lang) {
                             return RadioListTile<String>(
                               title: Text(_getLanguageName(lang, appLanguage)),
                               value: lang,

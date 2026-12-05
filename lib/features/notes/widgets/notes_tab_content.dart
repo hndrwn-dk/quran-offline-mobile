@@ -14,6 +14,7 @@ import 'package:quran_offline/features/library/widgets/library_empty_state.dart'
 import 'package:quran_offline/features/library/widgets/library_item_card.dart';
 import 'package:quran_offline/features/reader/reader_screen.dart';
 import 'package:quran_offline/features/reader/widgets/note_editor_dialog.dart';
+import 'package:quran_offline/core/utils/verse_translation.dart';
 
 // Extract from NotesScreen for use in TabBarView
 class NotesTabContent extends ConsumerStatefulWidget {
@@ -102,6 +103,7 @@ class _NotesTabContentState extends ConsumerState<NotesTabContent> {
                             ayahNo: note.ayahNo,
                             arabicText: arabicText,
                             translation: translation,
+                            translationLanguage: settings.language,
                             noteText: note.note,
                             marginBottom: index == filtered.length - 1 ? 0 : 8,
                             trailingAction: IconButton(
@@ -162,13 +164,7 @@ class _NotesTabContentState extends ConsumerState<NotesTabContent> {
 
   String _getTranslation(Verse? verse, String language) {
     if (verse == null) return '';
-    final raw = switch (language) {
-      'en' => verse.trEn ?? '',
-      'id' => verse.trId ?? '',
-      'zh' => verse.trZh ?? '',
-      'ja' => verse.trJa ?? '',
-      _ => verse.trId ?? verse.trEn ?? '',
-    };
+    final raw = VerseTranslation.orFallback(verse, language);
     return TranslationCleaner.clean(raw);
   }
 }
