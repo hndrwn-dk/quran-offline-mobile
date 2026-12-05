@@ -28,7 +28,7 @@ Each file is a JSON **array** of verse objects. Fields used by the app:
 | `s` | Surah id (1–114) |
 | `a` | Ayah number |
 | `ar` | Arabic text (`text_uthmani`) |
-| `tr` | Map of translation codes: `en`, `id`, `zh`, `ja` |
+| `tr` | Map of translation codes: `en`, `id`, `zh`, `ja`, `ur` |
 | `m` | Metadata: `juz`, `page`, `hizb`, `ruku` |
 
 ### Translations used by this app
@@ -39,8 +39,11 @@ Each file is a JSON **array** of verse objects. Fields used by the app:
 | `id` | 33 | Indonesian Islamic Affairs Ministry (Kemenag) |
 | `zh` | 109 | Muhammad Makin |
 | `ja` | 35 | Ryoichi Mita |
+| `ur` | 54 | Maulana Muhammad Junagarhi |
 
 Use the Quran Foundation Content API 4.0 (or the public `api.quran.com` mirror) to fetch verses and translations per surah, then shape files to match the schema above.
+
+`tools/generate_quran_json.py` builds the files from scratch. `tools/add_urdu_translation.py` adds only `tr.ur` to existing files and checks that the Arabic text and the other translations stay unchanged. Urdu text is stored as the API sends it, except that Arabic letter presentation forms (for example `U+FEFB` laam-alif) are folded to plain letters; the ornate brackets `U+FD3E`/`U+FD3F` are kept. Urdu readers see the English tafsir (Ibn Kathir); there is no bundled Urdu tafsir.
 
 Colored `text_uthmani_tajweed` HTML is **not** imported or displayed. It is a different character lineage from `text_uthmani` (see [docs/QURAN_TEXT_INTEGRITY.md](docs/QURAN_TEXT_INTEGRITY.md)). Latin under ayat still uses QUL `transliteration-tajweed.db` (section 4b). Mushaf page layout still ships QPC V2 glyphs (section 6).
 
