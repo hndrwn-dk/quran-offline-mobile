@@ -7,6 +7,7 @@ import 'package:quran_offline/core/providers/settings_provider.dart';
 import 'package:quran_offline/core/providers/surah_names_provider.dart';
 import 'package:quran_offline/core/providers/surah_qul_info_provider.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
+import 'package:quran_offline/core/utils/verse_translation.dart';
 import 'package:quran_offline/core/widgets/surah_name_glyph.dart';
 import 'package:quran_offline/features/reader/widgets/reader_app_bar.dart';
 import 'package:quran_offline/features/reader/widgets/recitation_controls.dart';
@@ -205,13 +206,18 @@ class _QulInfoLangPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final title = langCode == 'id'
-        ? AppLocalizations.getSurahHeaderLangIndonesian(uiLang)
-        : AppLocalizations.getSurahHeaderLangEnglish(uiLang);
+    final title = switch (langCode) {
+      'id' => AppLocalizations.getSurahHeaderLangIndonesian(uiLang),
+      'ur' => AppLocalizations.getSurahHeaderLangUrdu(uiLang),
+      _ => AppLocalizations.getSurahHeaderLangEnglish(uiLang),
+    };
 
-    final bodyStyle = Theme.of(context).textTheme.bodySmall?.copyWith(
-          height: 1.45,
-        );
+    final bodyStyle = VerseTranslation.style(
+      langCode,
+      Theme.of(context).textTheme.bodySmall?.copyWith(
+            height: 1.45,
+          ),
+    );
     final supplementaryStyle = bodyStyle?.copyWith(
       color: colorScheme.onSurfaceVariant,
     );
@@ -232,24 +238,36 @@ class _QulInfoLangPanel extends StatelessWidget {
                   color: colorScheme.primary,
                 ),
           ),
-          if (entry.short.isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Text(entry.short, style: bodyStyle),
-          ],
-          if (entry.supplementaryBody.isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Text(entry.supplementaryBody, style: supplementaryStyle),
-          ],
-          if (entry.sections.isNotEmpty) ...[
-            if (entry.short.isNotEmpty || entry.supplementaryBody.isNotEmpty)
-              const SizedBox(height: 4),
-            for (final section in entry.sections)
-              _SurahInfoSectionTile(
-                title: section.title,
-                body: section.body,
-                colorScheme: colorScheme,
-              ),
-          ],
+          // Urdu surah info reads right to left; the label above keeps the
+          // menu language's direction.
+          Directionality(
+            textDirection: VerseTranslation.direction(langCode),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (entry.short.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Text(entry.short, style: bodyStyle),
+                ],
+                if (entry.supplementaryBody.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Text(entry.supplementaryBody, style: supplementaryStyle),
+                ],
+                if (entry.sections.isNotEmpty) ...[
+                  if (entry.short.isNotEmpty ||
+                      entry.supplementaryBody.isNotEmpty)
+                    const SizedBox(height: 4),
+                  for (final section in entry.sections)
+                    _SurahInfoSectionTile(
+                      title: section.title,
+                      body: section.body,
+                      colorScheme: colorScheme,
+                      langCode: langCode,
+                    ),
+                ],
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -261,11 +279,13 @@ class _SurahInfoSectionTile extends StatefulWidget {
     required this.title,
     required this.body,
     required this.colorScheme,
+    required this.langCode,
   });
 
   final String title;
   final String body;
   final ColorScheme colorScheme;
+  final String langCode;
 
   @override
   State<_SurahInfoSectionTile> createState() => _SurahInfoSectionTileState();
@@ -276,13 +296,19 @@ class _SurahInfoSectionTileState extends State<_SurahInfoSectionTile> {
 
   @override
   Widget build(BuildContext context) {
-    final titleStyle = Theme.of(context).textTheme.labelMedium?.copyWith(
-          fontWeight: FontWeight.w600,
-        );
-    final bodyStyle = Theme.of(context).textTheme.bodySmall?.copyWith(
-          height: 1.45,
-          color: widget.colorScheme.onSurfaceVariant,
-        );
+    final titleStyle = VerseTranslation.style(
+      widget.langCode,
+      Theme.of(context).textTheme.labelMedium?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
+    );
+    final bodyStyle = VerseTranslation.style(
+      widget.langCode,
+      Theme.of(context).textTheme.bodySmall?.copyWith(
+            height: 1.45,
+            color: widget.colorScheme.onSurfaceVariant,
+          ),
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -310,7 +336,7 @@ class _SurahInfoSectionTileState extends State<_SurahInfoSectionTile> {
           Padding(
             padding: const EdgeInsets.only(bottom: 4),
             child: Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: Text(widget.body, style: bodyStyle),
             ),
           ),

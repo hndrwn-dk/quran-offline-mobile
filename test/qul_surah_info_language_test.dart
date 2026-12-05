@@ -7,5 +7,6 @@ void main() {
     expect(qulSurahInfoLanguage('en'), 'en');
     expect(qulSurahInfoLanguage('zh'), 'en');
     expect(qulSurahInfoLanguage('ja'), 'en');
+    expect(qulSurahInfoLanguage('ur'), 'ur');
   });
 }

@@ -9,6 +9,7 @@ import 'package:quran_offline/core/providers/settings_provider.dart';
 import 'package:quran_offline/core/providers/tafsir_provider.dart';
 import 'package:quran_offline/core/tafsir/tafsir_config.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
+import 'package:quran_offline/core/utils/verse_translation.dart';
 
 class AyahTafsirPanel extends ConsumerWidget {
   const AyahTafsirPanel({
@@ -150,6 +151,7 @@ class _TafsirSheetBody extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colorScheme = Theme.of(context).colorScheme;
+    final tafsirLanguage = TafsirConfig.tafsirLanguageFor(translationLanguage);
     final tafsirAsync = ref.watch(
       ayahTafsirProvider((
         surahId: surahId,
@@ -257,11 +259,16 @@ class _TafsirSheetBody extends ConsumerWidget {
                     colorScheme: colorScheme,
                   ),
                   Expanded(
-                    child: _TafsirSectionsScrollView(
-                      scrollController: scrollController,
-                      sections: entry.content.sections,
-                      fontSize: effectiveFontSize,
-                      colorScheme: colorScheme,
+                    // Urdu tafsir reads right to left.
+                    child: Directionality(
+                      textDirection: VerseTranslation.direction(tafsirLanguage),
+                      child: _TafsirSectionsScrollView(
+                        scrollController: scrollController,
+                        sections: entry.content.sections,
+                        fontSize: effectiveFontSize,
+                        colorScheme: colorScheme,
+                        tafsirLanguage: tafsirLanguage,
+                      ),
                     ),
                   ),
                 ],
@@ -331,12 +338,14 @@ class _TafsirSectionsScrollView extends StatelessWidget {
     required this.sections,
     required this.fontSize,
     required this.colorScheme,
+    required this.tafsirLanguage,
   });
 
   final ScrollController scrollController;
   final List<TafsirSection> sections;
   final double fontSize;
   final ColorScheme colorScheme;
+  final String tafsirLanguage;
 
   @override
   Widget build(BuildContext context) {
@@ -353,6 +362,7 @@ class _TafsirSectionsScrollView extends StatelessWidget {
             delegate: _TafsirSectionHeaderDelegate(
               title: title,
               colorScheme: colorScheme,
+              tafsirLanguage: tafsirLanguage,
             ),
           ),
         );
@@ -367,6 +377,7 @@ class _TafsirSectionsScrollView extends StatelessWidget {
               fontSize: fontSize,
               includeTitle: !hasTitle,
               colorScheme: colorScheme,
+              tafsirLanguage: tafsirLanguage,
             ),
           ),
         ),
@@ -386,10 +397,12 @@ class _TafsirSectionHeaderDelegate extends SliverPersistentHeaderDelegate {
   _TafsirSectionHeaderDelegate({
     required this.title,
     required this.colorScheme,
+    required this.tafsirLanguage,
   });
 
   final String title;
   final ColorScheme colorScheme;
+  final String tafsirLanguage;
 
   @override
   double get minExtent => 44;
@@ -407,15 +420,18 @@ class _TafsirSectionHeaderDelegate extends SliverPersistentHeaderDelegate {
       color: colorScheme.surface,
       elevation: overlapsContent ? 0.5 : 0,
       child: Align(
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Text(
             title,
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: colorScheme.primary,
-                ),
+            style: VerseTranslation.style(
+              tafsirLanguage,
+              Theme.of(context).textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: colorScheme.primary,
+                  ),
+            ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
@@ -427,7 +443,8 @@ class _TafsirSectionHeaderDelegate extends SliverPersistentHeaderDelegate {
   @override
   bool shouldRebuild(covariant _TafsirSectionHeaderDelegate oldDelegate) {
     return oldDelegate.title != title ||
-        oldDelegate.colorScheme != colorScheme;
+        oldDelegate.colorScheme != colorScheme ||
+        oldDelegate.tafsirLanguage != tafsirLanguage;
   }
 }
 
@@ -437,20 +454,25 @@ class _TafsirSectionBody extends StatelessWidget {
     required this.fontSize,
     required this.includeTitle,
     required this.colorScheme,
+    required this.tafsirLanguage,
   });
 
   final TafsirSection section;
   final double fontSize;
   final bool includeTitle;
   final ColorScheme colorScheme;
+  final String tafsirLanguage;
 
   @override
   Widget build(BuildContext context) {
-    final bodyStyle = TextStyle(
-      fontSize: fontSize,
-      height: 1.65,
-      color: colorScheme.onSurface,
-    );
+    final bodyStyle = VerseTranslation.style(
+      tafsirLanguage,
+      TextStyle(
+        fontSize: fontSize,
+        height: 1.65,
+        color: colorScheme.onSurface,
+      ),
+    )!;
     final labelStyle = bodyStyle.copyWith(
       fontWeight: FontWeight.w700,
       color: colorScheme.primary,
@@ -464,10 +486,13 @@ class _TafsirSectionBody extends StatelessWidget {
             section.title!.trim().isNotEmpty) ...[
           Text(
             section.title!,
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: colorScheme.primary,
-                ),
+            style: VerseTranslation.style(
+              tafsirLanguage,
+              Theme.of(context).textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: colorScheme.primary,
+                  ),
+            ),
           ),
           const SizedBox(height: 10),
         ],

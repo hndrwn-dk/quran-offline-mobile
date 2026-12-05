@@ -50,8 +50,21 @@ class SurahInfoHtml {
     if (language == 'id') {
       return _parseIndonesian(rawHtml: rawHtml, shortText: shortText);
     }
+    if (language == 'ur') {
+      // The Urdu source wraps lines inside paragraphs; as in HTML, a line
+      // break there is just a space. Paragraph breaks come from the tags.
+      return _parseEnglish(
+        rawHtml: _joinSourceLines(rawHtml),
+        shortText: shortText == null ? null : _joinSourceLines(shortText),
+      );
+    }
     return _parseEnglish(rawHtml: rawHtml, shortText: shortText);
   }
+
+  static final _sourceLineBreak = RegExp(r'[ \t]*\r?\n\s*');
+
+  static String _joinSourceLines(String text) =>
+      text.replaceAll(_sourceLineBreak, ' ').trim();
 
   static SurahQulInfoEntry _parseIndonesian({
     required String rawHtml,

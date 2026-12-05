@@ -43,7 +43,7 @@ Each file is a JSON **array** of verse objects. Fields used by the app:
 
 Use the Quran Foundation Content API 4.0 (or the public `api.quran.com` mirror) to fetch verses and translations per surah, then shape files to match the schema above.
 
-`tools/generate_quran_json.py` builds the files from scratch. `tools/add_urdu_translation.py` adds only `tr.ur` to existing files and checks that the Arabic text and the other translations stay unchanged. Urdu text is stored as the API sends it, except that Arabic letter presentation forms (for example `U+FEFB` laam-alif) are folded to plain letters; the ornate brackets `U+FD3E`/`U+FD3F` are kept. Urdu readers see the English tafsir (Ibn Kathir); there is no bundled Urdu tafsir.
+`tools/generate_quran_json.py` builds the files from scratch. `tools/add_urdu_translation.py` adds only `tr.ur` to existing files and checks that the Arabic text and the other translations stay unchanged. Urdu text is stored as the API sends it, except that Arabic letter presentation forms (for example `U+FEFB` laam-alif) are folded to plain letters; the ornate brackets `U+FD3E`/`U+FD3F` are kept. Urdu readers get the Urdu tafsir (As-Sa'di, section 5) and Urdu surah info (section 4).
 
 Colored `text_uthmani_tajweed` HTML is **not** imported or displayed. It is a different character lineage from `text_uthmani` (see [docs/QURAN_TEXT_INTEGRITY.md](docs/QURAN_TEXT_INTEGRITY.md)). Latin under ayat still uses QUL `transliteration-tajweed.db` (section 4b). Mushaf page layout still ships QPC V2 glyphs (section 6).
 
@@ -100,16 +100,16 @@ Arabic surah titles as plain text (and surah IDs) come from `manifest.json` only
 
 ## 4. Surah info — QUL (required for “Tentang surat”)
 
-Long-form surah introductions (English and Indonesian).
+Long-form surah introductions (English, Indonesian and Urdu). Chinese and Japanese readers see the English one.
 
 | Field | Value |
 |-------|--------|
-| **Output paths** | `assets/quran/surah_info/en_surah_info.sqlite`, `assets/quran/surah_info/id_surah_info.sqlite` |
+| **Output paths** | `assets/quran/surah_info/en_surah_info.sqlite`, `assets/quran/surah_info/id_surah_info.sqlite`, `assets/quran/surah_info/ur_surah_info.sqlite` |
 | **Source** | [Quranic Universal Library (QUL)](https://qul.tarteel.ai/) — Surah Info resources |
 | **Runtime table** | `surah_infos` with columns `surah_number`, `text`, `short_text` |
 | **Bundle version** | See `SurahInfoConfig.bundleVersion` in `lib/core/surah_info/surah_info_config.dart` |
 
-Download or export the official QUL surah-info SQLite bundles for English and Indonesian and place them at the paths above.
+Download or export the official QUL surah-info SQLite bundles for English, Indonesian and Urdu ("Surah Info - Urdu") and place them at the paths above.
 
 ### License
 
@@ -150,6 +150,7 @@ Per-ayah tafsir SQLite bundles.
 | `assets/tafsir/id_as_saadi.sqlite` | Indonesian | As-Sa'di |
 | `assets/tafsir/zh_mokhtasar.sqlite` | Chinese | Mokhtasar |
 | `assets/tafsir/ja_mokhtasar.sqlite` | Japanese | Mokhtasar |
+| `assets/tafsir/ur_as_saadi.sqlite` | Urdu | As-Sa'di (QUL "Tafsir As-Saadi - Urdu") |
 
 | Field | Value |
 |-------|--------|

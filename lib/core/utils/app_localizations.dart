@@ -1797,6 +1797,16 @@ class AppLocalizations {
     };
   }
 
+  static String getSurahHeaderLangUrdu(String language) {
+    return switch (language) {
+      'id' => 'Bahasa Urdu',
+      'en' => 'Urdu',
+      'zh' => '乌尔都语',
+      'ja' => 'ウルドゥー語',
+      _ => 'Urdu',
+    };
+  }
+
   static String getSurahHeaderLangIndonesian(String language) {
     return switch (language) {
       'id' => 'Bahasa Indonesia',
@@ -5155,11 +5165,11 @@ class AppLocalizations {
 
   static String _getLanguageUrduDesc(String language) {
     return switch (language) {
-      'id' => 'Terjemahan Urdu (Junagarhi). Menu tidak berubah, tafsir dan info surat dalam bahasa Inggris',
-      'en' => 'Urdu translation (Junagarhi). Menus stay as they are; tafsir and surah info in English',
-      'zh' => '乌尔都语译本（Junagarhi）。菜单不变，经注和章节简介为英文',
-      'ja' => 'ウルドゥー語訳（Junagarhi）。メニューはそのまま、タフスィールとスーラ解説は英語',
-      _ => 'Urdu translation (Junagarhi). Menus stay as they are; tafsir and surah info in English',
+      'id' => "Terjemahan (Junagarhi), tafsir (As-Sa'di) dan info surat dalam bahasa Urdu. Menu tidak berubah",
+      'en' => "Translation (Junagarhi), tafsir (As-Sa'di) and surah info in Urdu. Menus stay as they are",
+      'zh' => "乌尔都语译本（Junagarhi）、经注（As-Sa'di）和章节简介。菜单不变",
+      'ja' => "ウルドゥー語の訳（Junagarhi）、タフスィール（As-Sa'di）、スーラ解説。メニューはそのまま",
+      _ => "Translation (Junagarhi), tafsir (As-Sa'di) and surah info in Urdu. Menus stay as they are",
     };
   }
 

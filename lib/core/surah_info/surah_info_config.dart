@@ -5,6 +5,7 @@ abstract final class SurahInfoConfig {
   static const assetByLanguage = <String, String>{
     'en': 'assets/quran/surah_info/en_surah_info.sqlite',
     'id': 'assets/quran/surah_info/id_surah_info.sqlite',
+    'ur': 'assets/quran/surah_info/ur_surah_info.sqlite',
   };
 
   static String? assetPathForLanguage(String qulLanguage) {
