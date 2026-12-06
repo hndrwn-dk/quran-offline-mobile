@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quran_offline/core/database/database.dart';
+import 'package:quran_offline/core/models/reader_source.dart';
 import 'package:quran_offline/core/providers/enhanced_search_provider.dart';
 import 'package:quran_offline/core/providers/reader_provider.dart';
 import 'package:quran_offline/core/providers/search_provider.dart';
@@ -62,6 +63,17 @@ void main() {
   group('verse search across languages', () {
     Future<List<SearchResult>> search(Set<String> failing) async {
       final db = _FailingDb(failing);
+      // Placeholder fixture text, not a real translation.
+      await db.into(db.verses).insert(
+            const Verse(
+              surahId: 2,
+              ayahNo: 153,
+              page: 23,
+              juz: 2,
+              arabic: 'x',
+              trId: 'fixture sabar text',
+            ),
+          );
       final container = ProviderContainer(
         overrides: [
           settingsProvider.overrideWith(
@@ -83,7 +95,11 @@ void main() {
     }
 
     test('one failing language does not drop the search', () async {
-      expect(await search({'ur'}), isA<List<SearchResult>>());
+      final results = await search({'ur'});
+      final verse = results.where((r) => r.type == 'verse').toList();
+      expect(verse, hasLength(1));
+      expect(verse.single.matchLanguage, 'id');
+      expect((verse.single.source as SurahSource).surahId, 2);
     });
 
     test('every language failing still reports the error', () async {
