@@ -1,5 +1,8 @@
 /// Bundled QUL tafsir SQLite files (read-only at runtime).
 abstract final class TafsirConfig {
+  /// Bump whenever any bundled tafsir file changes (including a corrected
+  /// file under the same name). Installed copies are replaced only when this
+  /// differs from the version saved at the last copy.
   static const bundleVersion = 2;
 
   static const assetByLanguage = <String, String>{

@@ -1,5 +1,8 @@
 /// Bundled QUL surah info SQLite files (read-only at runtime).
 abstract final class SurahInfoConfig {
+  /// Bump whenever any bundled surah info file changes (including a corrected
+  /// file under the same name). Installed copies are replaced only when this
+  /// differs from the version saved at the last copy.
   static const bundleVersion = 1;
 
   static const assetByLanguage = <String, String>{
