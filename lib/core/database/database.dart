@@ -216,6 +216,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   Future<List<Verse>> searchVerses(String query, String lang) {
+    if (lang == 'ur') return _searchVersesUrdu(query);
     final langColumn = switch (lang) {
       'en' => verses.trEn,
       'id' => verses.trId,
@@ -233,6 +234,31 @@ class AppDatabase extends _$AppDatabase {
           ])
           ..limit(100))
         .get();
+  }
+
+  /// Urdu translation search that ignores letter variants and diacritics in
+  /// both the query and the stored text (see
+  /// [ArabicSearchNormalizer.normalizeUrduForSearch]).
+  Future<List<Verse>> _searchVersesUrdu(String query, {int limit = 100}) async {
+    final folded = ArabicSearchNormalizer.normalizeUrduForSearch(query);
+    if (folded.trim().isEmpty) return [];
+
+    final rows = await (select(verses)
+          ..where((v) => v.trUr.isNotNull())
+          ..orderBy([
+            (v) => OrderingTerm(expression: v.surahId),
+            (v) => OrderingTerm(expression: v.ayahNo),
+          ]))
+        .get();
+    final matches = <Verse>[];
+    for (final verse in rows) {
+      if (ArabicSearchNormalizer.normalizeUrduForSearch(verse.trUr!)
+          .contains(folded)) {
+        matches.add(verse);
+        if (matches.length >= limit) break;
+      }
+    }
+    return matches;
   }
 
   /// Match ayah Arabic text (diacritics-insensitive substring search).
