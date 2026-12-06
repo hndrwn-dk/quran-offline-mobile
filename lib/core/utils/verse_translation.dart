@@ -63,13 +63,28 @@ class VerseTranslation {
   static Locale? locale(String lang) =>
       lang == 'ur' ? const Locale('ur') : null;
 
-  /// Extra line height Urdu needs; null keeps the caller's own height.
-  static double? lineHeight(String lang) => lang == 'ur' ? 1.9 : null;
+  /// Bundled Nastaliq face for Urdu reading text (translation, tafsir,
+  /// surah info). Menus keep the system font.
+  static const String urduFontFamily = 'NotoNastaliqUrdu';
 
-  /// [base] with the Urdu locale and line height when [lang] is Urdu.
+  /// Font family for reading text in [lang]; null keeps the caller's font.
+  static String? fontFamily(String lang) =>
+      lang == 'ur' ? urduFontFamily : null;
+
+  /// Line height Urdu needs; null keeps the caller's own height.
+  ///
+  /// Nastaliq words climb above the line and their tails drop below it: in
+  /// the bundled tr_ur text 99% of words reach 1.78 em above the baseline
+  /// and the tails 0.6 em below. 2.4 gives each line room for that (the
+  /// font's own line height is 2.5), so lines do not run into each other
+  /// and the first and last lines stay inside their card.
+  static double? lineHeight(String lang) => lang == 'ur' ? 2.4 : null;
+
+  /// [base] with the Urdu font, locale and line height when [lang] is Urdu.
   static TextStyle? style(String lang, TextStyle? base) {
     if (!isRtl(lang)) return base;
     return (base ?? const TextStyle()).copyWith(
+      fontFamily: fontFamily(lang),
       locale: locale(lang),
       height: lineHeight(lang),
     );

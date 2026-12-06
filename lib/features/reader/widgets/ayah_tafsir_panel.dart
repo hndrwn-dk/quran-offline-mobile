@@ -432,7 +432,8 @@ class _TafsirSectionHeaderDelegate extends SliverPersistentHeaderDelegate {
                     color: colorScheme.primary,
                   ),
             ),
-            maxLines: 2,
+            // The header is 44 high; one Nastaliq line fills it.
+            maxLines: VerseTranslation.isRtl(tafsirLanguage) ? 1 : 2,
             overflow: TextOverflow.ellipsis,
           ),
         ),
