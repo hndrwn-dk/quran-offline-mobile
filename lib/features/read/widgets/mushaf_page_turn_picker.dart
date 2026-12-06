@@ -6,9 +6,10 @@ import 'package:quran_offline/core/widgets/app_icons.dart';
 /// "Mushaf page turn" choice (Seperti buku / Geser / Langsung) with a hint
 /// for the selected option. Used by Settings and the Mushaf text settings.
 ///
-/// Labels are never truncated or split inside a word: icons go first when
-/// space runs out, then labels wrap between words, and when even one word
-/// does not fit a third of the width the options stack vertically.
+/// Labels are never truncated or wrapped: icons go first when space runs
+/// out, and when a whole label does not fit on one line in a third of the
+/// width the options stack vertically, so no segment shows a cramped
+/// two-line label such as "Seperti / buku".
 class MushafPageTurnPicker extends StatelessWidget {
   const MushafPageTurnPicker({
     super.key,
@@ -27,8 +28,9 @@ class MushafPageTurnPicker extends StatelessWidget {
     (MushafPageTurn.none, AppIcons.bolt, 'page_turn_none', 'page_turn_hint_none'),
   ];
 
-  /// Horizontal space a segment spends besides its label (padding, borders).
-  static const double _segmentChrome = 26;
+  /// Horizontal space a segment spends besides its label (padding, borders,
+  /// rounded up from the measured 27.5).
+  static const double _segmentChrome = 28;
 
   /// Icon plus the gap after it.
   static const double _iconSpace = 18 + 8;
@@ -44,15 +46,19 @@ class MushafPageTurnPicker extends StatelessWidget {
       children: [
         LayoutBuilder(
           builder: (context, constraints) {
-            final style = theme.textTheme.labelLarge ?? const TextStyle();
+            // Measure with the weight the labels are drawn in: Text turns
+            // bold when the system Bold Text setting is on.
+            final baseStyle = theme.textTheme.labelLarge ?? const TextStyle();
+            final style = MediaQuery.boldTextOf(context)
+                ? baseStyle.merge(const TextStyle(fontWeight: FontWeight.bold))
+                : baseStyle;
             final scaler = MediaQuery.textScalerOf(context);
             final segment = constraints.maxWidth / _options.length;
             double widestOf(Iterable<String> texts) => texts
                 .map((t) => _labelWidth(t, style, scaler))
                 .reduce((a, b) => a > b ? a : b);
             final labels = [for (final o in _options) _text(o.$3)];
-            final widestWord = widestOf(labels.expand((l) => l.split(' ')));
-            final vertical = widestWord + _segmentChrome > segment;
+            final vertical = widestOf(labels) + _segmentChrome > segment;
             final icons = vertical ||
                 widestOf(labels) + _iconSpace + _segmentChrome <= segment;
             return SegmentedButton<MushafPageTurn>(
@@ -74,8 +80,8 @@ class MushafPageTurnPicker extends StatelessWidget {
                       _text(label),
                       textAlign:
                           vertical ? TextAlign.start : TextAlign.center,
-                      softWrap: true,
-                      maxLines: 2,
+                      softWrap: vertical,
+                      maxLines: vertical ? 2 : 1,
                       overflow: TextOverflow.visible,
                     ),
                   ),
