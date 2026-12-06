@@ -131,6 +131,10 @@ flutter:
     - family: SurahNameV2
       fonts:
         - asset: assets/fonts/surah_name_v2.ttf
+    # Urdu reading text only (translation, tafsir, surah info). OFL 1.1.
+    - family: NotoNastaliqUrdu
+      fonts:
+        - asset: assets/fonts/noto_nastaliq_urdu/NotoNastaliqUrdu.ttf
 
 flutter_native_splash:
   color: "#F7FBF2"
