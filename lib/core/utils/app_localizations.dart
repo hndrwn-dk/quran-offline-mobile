@@ -4069,25 +4069,29 @@ class AppLocalizations {
   static List<String> getWhatsNewNotes(String language) {
     return switch (language) {
       'id' => const [
-          'Tampilan baru yang lebih bersih: kartu, daftar, dan ikon di seluruh aplikasi',
-          'Tahan di mana saja pada kartu ayat untuk menyorot, mencatat, atau menyimpan penanda',
-          'Konten tidak lagi tertutup pemutar mini saat tilawah diputar',
+          "Bahasa Urdu: terjemahan Junagarhi, tafsir As-Sa'di, info surah, dan menu dalam bahasa Urdu",
+          'Teks Urdu tampil dengan huruf Nastaliq, dan pencarian Urdu tetap menemukan ayat meski bentuk hurufnya berbeda',
+          'Ikon Pengaturan kini berbentuk roda gigi, dan pilihan efek halaman lebih rapi',
         ],
       'zh' => const [
-          '全新简洁外观：全应用的卡片、列表和图标焕然一新',
-          '长按经文卡片任意位置即可高亮、添加笔记或书签',
-          '播放诵读时，内容不再被迷你播放器遮挡',
+          "新增乌尔都语：Junagarhi 译本、As-Sa'di 经注、章节介绍和乌尔都语菜单",
+          '乌尔都语文字使用 Nastaliq 字体，字母写法不同时乌尔都语搜索也能找到经文',
+          '设置图标改为齿轮，翻页效果选项更整齐',
         ],
       'ja' => const [
-          'すっきりした新しいデザイン：アプリ全体のカード、リスト、アイコンを刷新',
-          '節カードのどこでも長押しして、ハイライト、メモ、ブックマークを追加',
-          '朗誦の再生中も、コンテンツがミニプレーヤーに隠れなくなりました',
+          "ウルドゥー語に対応：Junagarhi 訳、As-Sa'di のタフスィール、スーラ情報、ウルドゥー語メニュー",
+          'ウルドゥー語の文字は Nastaliq フォントで表示。文字の形が違ってもウルドゥー語検索で節が見つかります',
+          '設定アイコンを歯車に変更し、ページめくりの選択肢を見やすく整理',
         ],
-      'ur' => const ['نیا صاف ستھرا انداز: پوری ایپ میں کارڈز، فہرستیں اور آئیکنز', 'ہائی لائٹ، نوٹ یا بُک مارک کے لیے آیت کارڈ پر کہیں بھی دیر تک دبائیں', 'تلاوت چلتے وقت مواد اب منی پلیئر کے پیچھے نہیں چھپتا',],
+      'ur' => const [
+          'اردو: جوناگڑھی ترجمہ، تفسیر السعدی، سورہ کا تعارف اور اردو مینو',
+          'اردو متن اب نستعلیق خط میں ہے، اور حروف کی شکل مختلف ہو تب بھی اردو تلاش آیات ڈھونڈ لیتی ہے',
+          'ترتیبات کا آئیکن اب گیئر ہے، اور صفحہ پلٹنے کے انتخاب زیادہ صاف ہیں',
+        ],
       _ => const [
-          'A cleaner new look: cards, lists, and icons across the app',
-          'Long-press anywhere on a verse card to highlight, add a note, or bookmark',
-          'Content no longer hides behind the mini player while a recitation plays',
+          "Urdu: Junagarhi translation, As-Sa'di tafsir, surah info, and menus in Urdu",
+          'Urdu text uses a Nastaliq font, and Urdu search finds ayahs even when letters are typed in another form',
+          'The Settings icon is now a gear, and the page-turn choices are tidier',
         ],
     };
   }

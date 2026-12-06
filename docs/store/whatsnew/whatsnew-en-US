@@ -1,4 +1,3 @@
-- The Aa button is now in the Mushaf on phones: change the page turn (like a book, slide, instant) while you read
-- Switching the page turn to slide no longer jumps back to the first page you opened
-- Mushaf page turns are smoother, including the two-page view on large screens
-- The last surah in the Surah, Juz and Mushaf lists is no longer hidden behind the bottom menu
+- Urdu: Junagarhi translation, As-Sa'di tafsir, surah info, and menus in Urdu
+- Urdu text uses a Nastaliq font, and Urdu search finds ayahs even when letters are typed in another form
+- The Settings icon is now a gear, and the page-turn choices are tidier
