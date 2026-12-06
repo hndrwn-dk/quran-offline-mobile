@@ -66,6 +66,25 @@ void main() {
     expect(totalReflections, themeCatalog.entries.length);
   });
 
+  test('every group used by the bundled catalogs is a Tema hidup group',
+      () async {
+    final duaCatalog = await _loadDuaCatalog();
+    final themeCatalog = await _loadThemeCatalog();
+    final used = <String, String>{
+      for (final e in themeCatalog.entries)
+        normalizeLifeSituationCategory(e.category): e.id,
+      for (final e in duaCatalog.byCategory('daily'))
+        normalizeLifeSituationCategory(e.theme!): e.id,
+    };
+    for (final MapEntry(key: group, value: id) in used.entries) {
+      expect(
+        lifeSituationCategoryOrder,
+        contains(group),
+        reason: '$id uses group "$group", which Tema hidup does not show',
+      );
+    }
+  });
+
   test('worship and wealth reflections get their own buckets', () {
     ThemeEntry entry(String id, String category) => ThemeEntry(
           id: id,
