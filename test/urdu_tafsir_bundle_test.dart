@@ -47,4 +47,35 @@ void main() {
     }
     expect(issues, isEmpty, reason: issues.take(20).join('\n'));
   });
+
+  test('every Urdu ayah has tafsir text through the repository columns', () {
+    final file = File('assets/tafsir/ur_as_saadi.sqlite');
+    if (!file.existsSync()) {
+      markTestSkipped('bundled tafsir not on disk');
+      return;
+    }
+    final db = sqlite3.open(file.path, mode: OpenMode.readOnly);
+    addTearDown(db.dispose);
+
+    // The same columns TafsirRepository reads; a missing one throws here.
+    final rows = db.select(
+      'SELECT ayah_key, group_ayah_key, from_ayah, to_ayah, ayah_keys, text '
+      'FROM tafsir',
+    );
+    final textByKey = {
+      for (final row in rows) row['ayah_key'] as String: row['text'] as String?,
+    };
+
+    final issues = <String>[];
+    for (final row in rows) {
+      final key = row['ayah_key'] as String;
+      var text = row['text'] as String? ?? '';
+      final group = row['group_ayah_key'] as String?;
+      if (text.trim().isEmpty && group != null && group != key) {
+        text = textByKey[group] ?? '';
+      }
+      if (text.trim().isEmpty) issues.add('$key: no text, group $group');
+    }
+    expect(issues, isEmpty, reason: issues.take(20).join('\n'));
+  });
 }
