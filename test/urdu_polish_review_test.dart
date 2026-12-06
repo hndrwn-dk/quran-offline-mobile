@@ -1,10 +1,35 @@
 import 'dart:io';
 
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quran_offline/core/database/database.dart';
+import 'package:quran_offline/core/providers/enhanced_search_provider.dart';
+import 'package:quran_offline/core/providers/reader_provider.dart';
+import 'package:quran_offline/core/providers/search_provider.dart';
+import 'package:quran_offline/core/providers/settings_provider.dart';
+import 'package:quran_offline/core/providers/surah_names_provider.dart';
 import 'package:quran_offline/core/utils/arabic_search_normalizer.dart';
 import 'package:quran_offline/core/utils/font_licenses.dart';
 import 'package:quran_offline/features/reader/widgets/ayah_tafsir_panel.dart';
+
+import 'support/mushaf_real_pages.dart';
+
+/// Empty database whose translation search fails for [failing] languages.
+class _FailingDb extends AppDatabase {
+  _FailingDb(this.failing) : super.forTesting(NativeDatabase.memory());
+
+  final Set<String> failing;
+
+  @override
+  Future<List<Verse>> searchVerses(String query, String lang) {
+    if (failing.contains(lang)) {
+      return Future.error(StateError('search failed for $lang'));
+    }
+    return super.searchVerses(query, lang);
+  }
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -25,6 +50,44 @@ void main() {
         ),
         [0, 2],
       );
+      expect(
+        ArabicSearchNormalizer.urduMatchIndices(
+          (texts: texts, folded: folded, limit: 0),
+        ),
+        isEmpty,
+      );
+    });
+  });
+
+  group('verse search across languages', () {
+    Future<List<SearchResult>> search(Set<String> failing) async {
+      final db = _FailingDb(failing);
+      final container = ProviderContainer(
+        overrides: [
+          settingsProvider.overrideWith(
+            (ref) => StaticTestSettings(
+              AppSettings(language: 'ur', appLanguage: 'id'),
+            ),
+          ),
+          surahNamesProvider.overrideWith((ref) async => []),
+          databaseProvider.overrideWithValue(db),
+        ],
+      );
+      addTearDown(() async {
+        container.dispose();
+        await db.close();
+      });
+      await container.read(surahNamesProvider.future);
+      container.read(searchQueryProvider.notifier).state = 'sabar';
+      return container.read(enhancedSearchResultsProvider.future);
+    }
+
+    test('one failing language does not drop the search', () async {
+      expect(await search({'ur'}), isA<List<SearchResult>>());
+    });
+
+    test('every language failing still reports the error', () async {
+      await expectLater(search({'ur', 'id'}), throwsStateError);
     });
   });
 

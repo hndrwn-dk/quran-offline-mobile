@@ -49,6 +49,7 @@ class ArabicSearchNormalizer {
     ({List<String> texts, String folded, int limit}) args,
   ) {
     final out = <int>[];
+    if (args.limit <= 0) return out;
     for (var i = 0; i < args.texts.length; i++) {
       if (normalizeUrduForSearch(args.texts[i]).contains(args.folded)) {
         out.add(i);

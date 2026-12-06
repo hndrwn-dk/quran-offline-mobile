@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:quran_offline/core/database/database.dart' show Verse;
 import 'package:quran_offline/core/models/reader_source.dart';
 import 'package:quran_offline/core/providers/reader_provider.dart';
 import 'package:quran_offline/core/providers/search_provider.dart';
@@ -203,8 +205,28 @@ final enhancedSearchResultsProvider =FutureProvider<List<SearchResult>>((ref) as
   // from the menu language (Urdu with Indonesian menus), also search the
   // menu language, so words typed in the menu language and the suggestion
   // chips still find ayahs. Each result shows the text that matched.
-  for (final lang in searchTranslationLanguages(settings)) {
-    final verseResults = await db.searchVerses(query, lang);
+  // The languages are searched in parallel, and one failing does not drop
+  // the others' results; only when every language fails does the error show.
+  final langs = searchTranslationLanguages(settings);
+  Object? firstError;
+  StackTrace? firstStack;
+  final perLang = await Future.wait([
+    for (final lang in langs)
+      db.searchVerses(query, lang).then<List<Verse>?>((v) => v,
+          onError: (Object e, StackTrace s) {
+        debugPrint('searchVerses($lang) failed: $e');
+        firstError ??= e;
+        firstStack ??= s;
+        return null;
+      }),
+  ]);
+  if (firstError != null && perLang.every((r) => r == null)) {
+    Error.throwWithStackTrace(firstError!, firstStack!);
+  }
+
+  for (var i = 0; i < langs.length; i++) {
+    final lang = langs[i];
+    final verseResults = perLang[i] ?? const <Verse>[];
 
     for (final verse in verseResults) {
       final rawTranslation = VerseTranslation.orFallback(verse, lang);
