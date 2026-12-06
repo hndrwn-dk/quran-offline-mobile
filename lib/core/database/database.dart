@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
-import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:flutter/foundation.dart' show compute, visibleForTesting;
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
 import 'package:quran_offline/core/utils/arabic_search_normalizer.dart';
@@ -216,6 +216,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   Future<List<Verse>> searchVerses(String query, String lang) {
+    if (lang == 'ur') return _searchVersesUrdu(query);
     final langColumn = switch (lang) {
       'en' => verses.trEn,
       'id' => verses.trId,
@@ -233,6 +234,28 @@ class AppDatabase extends _$AppDatabase {
           ])
           ..limit(100))
         .get();
+  }
+
+  /// Urdu translation search that ignores letter variants and diacritics in
+  /// both the query and the stored text (see
+  /// [ArabicSearchNormalizer.normalizeUrduForSearch]).
+  Future<List<Verse>> _searchVersesUrdu(String query, {int limit = 100}) async {
+    final folded = ArabicSearchNormalizer.normalizeUrduForSearch(query);
+    if (folded.trim().isEmpty) return [];
+
+    final rows = await (select(verses)
+          ..where((v) => v.trUr.isNotNull())
+          ..orderBy([
+            (v) => OrderingTerm(expression: v.surahId),
+            (v) => OrderingTerm(expression: v.ayahNo),
+          ]))
+        .get();
+    // Folding the whole corpus takes tens of ms; keep it off the UI isolate.
+    final indices = await compute(
+      ArabicSearchNormalizer.urduMatchIndices,
+      (texts: [for (final v in rows) v.trUr!], folded: folded, limit: limit),
+    );
+    return [for (final i in indices) rows[i]];
   }
 
   /// Match ayah Arabic text (diacritics-insensitive substring search).

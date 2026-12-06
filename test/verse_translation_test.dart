@@ -61,6 +61,29 @@ void main() {
       expect(VerseTranslation.style('ur', null)?.locale, const Locale('ur'));
     });
 
+    test('Urdu reading text uses the bundled Nastaliq font', () {
+      const base = TextStyle(fontSize: 18, fontFamily: 'Roboto', height: 1.5);
+      final urdu = VerseTranslation.style('ur', base)!;
+      expect(urdu.fontFamily, 'NotoNastaliqUrdu');
+      expect(urdu.fontSize, 18);
+      expect(urdu.height, 2.4);
+      for (final code in ['id', 'en', 'zh', 'ja']) {
+        expect(VerseTranslation.style(code, base), same(base));
+      }
+    });
+
+    test('the Nastaliq font and its licence are bundled and declared', () {
+      const path = 'assets/fonts/noto_nastaliq_urdu/NotoNastaliqUrdu.ttf';
+      expect(File(path).existsSync(), isTrue);
+      expect(
+        File('assets/fonts/noto_nastaliq_urdu/OFL.txt').existsSync(),
+        isTrue,
+      );
+      final pubspec = File('pubspec.yaml').readAsStringSync();
+      expect(pubspec, contains('family: NotoNastaliqUrdu'));
+      expect(pubspec, contains('asset: $path'));
+    });
+
     test('looksRtl follows the first strong character', () {
       expect(VerseTranslation.looksRtl('شروع کرتا ہوں'), isTrue);
       expect(VerseTranslation.looksRtl('"(شروع)'), isTrue);

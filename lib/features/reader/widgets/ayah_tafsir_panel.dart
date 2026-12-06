@@ -363,6 +363,7 @@ class _TafsirSectionsScrollView extends StatelessWidget {
               title: title,
               colorScheme: colorScheme,
               tafsirLanguage: tafsirLanguage,
+              extent: tafsirSectionHeaderExtent(context, tafsirLanguage),
             ),
           ),
         );
@@ -393,22 +394,36 @@ class _TafsirSectionsScrollView extends StatelessWidget {
   }
 }
 
+/// Height of the pinned section header: 44, or taller when one Urdu line
+/// (tall Nastaliq line box) needs more at the reader's text scale.
+@visibleForTesting
+double tafsirSectionHeaderExtent(BuildContext context, String tafsirLanguage) {
+  const base = 44.0;
+  final lineHeight = VerseTranslation.lineHeight(tafsirLanguage);
+  if (lineHeight == null) return base;
+  final fontSize = Theme.of(context).textTheme.titleSmall?.fontSize ?? 14;
+  final line = MediaQuery.textScalerOf(context).scale(fontSize) * lineHeight;
+  return line + 8 > base ? line + 8 : base;
+}
+
 class _TafsirSectionHeaderDelegate extends SliverPersistentHeaderDelegate {
   _TafsirSectionHeaderDelegate({
     required this.title,
     required this.colorScheme,
     required this.tafsirLanguage,
+    required this.extent,
   });
 
   final String title;
   final ColorScheme colorScheme;
   final String tafsirLanguage;
+  final double extent;
 
   @override
-  double get minExtent => 44;
+  double get minExtent => extent;
 
   @override
-  double get maxExtent => 44;
+  double get maxExtent => extent;
 
   @override
   Widget build(
@@ -432,7 +447,8 @@ class _TafsirSectionHeaderDelegate extends SliverPersistentHeaderDelegate {
                     color: colorScheme.primary,
                   ),
             ),
-            maxLines: 2,
+            // The header fits one Nastaliq line (see tafsirSectionHeaderExtent).
+            maxLines: VerseTranslation.isRtl(tafsirLanguage) ? 1 : 2,
             overflow: TextOverflow.ellipsis,
           ),
         ),
@@ -444,7 +460,8 @@ class _TafsirSectionHeaderDelegate extends SliverPersistentHeaderDelegate {
   bool shouldRebuild(covariant _TafsirSectionHeaderDelegate oldDelegate) {
     return oldDelegate.title != title ||
         oldDelegate.colorScheme != colorScheme ||
-        oldDelegate.tafsirLanguage != tafsirLanguage;
+        oldDelegate.tafsirLanguage != tafsirLanguage ||
+        oldDelegate.extent != extent;
   }
 }
 
