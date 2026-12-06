@@ -43,6 +43,21 @@ class ArabicSearchNormalizer {
         .toLowerCase();
   }
 
+  /// Indices of [texts] whose Urdu fold contains [folded] (already folded),
+  /// in order, at most [limit]. Runs in a background isolate via `compute`.
+  static List<int> urduMatchIndices(
+    ({List<String> texts, String folded, int limit}) args,
+  ) {
+    final out = <int>[];
+    for (var i = 0; i < args.texts.length; i++) {
+      if (normalizeUrduForSearch(args.texts[i]).contains(args.folded)) {
+        out.add(i);
+        if (out.length >= args.limit) break;
+      }
+    }
+    return out;
+  }
+
   /// Short display snippet for search result titles.
   static String snippetForDisplay(String arabic, {int maxLength = 72}) {
     final plain = arabic.replaceAll(RegExp(r'<[^>]+>'), '').trim();

@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
-import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:flutter/foundation.dart' show compute, visibleForTesting;
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
 import 'package:quran_offline/core/utils/arabic_search_normalizer.dart';
@@ -250,15 +250,12 @@ class AppDatabase extends _$AppDatabase {
             (v) => OrderingTerm(expression: v.ayahNo),
           ]))
         .get();
-    final matches = <Verse>[];
-    for (final verse in rows) {
-      if (ArabicSearchNormalizer.normalizeUrduForSearch(verse.trUr!)
-          .contains(folded)) {
-        matches.add(verse);
-        if (matches.length >= limit) break;
-      }
-    }
-    return matches;
+    // Folding the whole corpus takes tens of ms; keep it off the UI isolate.
+    final indices = await compute(
+      ArabicSearchNormalizer.urduMatchIndices,
+      (texts: [for (final v in rows) v.trUr!], folded: folded, limit: limit),
+    );
+    return [for (final i in indices) rows[i]];
   }
 
   /// Match ayah Arabic text (diacritics-insensitive substring search).

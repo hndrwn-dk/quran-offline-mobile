@@ -74,6 +74,9 @@ flutter:
     - assets/quran/
     - assets/quran/surah_names/
     - assets/fonts/
+    # Font licences, shown on the app's licence page (OFL requires them).
+    - assets/fonts/roboto/OFL.txt
+    - assets/fonts/noto_nastaliq_urdu/OFL.txt
     # Launcher masters and Android 12 splash masters stay on disk for tooling
     # and are not bundled. In-app splash logos are bundled below.
     - assets/icon/explore/
