@@ -74,10 +74,15 @@ abstract final class AppIcons {
   );
   static const audioWave = AppIconData('M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4');
   static const menu = AppIconData('M4 7h16M4 12h16M4 17h16');
+  /// A gear (eight teeth around a hub). It used to be rays around a circle,
+  /// which read as a sun or a brightness control rather than settings.
   static const settings = AppIconData(
-    'M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 2.5v3M12 18.5v3'
-    'M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1'
-    'M16.6 7.4l2.1-2.1',
+    'M10.2 4.9L10.4 2.6L13.6 2.6L13.8 4.9L15.7 5.7L17.5 4.2L19.8 6.5L18.3 8.3'
+    'L19.1 10.2L21.4 10.4L21.4 13.6L19.1 13.8L18.3 15.7L19.8 17.5L17.5 19.8'
+    'L15.7 18.3L13.8 19.1L13.6 21.4L10.4 21.4L10.2 19.1L8.3 18.3L6.5 19.8'
+    'L4.2 17.5L5.7 15.7L4.9 13.8L2.6 13.6L2.6 10.4L4.9 10.2L5.7 8.3L4.2 6.5'
+    'L6.5 4.2L8.3 5.7z'
+    'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
   );
   static const heart = AppIconData(
     'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
