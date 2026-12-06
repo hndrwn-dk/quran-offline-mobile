@@ -6,6 +6,7 @@ import 'package:quran_offline/core/models/dua_entry.dart';
 import 'package:quran_offline/core/models/theme_entry.dart';
 import 'package:quran_offline/core/providers/dua_catalog_provider.dart';
 import 'package:quran_offline/core/providers/theme_catalog_provider.dart';
+import 'package:quran_offline/core/utils/app_localizations.dart';
 import 'package:quran_offline/features/dua/life_situation.dart';
 
 Future<DuaCatalog> _loadDuaCatalog() async {
@@ -63,6 +64,39 @@ void main() {
     );
     expect(totalDuas, duaCatalog.byCategory('daily').length);
     expect(totalReflections, themeCatalog.entries.length);
+  });
+
+  test('worship and wealth reflections get their own buckets', () {
+    ThemeEntry entry(String id, String category) => ThemeEntry(
+          id: id,
+          category: category,
+          sort: 0,
+          title: const LocalizedText(id: 't', en: 't', zh: 't', ja: 't'),
+          summary: const LocalizedText(id: 's', en: 's', zh: 's', ja: 's'),
+          reflection: const LocalizedText(id: 'r', en: 'r', zh: 'r', ja: 'r'),
+          ayahRefs: const [DuaAyahRef(surah: 2, from: 45, to: 45)],
+        );
+    final buckets = buildLifeSituationBuckets(
+      duaCatalog: const DuaCatalog(version: 1, entries: []),
+      themeCatalog: ThemeCatalog(
+        version: 1,
+        entries: [entry('a', 'worship'), entry('b', 'wealth')],
+      ),
+    );
+    expect(buckets.map((b) => b.categoryKey), ['worship', 'wealth']);
+    expect(buckets.every((b) => b.reflections.length == 1), isTrue);
+  });
+
+  test('every Tema hidup group has a name in every language', () {
+    for (final key in lifeSituationCategoryOrder) {
+      for (final lang in ['id', 'en', 'zh', 'ja', 'ur']) {
+        expect(
+          AppLocalizations.getThemeCategoryLabel(key, lang),
+          isNot(key),
+          reason: '$key has no $lang label',
+        );
+      }
+    }
   });
 
   test('normalizeLifeSituationCategory maps hereafter to world_hereafter', () {
