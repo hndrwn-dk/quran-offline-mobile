@@ -6,6 +6,7 @@ import 'package:quran_offline/core/surah_info/surah_info_html.dart';
 void main() {
   final idDb = File('assets/quran/surah_info/id_surah_info.sqlite');
   final enDb = File('assets/quran/surah_info/en_surah_info.sqlite');
+  final urDb = File('assets/quran/surah_info/ur_surah_info.sqlite');
 
   test('all 114 Indonesian surah info entries parse consistently', () {
     if (!idDb.existsSync()) return;
@@ -76,6 +77,40 @@ void main() {
       }
       if (entry.sections.isEmpty) {
         issues.add('surah $surah: no sections');
+      }
+    }
+
+    expect(issues, isEmpty, reason: issues.join('\n'));
+  });
+
+  test('all 114 Urdu surah info entries parse with h2 sections', () {
+    if (!urDb.existsSync()) return;
+
+    final issues = <String>[];
+    for (var surah = 1; surah <= 114; surah++) {
+      final row = _queryRow(urDb.path, surah);
+      if (row == null) {
+        issues.add('surah $surah: missing row');
+        continue;
+      }
+
+      final entry = SurahInfoHtml.parse(
+        html: row.text,
+        shortText: row.shortText,
+        language: 'ur',
+      );
+
+      if (entry.isEmpty) {
+        issues.add('surah $surah: empty entry');
+        continue;
+      }
+      if (entry.sections.isEmpty) {
+        issues.add('surah $surah: no sections');
+      }
+      for (final section in entry.sections) {
+        if (RegExp(r'<[a-zA-Z/]').hasMatch(section.title + section.body)) {
+          issues.add('surah $surah: HTML left in ${section.title}');
+        }
       }
     }
 

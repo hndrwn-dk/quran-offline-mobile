@@ -1,5 +1,8 @@
 /// Bundled QUL tafsir SQLite files (read-only at runtime).
 abstract final class TafsirConfig {
+  /// Bump whenever any bundled tafsir file changes (including a corrected
+  /// file under the same name). Installed copies are replaced only when this
+  /// differs from the version saved at the last copy.
   static const bundleVersion = 2;
 
   static const assetByLanguage = <String, String>{
@@ -7,11 +10,12 @@ abstract final class TafsirConfig {
     'en': 'assets/tafsir/en_ibn_kathir.sqlite',
     'zh': 'assets/tafsir/zh_mokhtasar.sqlite',
     'ja': 'assets/tafsir/ja_mokhtasar.sqlite',
+    'ur': 'assets/tafsir/ur_as_saadi.sqlite',
   };
 
   /// Translation languages without their own bundled tafsir use another
-  /// language's tafsir: Urdu readers get English (Ibn Kathir).
-  static const _tafsirLanguageFallback = <String, String>{'ur': 'en'};
+  /// language's tafsir. Every translation language has one at the moment.
+  static const _tafsirLanguageFallback = <String, String>{};
 
   /// The tafsir language used for [translationLanguage].
   static String tafsirLanguageFor(String translationLanguage) {

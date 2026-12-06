@@ -149,4 +149,17 @@ void main() {
     expect(entry.sections, isEmpty);
     expect(entry.supplementaryBody, isEmpty);
   });
+
+  test('joins the wrapped source lines in Urdu surah info', () {
+    const html =
+        '<h2>نام:</h2>\r\n<p> اس کا نام کسی شے کا\r\n    افتتاح ہو۔</p>';
+    final entry = SurahInfoHtml.parse(
+      html: html,
+      shortText: ' اس کا نام کسی شے کا\r\n    افتتاح ہو۔',
+      language: 'ur',
+    );
+    expect(entry.short, 'اس کا نام کسی شے کا افتتاح ہو۔');
+    expect(entry.sections.single.title, 'نام:');
+    expect(entry.sections.single.body, 'اس کا نام کسی شے کا افتتاح ہو۔');
+  });
 }
