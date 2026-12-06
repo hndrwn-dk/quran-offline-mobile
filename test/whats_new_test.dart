@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quran_offline/core/constants/app_colors.dart';
@@ -16,6 +17,8 @@ import 'package:quran_offline/features/home/home_screen.dart';
 import 'package:quran_offline/features/home/widgets/home_whats_new_card.dart';
 import 'package:quran_offline/features/read/widgets/last_read_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'support/mushaf_real_pages.dart';
 
 ReflectionPick _fixturePick() {
   const text = LocalizedText(id: 'Teks', en: 'Text', zh: 'Text', ja: 'Text');
@@ -240,6 +243,50 @@ void main() {
         brightness,
       );
       expect(tester.takeException(), isNull);
+    });
+  }
+
+  // Each note may use two lines; at a large text size on a narrow phone no
+  // note may be cut off with an ellipsis. Measured in Roboto (Latin notes).
+  for (final lang in const ['id', 'en']) {
+    testWidgets('notes fit two lines at text scale 1.3 ($lang)',
+        (tester) async {
+      await loadMushafTestFonts(const []);
+      SharedPreferences.setMockInitialValues({
+        ..._onboardedPrefs(seen: '1.2.4'),
+        'language': lang,
+        'appLanguage': lang,
+      });
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [appVersionProvider.overrideWithValue('1.3.0')],
+          child: MaterialApp(
+            theme: ThemeData(
+              colorScheme: AppColors.lightColorScheme(),
+              fontFamily: 'Roboto',
+            ),
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: const TextScaler.linear(1.3)),
+              child: child!,
+            ),
+            home: const Scaffold(
+              body: SingleChildScrollView(child: HomeWhatsNewCard()),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.pump();
+      for (final note in AppLocalizations.getWhatsNewNotes(lang)) {
+        final paragraph = tester.renderObject<RenderParagraph>(
+          find.text(note),
+        );
+        expect(paragraph.didExceedMaxLines, isFalse, reason: note);
+      }
     });
   }
 

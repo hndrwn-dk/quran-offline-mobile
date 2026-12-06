@@ -4069,28 +4069,28 @@ class AppLocalizations {
   static List<String> getWhatsNewNotes(String language) {
     return switch (language) {
       'id' => const [
-          "Bahasa Urdu: terjemahan Junagarhi, tafsir As-Sa'di, info surah, dan menu dalam bahasa Urdu",
-          'Teks Urdu tampil dengan huruf Nastaliq, dan pencarian Urdu tetap menemukan ayat meski bentuk hurufnya berbeda',
+          "Bahasa Urdu: terjemahan Junagarhi, tafsir As-Sa'di, info surah, dan menu",
+          'Huruf Nastaliq untuk teks Urdu, dan pencarian Urdu mengenali variasi huruf',
           'Ikon Pengaturan kini berbentuk roda gigi, dan pilihan efek halaman lebih rapi',
         ],
       'zh' => const [
           "新增乌尔都语：Junagarhi 译本、As-Sa'di 经注、章节介绍和乌尔都语菜单",
-          '乌尔都语文字使用 Nastaliq 字体，字母写法不同时乌尔都语搜索也能找到经文',
+          '乌尔都语文字使用 Nastaliq 字体，搜索支持字母变体',
           '设置图标改为齿轮，翻页效果选项更整齐',
         ],
       'ja' => const [
           "ウルドゥー語に対応：Junagarhi 訳、As-Sa'di のタフスィール、スーラ情報、ウルドゥー語メニュー",
-          'ウルドゥー語の文字は Nastaliq フォントで表示。文字の形が違ってもウルドゥー語検索で節が見つかります',
+          'ウルドゥー語は Nastaliq フォントで表示、検索は文字の異体にも対応',
           '設定アイコンを歯車に変更し、ページめくりの選択肢を見やすく整理',
         ],
       'ur' => const [
           'اردو: جوناگڑھی ترجمہ، تفسیر السعدی، سورہ کا تعارف اور اردو مینو',
-          'اردو متن اب نستعلیق خط میں ہے، اور حروف کی شکل مختلف ہو تب بھی اردو تلاش آیات ڈھونڈ لیتی ہے',
+          'اردو متن نستعلیق خط میں، اور اردو تلاش حروف کی مختلف شکلیں پہچانتی ہے',
           'ترتیبات کا آئیکن اب گیئر ہے، اور صفحہ پلٹنے کے انتخاب زیادہ صاف ہیں',
         ],
       _ => const [
           "Urdu: Junagarhi translation, As-Sa'di tafsir, surah info, and menus in Urdu",
-          'Urdu text uses a Nastaliq font, and Urdu search finds ayahs even when letters are typed in another form',
+          'Nastaliq font for Urdu text, and Urdu search that handles letter variants',
           'The Settings icon is now a gear, and the page-turn choices are tidier',
         ],
     };
