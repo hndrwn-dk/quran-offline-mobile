@@ -102,6 +102,27 @@ void main() {
               );
               painter.dispose();
             }
+            // Side by side, a label stays on one line ("Seperti buku" must
+            // not wrap into a cramped two-line segment).
+            final buttons = tester.widget<SegmentedButton<MushafPageTurn>>(
+              find.descendant(
+                of: picker,
+                matching: find.byType(SegmentedButton<MushafPageTurn>),
+              ),
+            );
+            if (buttons.direction == Axis.horizontal) {
+              final whole = TextPainter(
+                text: TextSpan(text: label, style: paragraph.text.style),
+                textDirection: TextDirection.ltr,
+                textScaler: paragraph.textScaler,
+              )..layout();
+              expect(
+                whole.width,
+                lessThanOrEqualTo(paragraph.size.width + 0.5),
+                reason: '"$label" wraps in $name',
+              );
+              whole.dispose();
+            }
           }
           final hint = AppLocalizations.getSettingsText(
             'page_turn_hint_${turn.name}',
