@@ -26,124 +26,128 @@ void main() {
 
   for (final language in const ['id', 'en', 'zh', 'ja']) {
     for (final scale in const [1.0, 1.3]) {
-      for (final turn in MushafPageTurn.values) {
-        final name = 'settings_360_${language}_x${scale}_${turn.name}';
-        testWidgets(name, (tester) async {
-          tester.view.physicalSize = const Size(360, 640);
-          tester.view.devicePixelRatio = 1;
-          addTearDown(tester.view.reset);
-          final key = GlobalKey();
-          await tester.pumpWidget(
-            ProviderScope(
-              overrides: [
-                settingsProvider.overrideWith(
-                  (ref) => StaticTestSettings(
-                    AppSettings(appLanguage: language, mushafPageTurn: turn),
+      for (final bold in const [false, true]) {
+        for (final turn in MushafPageTurn.values) {
+          final name = 'settings_360_${language}_x$scale'
+              '${bold ? '_bold' : ''}_${turn.name}';
+          testWidgets(name, (tester) async {
+            tester.view.physicalSize = const Size(360, 640);
+            tester.view.devicePixelRatio = 1;
+            addTearDown(tester.view.reset);
+            final key = GlobalKey();
+            await tester.pumpWidget(
+              ProviderScope(
+                overrides: [
+                  settingsProvider.overrideWith(
+                    (ref) => StaticTestSettings(
+                      AppSettings(appLanguage: language, mushafPageTurn: turn),
+                    ),
                   ),
-                ),
-              ],
-              child: MaterialApp(
-                debugShowCheckedModeBanner: false,
-                theme: ThemeData(
-                  colorScheme: AppColors.lightColorScheme(),
-                  fontFamily: 'Roboto',
-                ),
-                builder: (context, child) => MediaQuery(
-                  data: MediaQuery.of(context).copyWith(
-                    textScaler: TextScaler.linear(scale),
+                ],
+                child: MaterialApp(
+                  debugShowCheckedModeBanner: false,
+                  theme: ThemeData(
+                    colorScheme: AppColors.lightColorScheme(),
+                    fontFamily: 'Roboto',
                   ),
-                  child: child!,
-                ),
-                home: Scaffold(
-                  body: SingleChildScrollView(
-                    child: RepaintBoundary(
-                      key: key,
-                      child: Material(
-                        color: AppColors.lightColorScheme().surface,
-                        child: const SettingsQuranSection(),
+                  builder: (context, child) => MediaQuery(
+                    data: MediaQuery.of(context).copyWith(
+                      textScaler: TextScaler.linear(scale),
+                      boldText: bold,
+                    ),
+                    child: child!,
+                  ),
+                  home: Scaffold(
+                    body: SingleChildScrollView(
+                      child: RepaintBoundary(
+                        key: key,
+                        child: Material(
+                          color: AppColors.lightColorScheme().surface,
+                          child: const SettingsQuranSection(),
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
-            ),
-          );
-          await tester.pumpAndSettle();
-          expect(tester.takeException(), isNull, reason: 'overflow in $name');
+            );
+            await tester.pumpAndSettle();
+            expect(tester.takeException(), isNull, reason: 'overflow in $name');
 
-          final picker = find.byType(MushafPageTurnPicker);
-          await tester.ensureVisible(picker);
-          await tester.pumpAndSettle();
-          for (final key in const [
-            'page_turn_curl',
-            'page_turn_slide',
-            'page_turn_none',
-          ]) {
-            final label = AppLocalizations.getSettingsText(key, language);
-            final paragraph = tester.renderObject<RenderParagraph>(
-              find.descendant(of: picker, matching: find.text(label)),
-            );
-            expect(
-              paragraph.didExceedMaxLines,
-              isFalse,
-              reason: '"$label" is cut off in $name',
-            );
-            // No word may be broken across lines ("Langsun|g").
-            for (final word in label.split(' ')) {
-              final painter = TextPainter(
-                text: TextSpan(text: word, style: paragraph.text.style),
-                textDirection: TextDirection.ltr,
-                textScaler: paragraph.textScaler,
-              )..layout();
-              expect(
-                painter.width,
-                lessThanOrEqualTo(paragraph.size.width + 0.5),
-                reason: '"$word" is split in $name',
+            final picker = find.byType(MushafPageTurnPicker);
+            await tester.ensureVisible(picker);
+            await tester.pumpAndSettle();
+            for (final key in const [
+              'page_turn_curl',
+              'page_turn_slide',
+              'page_turn_none',
+            ]) {
+              final label = AppLocalizations.getSettingsText(key, language);
+              final paragraph = tester.renderObject<RenderParagraph>(
+                find.descendant(of: picker, matching: find.text(label)),
               );
-              painter.dispose();
-            }
-            // Side by side, a label stays on one line ("Seperti buku" must
-            // not wrap into a cramped two-line segment).
-            final buttons = tester.widget<SegmentedButton<MushafPageTurn>>(
-              find.descendant(
-                of: picker,
-                matching: find.byType(SegmentedButton<MushafPageTurn>),
-              ),
-            );
-            if (buttons.direction == Axis.horizontal) {
-              final whole = TextPainter(
-                text: TextSpan(text: label, style: paragraph.text.style),
-                textDirection: TextDirection.ltr,
-                textScaler: paragraph.textScaler,
-              )..layout();
               expect(
-                whole.width,
-                lessThanOrEqualTo(paragraph.size.width + 0.5),
-                reason: '"$label" wraps in $name',
+                paragraph.didExceedMaxLines,
+                isFalse,
+                reason: '"$label" is cut off in $name',
               );
-              whole.dispose();
+              // No word may be broken across lines ("Langsun|g").
+              for (final word in label.split(' ')) {
+                final painter = TextPainter(
+                  text: TextSpan(text: word, style: paragraph.text.style),
+                  textDirection: TextDirection.ltr,
+                  textScaler: paragraph.textScaler,
+                )..layout();
+                expect(
+                  painter.width,
+                  lessThanOrEqualTo(paragraph.size.width + 0.5),
+                  reason: '"$word" is split in $name',
+                );
+                painter.dispose();
+              }
+              // Side by side, a label stays on one line ("Seperti buku" must
+              // not wrap into a cramped two-line segment).
+              final buttons = tester.widget<SegmentedButton<MushafPageTurn>>(
+                find.descendant(
+                  of: picker,
+                  matching: find.byType(SegmentedButton<MushafPageTurn>),
+                ),
+              );
+              if (buttons.direction == Axis.horizontal) {
+                final whole = TextPainter(
+                  text: TextSpan(text: label, style: paragraph.text.style),
+                  textDirection: TextDirection.ltr,
+                  textScaler: paragraph.textScaler,
+                )..layout();
+                expect(
+                  whole.width,
+                  lessThanOrEqualTo(paragraph.size.width + 0.5),
+                  reason: '"$label" wraps in $name',
+                );
+                whole.dispose();
+              }
             }
-          }
-          final hint = AppLocalizations.getSettingsText(
-            'page_turn_hint_${turn.name}',
-            language,
-          );
-          expect(find.text(hint), findsOneWidget);
+            final hint = AppLocalizations.getSettingsText(
+              'page_turn_hint_${turn.name}',
+              language,
+            );
+            expect(find.text(hint), findsOneWidget);
 
-          if (shots != null) {
-            final boundary =
-                key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-            final bytes = await tester.runAsync(() async {
-              final image = await boundary.toImage(pixelRatio: 2);
-              final data =
-                  await image.toByteData(format: ui.ImageByteFormat.png);
-              image.dispose();
-              return data!.buffer.asUint8List();
-            });
-            Directory(shots).createSync(recursive: true);
-            File('$shots/$name.png').writeAsBytesSync(bytes!);
-          }
-        });
+            if (shots != null) {
+              final boundary = key.currentContext!.findRenderObject()!
+                  as RenderRepaintBoundary;
+              final bytes = await tester.runAsync(() async {
+                final image = await boundary.toImage(pixelRatio: 2);
+                final data =
+                    await image.toByteData(format: ui.ImageByteFormat.png);
+                image.dispose();
+                return data!.buffer.asUint8List();
+              });
+              Directory(shots).createSync(recursive: true);
+              File('$shots/$name.png').writeAsBytesSync(bytes!);
+            }
+          });
+        }
       }
     }
   }
@@ -222,6 +226,66 @@ void main() {
     }
   }
 
+  // Side by side, a label must fit on one line at every width, also with
+  // Bold Text on (labels are drawn wider then).
+  for (final language in const ['id', 'en']) {
+    for (final bold in const [false, true]) {
+      testWidgets(
+          'labels fit side by side at any width ($language, bold: $bold)',
+          (tester) async {
+        await loadMushafTestFonts(const []);
+        for (var width = 240.0; width <= 520; width += 2) {
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: ThemeData(fontFamily: 'Roboto'),
+              builder: (context, child) => MediaQuery(
+                data: MediaQuery.of(context).copyWith(boldText: bold),
+                child: child!,
+              ),
+              home: Scaffold(
+                body: Align(
+                  alignment: Alignment.topLeft,
+                  child: SizedBox(
+                    width: width,
+                    child: MushafPageTurnPicker(
+                      value: MushafPageTurn.slide,
+                      language: language,
+                      onChanged: (_) {},
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+          final buttons = tester.widget<SegmentedButton<MushafPageTurn>>(
+            find.byType(SegmentedButton<MushafPageTurn>),
+          );
+          if (buttons.direction != Axis.horizontal) continue;
+          for (final key in const [
+            'page_turn_curl',
+            'page_turn_slide',
+            'page_turn_none',
+          ]) {
+            final label = AppLocalizations.getSettingsText(key, language);
+            final paragraph =
+                tester.renderObject<RenderParagraph>(find.text(label));
+            final whole = TextPainter(
+              text: TextSpan(text: label, style: paragraph.text.style),
+              textDirection: TextDirection.ltr,
+              textScaler: paragraph.textScaler,
+            )..layout();
+            expect(
+              whole.width,
+              lessThanOrEqualTo(paragraph.size.width + 0.5),
+              reason: '"$label" does not fit at width $width',
+            );
+            whole.dispose();
+          }
+        }
+      });
+    }
+  }
+
   testWidgets('picking an option reports it and swaps the hint', (t) async {
     var value = MushafPageTurn.slide;
     await t.pumpWidget(
@@ -251,6 +315,7 @@ void main() {
     await t.tap(find.text('Langsung'));
     await t.pumpAndSettle();
     expect(value, MushafPageTurn.none);
-    expect(find.text('Halaman langsung berganti tanpa animasi.'), findsOneWidget);
+    expect(
+        find.text('Halaman langsung berganti tanpa animasi.'), findsOneWidget);
   });
 }

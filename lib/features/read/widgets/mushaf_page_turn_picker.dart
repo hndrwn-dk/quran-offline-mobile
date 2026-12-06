@@ -28,8 +28,9 @@ class MushafPageTurnPicker extends StatelessWidget {
     (MushafPageTurn.none, AppIcons.bolt, 'page_turn_none', 'page_turn_hint_none'),
   ];
 
-  /// Horizontal space a segment spends besides its label (padding, borders).
-  static const double _segmentChrome = 26;
+  /// Horizontal space a segment spends besides its label (padding, borders,
+  /// rounded up from the measured 27.5).
+  static const double _segmentChrome = 28;
 
   /// Icon plus the gap after it.
   static const double _iconSpace = 18 + 8;
@@ -45,7 +46,12 @@ class MushafPageTurnPicker extends StatelessWidget {
       children: [
         LayoutBuilder(
           builder: (context, constraints) {
-            final style = theme.textTheme.labelLarge ?? const TextStyle();
+            // Measure with the weight the labels are drawn in: Text turns
+            // bold when the system Bold Text setting is on.
+            final baseStyle = theme.textTheme.labelLarge ?? const TextStyle();
+            final style = MediaQuery.boldTextOf(context)
+                ? baseStyle.merge(const TextStyle(fontWeight: FontWeight.bold))
+                : baseStyle;
             final scaler = MediaQuery.textScalerOf(context);
             final segment = constraints.maxWidth / _options.length;
             double widestOf(Iterable<String> texts) => texts
