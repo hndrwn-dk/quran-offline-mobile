@@ -21,6 +21,7 @@ const List<_Option> _languageOptions = [
   _Option(lang: 'en', label: 'English', code: 'EN', subtitle: 'International'),
   _Option(lang: 'zh', label: '中文', code: 'ZH', subtitle: 'Chinese'),
   _Option(lang: 'ja', label: '日本語', code: 'JA', subtitle: 'Japanese'),
+  _Option(lang: 'ur', label: 'اردو', code: 'UR', subtitle: 'Urdu'),
 ];
 
 Future<bool> _hasCompletedLanguageSelection() async {
@@ -125,7 +126,9 @@ class _LanguageSelectionScreenState extends ConsumerState<LanguageSelectionScree
     final textTheme = Theme.of(context).textTheme;
     final isDark = colorScheme.brightness == Brightness.dark;
     final hintLang = AppLocalizations.normalizeLanguageCode(
-      Localizations.localeOf(context).languageCode,
+      // MaterialApp declares no locales, so Localizations resolves every
+      // device to English; read the device language itself.
+      View.of(context).platformDispatcher.locale.languageCode,
     );
 
     return Scaffold(

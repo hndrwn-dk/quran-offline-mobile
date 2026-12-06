@@ -88,7 +88,7 @@ final enhancedSearchResultsProvider =FutureProvider<List<SearchResult>>((ref) as
   });
 
   // Search Juz (1-30)
-  if (queryLower == 'juz' || RegExp(r'^juz\s*\d+$', caseSensitive: false).hasMatch(queryLower)) {
+  if (queryLower == 'juz' || RegExp(r'^(juz|پارہ)\s*\d+$', caseSensitive: false).hasMatch(queryLower)) {
     final juzMatch = RegExp(r'\d+').firstMatch(queryLower);
     if (juzMatch != null) {
       final juzNo = int.tryParse(juzMatch.group(0)!);
@@ -112,7 +112,7 @@ final enhancedSearchResultsProvider =FutureProvider<List<SearchResult>>((ref) as
   }
 
   // Search Pages (1-604)
-  if (queryLower == 'page' || RegExp(r'^page\s*\d+$', caseSensitive: false).hasMatch(queryLower)) {
+  if (queryLower == 'page' || RegExp(r'^(page|صفحہ)\s*\d+$', caseSensitive: false).hasMatch(queryLower)) {
     final pageMatch = RegExp(r'\d+').firstMatch(queryLower);
     if (pageMatch != null) {
       final pageNo = int.tryParse(pageMatch.group(0)!);

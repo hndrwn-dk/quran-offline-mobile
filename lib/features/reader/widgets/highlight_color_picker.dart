@@ -168,25 +168,26 @@ class HighlightColorPicker extends ConsumerWidget {
     final color = Color(colorValue);
     // Return short labels for color picker
     return switch (colorValue) {
-      _ when isHighlightYellow(color.value) => _getShortLabel('Favorite', 'Favorit', '收藏', 'お気に入り', language),
-      _ when color == Colors.orange || color.value == Colors.orange.toARGB32() => _getShortLabel('Inspiring', 'Inspiratif', '鼓舞', 'インスピレーション', language),
-      _ when color == Colors.pink || color.value == Colors.pink.toARGB32() => _getShortLabel('Love', 'Cinta', '爱', '愛', language),
-      _ when color == Colors.red || color.value == Colors.red.toARGB32() => _getShortLabel('Important', 'Penting', '重要', '重要', language),
-      _ when color == Colors.purple || color.value == Colors.purple.toARGB32() => _getShortLabel('Study', 'Belajar', '学习', '学習', language),
-      _ when color == Colors.blue || color.value == Colors.blue.toARGB32() => _getShortLabel('Wisdom', 'Hikmah', '智慧', '知恵', language),
-      _ when color == Colors.cyan || color.value == Colors.cyan.toARGB32() => _getShortLabel('Peace', 'Damai', '和平', '平和', language),
-      _ when color == Colors.green || color.value == Colors.green.toARGB32() => _getShortLabel('Hope', 'Harapan', '希望', '希望', language),
-      _ when color == Colors.teal || color.value == Colors.teal.toARGB32() => _getShortLabel('Nature', 'Alam', '自然', '自然', language),
-      _ => _getShortLabel('Other', 'Lainnya', '其他', 'その他', language),
+      _ when isHighlightYellow(color.value) => _getShortLabel('Favorite', 'Favorit', '收藏', 'お気に入り', 'پسندیدہ', language),
+      _ when color == Colors.orange || color.value == Colors.orange.toARGB32() => _getShortLabel('Inspiring', 'Inspiratif', '鼓舞', 'インスピレーション', 'متاثر کن', language),
+      _ when color == Colors.pink || color.value == Colors.pink.toARGB32() => _getShortLabel('Love', 'Cinta', '爱', '愛', 'محبت', language),
+      _ when color == Colors.red || color.value == Colors.red.toARGB32() => _getShortLabel('Important', 'Penting', '重要', '重要', 'اہم', language),
+      _ when color == Colors.purple || color.value == Colors.purple.toARGB32() => _getShortLabel('Study', 'Belajar', '学习', '学習', 'مطالعہ', language),
+      _ when color == Colors.blue || color.value == Colors.blue.toARGB32() => _getShortLabel('Wisdom', 'Hikmah', '智慧', '知恵', 'حکمت', language),
+      _ when color == Colors.cyan || color.value == Colors.cyan.toARGB32() => _getShortLabel('Peace', 'Damai', '和平', '平和', 'سکون', language),
+      _ when color == Colors.green || color.value == Colors.green.toARGB32() => _getShortLabel('Hope', 'Harapan', '希望', '希望', 'امید', language),
+      _ when color == Colors.teal || color.value == Colors.teal.toARGB32() => _getShortLabel('Nature', 'Alam', '自然', '自然', 'فطرت', language),
+      _ => _getShortLabel('Other', 'Lainnya', '其他', 'その他', 'دیگر', language),
     };
   }
 
-  String _getShortLabel(String en, String id, String zh, String ja, String language) {
+  String _getShortLabel(String en, String id, String zh, String ja, String ur, String language) {
     return switch (language) {
       'id' => id,
       'en' => en,
       'zh' => zh,
       'ja' => ja,
+      'ur' => ur,
       _ => en,
     };
   }

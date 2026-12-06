@@ -82,7 +82,7 @@ final quickSearchResultsProvider = FutureProvider<List<QuickSearchResult>>((ref)
       title: '$juzLabel $juzNo',
       source: JuzSource(juzNo),
     ));
-  } else if (queryLower.startsWith('juz')) {
+  } else if (queryLower.startsWith('juz') || queryLower.startsWith('پارہ')) {
     final juzMatch = RegExp(r'\d+').firstMatch(queryLower);
     if (juzMatch != null) {
       final juz = int.tryParse(juzMatch.group(0)!);
@@ -96,7 +96,7 @@ final quickSearchResultsProvider = FutureProvider<List<QuickSearchResult>>((ref)
     }
   }
 
-  // Search Pages (1-604) – match "page" or "halaman" (ID)
+  // Search Pages (1-604) – match "page", "halaman" (ID) or "صفحہ" (UR)
   final pageNo = int.tryParse(query);
   if (pageNo != null && pageNo >= 1 && pageNo <= 604) {
     results.insert(0, QuickSearchResult(
@@ -104,7 +104,9 @@ final quickSearchResultsProvider = FutureProvider<List<QuickSearchResult>>((ref)
       title: '$pageLabel $pageNo',
       source: PageSource(pageNo),
     ));
-  } else if (queryLower.startsWith('page') || queryLower.startsWith('halaman')) {
+  } else if (queryLower.startsWith('page') ||
+      queryLower.startsWith('halaman') ||
+      queryLower.startsWith('صفحہ')) {
     final pageMatch = RegExp(r'\d+').firstMatch(queryLower);
     if (pageMatch != null) {
       final page = int.tryParse(pageMatch.group(0)!);

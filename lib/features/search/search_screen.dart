@@ -318,14 +318,46 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                           );
                         }
                       } else if (kind == AiSearchQueryKind.arabic) {
+                        // Urdu translations are in Arabic script too, so an
+                        // Arabic-script query can match translations only.
+                        final arabic = arabicSearchResults(results);
+                        if (arabic.isEmpty && translations.isNotEmpty) {
+                          return _buildClassicGroup(
+                            context,
+                            heading: AppLocalizations.getSearchText(
+                              'translation_label',
+                              appLanguage,
+                            ),
+                            headingKey:
+                                const Key('ai_search_group_translation'),
+                            results: translations,
+                            query: query,
+                          );
+                        }
                         return _buildClassicGroup(
                           context,
                           heading: AppLocalizations.getAiSearchArabicGroup(
                             appLanguage,
                           ),
                           headingKey: const Key('ai_search_group_arabic'),
-                          results: arabicSearchResults(results),
+                          results: arabic,
                           query: query,
+                          footer: translations.isEmpty
+                              ? null
+                              : FilledButton.tonal(
+                                  key: const Key(
+                                    'ai_search_arabic_see_translations',
+                                  ),
+                                  onPressed: () => _openTranslationResults(
+                                    translations,
+                                    query,
+                                  ),
+                                  child: Text(
+                                    AppLocalizations.getAiSearchSeeTranslations(
+                                      appLanguage,
+                                    ),
+                                  ),
+                                ),
                         );
                       }
                       return TanyaSearchResults(
@@ -512,6 +544,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     required Key headingKey,
     required List<SearchResult> results,
     required String query,
+    Widget? footer,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -523,6 +556,11 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         Expanded(
           child: SearchResultList(results: results, query: query),
         ),
+        if (footer != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+            child: Center(child: footer),
+          ),
       ],
     );
   }

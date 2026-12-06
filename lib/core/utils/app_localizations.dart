@@ -42,36 +42,42 @@ class AppLocalizations {
           'id' => 'Doa harian',
           'zh' => '日常祈祷',
           'ja' => '日々の祈り',
+          'ur' => 'روزانہ کی دعائیں',
           _ => 'Daily duas',
         },
       'prophet' => switch (language) {
           'id' => 'Doa para nabi',
           'zh' => '众先知祈祷',
           'ja' => '預言者の祈り',
+          'ur' => 'انبیاء کی دعائیں',
           _ => 'Prophets\' duas',
         },
       'science' => switch (language) {
           'id' => 'Sains',
           'zh' => '科学',
           'ja' => '科学',
+          'ur' => 'سائنس',
           _ => 'Science',
         },
       'asma' => switch (language) {
           'id' => 'Asmaul Husna',
           'zh' => '真主美名',
           'ja' => 'アッラーの美名',
+          'ur' => 'اسمائے حسنیٰ',
           _ => 'Names of Allah',
         },
       'life_theme' => switch (language) {
           'id' => 'Tema hidup',
           'zh' => '生活主题',
           'ja' => '生活のテーマ',
+          'ur' => 'زندگی کے موضوعات',
           _ => 'Life themes',
         },
       'favorite' => switch (language) {
           'id' => 'Favorit',
           'zh' => '收藏',
           'ja' => 'お気に入り',
+          'ur' => 'پسندیدہ',
           _ => 'Favorites',
         },
       _ => category,
@@ -83,6 +89,7 @@ class AppLocalizations {
       'id' => 'Favorit',
       'zh' => '收藏',
       'ja' => 'お気に入り',
+      'ur' => 'پسندیدہ',
       _ => 'Favorites',
     };
   }
@@ -92,6 +99,7 @@ class AppLocalizations {
       'id' => '$count tersimpan',
       'zh' => '已收藏 $count',
       'ja' => '$count 件',
+      'ur' => '$count محفوظ',
       _ => '$count saved',
     };
   }
@@ -102,6 +110,7 @@ class AppLocalizations {
           'id' => 'Doa',
           'zh' => '祈祷',
           'ja' => '祈り',
+          'ur' => 'دعا',
           _ => 'Dua',
         },
       'science' => getDuaCategoryLabel('science', language),
@@ -116,6 +125,7 @@ class AppLocalizations {
       'id' => 'Semua',
       'zh' => '全部',
       'ja' => 'すべて',
+      'ur' => 'سب',
       _ => 'All',
     };
   }
@@ -125,6 +135,7 @@ class AppLocalizations {
       'id' => 'Tandai favorit',
       'zh' => '加入收藏',
       'ja' => 'お気に入りに追加',
+      'ur' => 'پسندیدہ میں محفوظ کریں',
       _ => 'Save favorite',
     };
   }
@@ -134,6 +145,7 @@ class AppLocalizations {
       'id' => 'Hapus favorit',
       'zh' => '取消收藏',
       'ja' => 'お気に入りから外す',
+      'ur' => 'پسندیدہ سے ہٹائیں',
       _ => 'Remove favorite',
     };
   }
@@ -142,6 +154,7 @@ class AppLocalizations {
     return switch (language) {
       'zh' => '第$number',
       'ja' => '第$number',
+      'ur' => 'نمبر $number',
       _ => 'No. $number',
     };
   }
@@ -151,6 +164,7 @@ class AppLocalizations {
       'id' => 'FAVORIT',
       'zh' => '收藏',
       'ja' => 'お気に入り',
+      'ur' => 'پسندیدہ',
       _ => 'FAVORITES',
     };
   }
@@ -160,6 +174,7 @@ class AppLocalizations {
       'id' => 'Semua ($count)',
       'zh' => '全部 ($count)',
       'ja' => 'すべて ($count)',
+      'ur' => 'سب ($count)',
       _ => 'All ($count)',
     };
   }
@@ -169,6 +184,7 @@ class AppLocalizations {
       'id' => 'Favorit saya',
       'zh' => '我的收藏',
       'ja' => 'マイお気に入り',
+      'ur' => 'میرے پسندیدہ',
       _ => 'My favorites',
     };
   }
@@ -178,6 +194,7 @@ class AppLocalizations {
       'id' => 'Belum ada · Ketuk ♡ untuk menyimpan',
       'zh' => '还没有 · 点 ♡ 收藏',
       'ja' => 'まだありません · ♡ で保存',
+      'ur' => 'ابھی کچھ نہیں · محفوظ کرنے کے لیے ♡ دبائیں',
       _ => 'None yet · Tap ♡ to save',
     };
   }
@@ -192,24 +209,28 @@ class AppLocalizations {
           'id' => '$count doa',
           'zh' => '$count 则祈祷',
           'ja' => '祈り $count',
+          'ur' => '$count دعائیں',
           _ => '$count duas',
         },
       'science' => switch (language) {
           'id' => '$count sains',
           'zh' => '$count 科学',
           'ja' => '科学 $count',
+          'ur' => '$count سائنس',
           _ => '$count science',
         },
       'asma' => switch (language) {
           'id' => '$count Asma',
           'zh' => '$count 美名',
           'ja' => '美名 $count',
+          'ur' => '$count اسماء',
           _ => '$count Asma',
         },
       'theme' => switch (language) {
           'id' => '$count tema',
           'zh' => '$count 主题',
           'ja' => 'テーマ $count',
+          'ur' => '$count موضوعات',
           _ => '$count themes',
         },
       _ => '$count',
@@ -226,30 +247,35 @@ class AppLocalizations {
           'id' => 'Semua',
           'zh' => '全部',
           'ja' => 'すべて',
+          'ur' => 'سب',
           _ => 'All',
         },
       'dua' => switch (language) {
           'id' => 'Doa',
           'zh' => '祈祷',
           'ja' => '祈り',
+          'ur' => 'دعا',
           _ => 'Dua',
         },
       'science' => switch (language) {
           'id' => 'Sains',
           'zh' => '科学',
           'ja' => '科学',
+          'ur' => 'سائنس',
           _ => 'Science',
         },
       'asma' => switch (language) {
           'id' => 'Asma',
           'zh' => '美名',
           'ja' => '美名',
+          'ur' => 'اسماء',
           _ => 'Asma',
         },
       'theme' => switch (language) {
           'id' => 'Tema',
           'zh' => '主题',
           'ja' => 'テーマ',
+          'ur' => 'موضوعات',
           _ => 'Themes',
         },
       _ => kind,
@@ -262,6 +288,7 @@ class AppLocalizations {
       'id' => 'Simpan yang menyentuh hati',
       'zh' => '收藏触动心灵的内容',
       'ja' => '心に残るものを保存',
+      'ur' => 'جو دل کو چھو جائے، اسے محفوظ کریں',
       _ => 'Save what stays with you',
     };
   }
@@ -272,6 +299,7 @@ class AppLocalizations {
         'Ketuk ikon hati pada doa, ayat sains, Asmaul Husna, atau tema hidup. Semuanya akan terkumpul di sini dan di Beranda.',
       'zh' => '在祈祷、科学经文、真主美名或生活主题上点爱心。它们会集中在这里和首页。',
       'ja' => '祈り、科学の節、アッラーの美名、生活のテーマのハートをタップ。こことホームに集まります。',
+      'ur' => 'کسی دعا، سائنسی آیت، اللہ کے نام یا زندگی کے موضوع پر دل کا نشان دبائیں۔ وہ یہاں اور سرورق پر جمع ہو جائیں گے۔',
       _ =>
         'Tap the heart on a dua, science verse, name of Allah, or life theme. They gather here and on Home.',
     };
@@ -282,6 +310,7 @@ class AppLocalizations {
       'id' => 'Jelajahi doa',
       'zh' => '浏览祈祷',
       'ja' => '祈りを探す',
+      'ur' => 'دعائیں دریافت کریں',
       _ => 'Explore duas',
     };
   }
@@ -291,6 +320,7 @@ class AppLocalizations {
       'id' => 'Belum ada yang tersimpan',
       'zh' => '还没有收藏',
       'ja' => 'まだ保存されていません',
+      'ur' => 'ابھی کچھ محفوظ نہیں',
       _ => 'Nothing saved yet',
     };
   }
@@ -300,6 +330,7 @@ class AppLocalizations {
       'id' => 'Disimpan ke Favorit',
       'zh' => '已加入收藏',
       'ja' => 'お気に入りに保存しました',
+      'ur' => 'پسندیدہ میں محفوظ ہو گیا',
       _ => 'Saved to Favorites',
     };
   }
@@ -309,6 +340,7 @@ class AppLocalizations {
       'id' => 'Dihapus dari Favorit',
       'zh' => '已从收藏中移除',
       'ja' => 'お気に入りから外しました',
+      'ur' => 'پسندیدہ سے ہٹا دیا گیا',
       _ => 'Removed from Favorites',
     };
   }
@@ -318,6 +350,7 @@ class AppLocalizations {
       'id' => 'Batal',
       'zh' => '撤销',
       'ja' => '取り消す',
+      'ur' => 'واپس کریں',
       _ => 'Undo',
     };
   }
@@ -327,6 +360,7 @@ class AppLocalizations {
       'id' => 'Lihat',
       'zh' => '查看',
       'ja' => '見る',
+      'ur' => 'دیکھیں',
       _ => 'View',
     };
   }
@@ -336,6 +370,7 @@ class AppLocalizations {
       'id' => 'Simpan',
       'zh' => '保存',
       'ja' => '保存',
+      'ur' => 'محفوظ کریں',
       _ => 'Save',
     };
   }
@@ -345,6 +380,7 @@ class AppLocalizations {
       'id' => 'Favorit',
       'zh' => '收藏',
       'ja' => 'お気に入り',
+      'ur' => 'پسندیدہ',
       _ => 'Favorite',
     };
   }
@@ -354,6 +390,7 @@ class AppLocalizations {
       'id' => 'Hapus dari favorit',
       'zh' => '从收藏中移除',
       'ja' => 'お気に入りから外す',
+      'ur' => 'پسندیدہ سے ہٹائیں',
       _ => 'Remove from favorites',
     };
   }
@@ -363,6 +400,7 @@ class AppLocalizations {
       'id' => 'Hapus',
       'zh' => '删除',
       'ja' => '削除',
+      'ur' => 'ہٹائیں',
       _ => 'Remove',
     };
   }
@@ -372,6 +410,7 @@ class AppLocalizations {
       'id' => 'Cari favorit',
       'zh' => '搜索收藏',
       'ja' => 'お気に入りを検索',
+      'ur' => 'پسندیدہ میں تلاش کریں',
       _ => 'Search favorites',
     };
   }
@@ -382,36 +421,42 @@ class AppLocalizations {
           'id' => 'Zikir pagi, petang, dan situasi harian',
           'zh' => '早晚记念与日常祈祷',
           'ja' => '朝夕のズィクルと日常の祈り',
+          'ur' => 'صبح، شام اور روزمرہ کی دعائیں',
           _ => 'Morning, evening, and daily supplications',
         },
       'prophet' => switch (language) {
           'id' => 'Doa para nabi dan rasul',
           'zh' => '众先知与使者的祈祷',
           'ja' => '預言者と使徒の祈り',
+          'ur' => 'انبیاء کی دعائیں',
           _ => 'Supplications of the prophets',
         },
       'science' => switch (language) {
           'id' => 'Al-Qur\'an dan alam semesta',
           'zh' => '古兰经与自然界',
           'ja' => 'クルアーンと自然界',
+          'ur' => 'قرآن اور قدرتی دنیا',
           _ => 'Quran and the natural world',
         },
       'asma' => switch (language) {
           'id' => 'Sembilan puluh sembilan nama Allah',
           'zh' => '真主的九十九个尊名',
           'ja' => 'アッラーの九十九の御名',
+          'ur' => 'اللہ کے ننانوے نام',
           _ => 'The ninety-nine names of Allah',
         },
       'life_theme' => switch (language) {
           'id' => 'Doa, zikir, dan renungan ayat',
           'zh' => '日常祈祷与经文思考',
           'ja' => '日常の祈りと節の味わい',
+          'ur' => 'دعائیں، ذکر اور آیات پر غور و فکر',
           _ => 'Duas, dhikr, and verse reflections',
         },
       'favorite' => switch (language) {
           'id' => 'Doa, sains, Asma, dan tema yang ditandai',
           'zh' => '已收藏的祈祷、科学、尊名与主题',
           'ja' => '保存した祈り、科学、美名、テーマ',
+          'ur' => 'محفوظ دعائیں، سائنس، نام اور موضوعات',
           _ => 'Saved duas, science, names, and themes',
         },
       _ => section,
@@ -423,6 +468,7 @@ class AppLocalizations {
       'id' => '$count nama',
       'zh' => '$count 个尊名',
       'ja' => '御名 $count 件',
+      'ur' => '$count نام',
       _ => '$count names',
     };
   }
@@ -455,6 +501,7 @@ class AppLocalizations {
       'id' => '$duaCount doa · $reflectionCount renungan',
       'zh' => '$duaCount 则祈祷 · $reflectionCount 则思考',
       'ja' => '祈り $duaCount · 味わい $reflectionCount',
+      'ur' => '$duaCount دعائیں · $reflectionCount غور و فکر',
       _ => '$duaCount duas · $reflectionCount reflections',
     };
   }
@@ -469,6 +516,7 @@ class AppLocalizations {
         'id' => '$duaCount doa · $reflectionCount renungan',
         'zh' => '$duaCount 则祈祷 · $reflectionCount 则思考',
         'ja' => '祈り $duaCount · 味わい $reflectionCount',
+        'ur' => '$duaCount دعائیں · $reflectionCount غور و فکر',
         _ => '$duaCount duas · $reflectionCount reflections',
       };
     }
@@ -483,6 +531,7 @@ class AppLocalizations {
       'id' => 'Doa ($count)',
       'zh' => '祈祷 ($count)',
       'ja' => '祈り ($count)',
+      'ur' => 'دعائیں ($count)',
       _ => 'Duas ($count)',
     };
   }
@@ -492,6 +541,7 @@ class AppLocalizations {
       'id' => 'Renungan ($count)',
       'zh' => '思考 ($count)',
       'ja' => '味わい ($count)',
+      'ur' => 'غور و فکر ($count)',
       _ => 'Reflections ($count)',
     };
   }
@@ -506,6 +556,7 @@ class AppLocalizations {
       'en' => 'Search duas, topics, or names...',
       'zh' => '搜索祈祷、主题或尊名...',
       'ja' => '祈り、テーマ、御名を検索...',
+      'ur' => 'دعائیں، موضوعات یا نام تلاش کریں...',
       _ => 'Search duas, topics, or names...',
     };
   }
@@ -516,6 +567,7 @@ class AppLocalizations {
       'en' => 'Search duas, themes, or a need — e.g. sick child',
       'zh' => '搜索祈祷、主题或需要 — 例如孩子生病',
       'ja' => '祈り、テーマ、必要を検索 — 例: 子どもが病気',
+      'ur' => 'دعائیں، موضوعات یا کوئی ضرورت تلاش کریں — مثلاً بیمار بچہ',
       _ => 'Search duas, themes, or a need — e.g. sick child',
     };
   }
@@ -526,6 +578,7 @@ class AppLocalizations {
       'en' => 'No results in Explore',
       'zh' => '探索中无结果',
       'ja' => '探求に結果がありません',
+      'ur' => 'دریافت میں کوئی نتیجہ نہیں',
       _ => 'No results in Explore',
     };
   }
@@ -536,24 +589,28 @@ class AppLocalizations {
           'id' => 'Alam semesta',
           'zh' => '宇宙',
           'ja' => '宇宙',
+          'ur' => 'کائنات',
           _ => 'The cosmos',
         },
       'biology' => switch (language) {
           'id' => 'Biologi',
           'zh' => '生物学',
           'ja' => '生物学',
+          'ur' => 'حیاتیات',
           _ => 'Biology',
         },
       'earth' => switch (language) {
           'id' => 'Bumi & lingkungan',
           'zh' => '地球与环境',
           'ja' => '地球と環境',
+          'ur' => 'زمین اور ماحول',
           _ => 'Earth & environment',
         },
       'physics' => switch (language) {
           'id' => 'Fisika & materi',
           'zh' => '物理与物质',
           'ja' => '物理学と物質',
+          'ur' => 'طبیعیات اور مادہ',
           _ => 'Physics & matter',
         },
       _ => category,
@@ -565,6 +622,7 @@ class AppLocalizations {
       'id' => '$count topik',
       'zh' => '$count 个主题',
       'ja' => 'テーマ $count 件',
+      'ur' => '$count موضوعات',
       _ => '$count topics',
     };
   }
@@ -574,6 +632,7 @@ class AppLocalizations {
       'id' => 'Unggulan',
       'zh' => '精选',
       'ja' => 'おすすめ',
+      'ur' => 'نمایاں',
       _ => 'Featured',
     };
   }
@@ -583,6 +642,7 @@ class AppLocalizations {
       'id' => 'Mulai jelajahi dari kategori ini',
       'zh' => '从此分类开始浏览',
       'ja' => 'このカテゴリから始める',
+      'ur' => 'اس زمرے سے دریافت شروع کریں',
       _ => 'Start exploring from this category',
     };
   }
@@ -592,6 +652,7 @@ class AppLocalizations {
       'id' => 'Doa dan renungan seputar rezeki & petunjuk',
       'zh' => '有关给养与指引的祈祷与思考',
       'ja' => '糧と導きに関する祈りと黙想',
+      'ur' => 'رزق اور ہدایت پر دعائیں اور غور و فکر',
       _ => 'Duas and reflections on provision & guidance',
     };
   }
@@ -602,6 +663,7 @@ class AppLocalizations {
       'en' => 'Science note',
       'zh' => '科学说明',
       'ja' => '科学的注記',
+      'ur' => 'سائنسی نوٹ',
       _ => 'Science note',
     };
   }
@@ -614,6 +676,7 @@ class AppLocalizations {
         'Could not load the science catalog. Fully restart the app (hot reload does not bundle new assets).',
       'zh' => '无法加载科学目录。请完全关闭后重新打开应用（热重载不会加载新资源）。',
       'ja' => '科学の目録を読み込めませんでした。アプリを完全に終了して再起動してください。',
+      'ur' => 'سائنس کا کیٹلاگ لوڈ نہیں ہو سکا۔ ایپ کو مکمل طور پر بند کر کے دوبارہ شروع کریں (hot reload نئے assets شامل نہیں کرتا)۔',
       _ => 'Could not load the science catalog. Fully restart the app.',
     };
   }
@@ -624,12 +687,14 @@ class AppLocalizations {
           'id' => 'Renungan minggu ini',
           'zh' => '本周思考',
           'ja' => '今週の黙想',
+          'ur' => 'اس ہفتے کا غور و فکر',
           _ => 'Reflection this week',
         },
       _ => switch (language) {
           'id' => 'Renungan hari ini',
           'zh' => '今日思考',
           'ja' => '今日の黙想',
+          'ur' => 'آج کا غور و فکر',
           _ => 'Reflection today',
         },
     };
@@ -641,36 +706,42 @@ class AppLocalizations {
           'id' => 'Jumat',
           'zh' => '主麻',
           'ja' => '金曜',
+          'ur' => 'جمعہ',
           _ => 'Friday',
         },
       'ramadan' => switch (language) {
           'id' => 'Ramadan',
           'zh' => '莱麦丹',
           'ja' => 'ラマダーン',
+          'ur' => 'رمضان',
           _ => 'Ramadan',
         },
       'hijrah' => switch (language) {
           'id' => 'Awal Hijriah',
           'zh' => '伊历新年',
           'ja' => 'ヒジュラ暦',
+          'ur' => 'نیا ہجری سال',
           _ => 'Hijri new year',
         },
       'morning' => switch (language) {
           'id' => 'Pagi',
           'zh' => '早晨',
           'ja' => '朝',
+          'ur' => 'صبح',
           _ => 'Morning',
         },
       'evening' => switch (language) {
           'id' => 'Malam',
           'zh' => '夜晚',
           'ja' => '夜',
+          'ur' => 'شام',
           _ => 'Evening',
         },
       _ => switch (language) {
           'id' => 'Minggu ini',
           'zh' => '本周',
           'ja' => '今週',
+          'ur' => 'اس ہفتے',
           _ => 'This week',
         },
     };
@@ -682,6 +753,7 @@ class AppLocalizations {
       'en' => 'Quick context',
       'zh' => '简要背景',
       'ja' => '短い文脈',
+      'ur' => 'مختصر پس منظر',
       _ => 'Quick context',
     };
   }
@@ -696,6 +768,7 @@ class AppLocalizations {
       'en' => 'Could not load reflection.',
       'zh' => '无法加载思考内容。',
       'ja' => '黙想を読み込めませんでした。',
+      'ur' => 'غور و فکر لوڈ نہیں ہو سکا۔',
       _ => 'Could not load reflection.',
     };
   }
@@ -706,6 +779,7 @@ class AppLocalizations {
       'en' => 'Try again',
       'zh' => '重试',
       'ja' => '再試行',
+      'ur' => 'دوبارہ کوشش کریں',
       _ => 'Try again',
     };
   }
@@ -716,6 +790,7 @@ class AppLocalizations {
       'en' => 'No topics in this category yet.',
       'zh' => '此类别暂无主题。',
       'ja' => 'このカテゴリにはまだテーマがありません。',
+      'ur' => 'اس زمرے میں ابھی کوئی موضوع نہیں۔',
       _ => 'No topics in this category yet.',
     };
   }
@@ -727,66 +802,77 @@ class AppLocalizations {
           'id' => 'Ampun & tobat',
           'zh' => '宽恕与忏悔',
           'ja' => '赦しと悔い改め',
+          'ur' => 'مغفرت اور توبہ',
           _ => 'Forgiveness & repentance',
         },
       'faith' => switch (language) {
           'id' => 'Iman & hati',
           'zh' => '信仰与内心',
           'ja' => '信仰と心',
+          'ur' => 'ایمان اور دل',
           _ => 'Faith & heart',
         },
       'patience' => switch (language) {
           'id' => 'Sabar & ketenangan',
           'zh' => '忍耐与安宁',
           'ja' => '忍耐と心の平安',
+          'ur' => 'صبر اور سکون',
           _ => 'Patience & calm',
         },
       'trials' => switch (language) {
           'id' => 'Ujian & cemas',
           'zh' => '考验与焦虑',
           'ja' => '試練と不安',
+          'ur' => 'آزمائش اور پریشانی',
           _ => 'Trials & anxiety',
         },
       'protection' => switch (language) {
           'id' => 'Perlindungan',
           'zh' => '护佑',
           'ja' => '守り',
+          'ur' => 'حفاظت',
           _ => 'Protection',
         },
       'provision' => switch (language) {
           'id' => 'Rezeki & petunjuk',
           'zh' => '给养与指引',
           'ja' => '糧と導き',
+          'ur' => 'رزق اور ہدایت',
           _ => 'Provision & guidance',
         },
       'family' => switch (language) {
           'id' => 'Keluarga & sesama',
           'zh' => '家庭与众人',
           'ja' => '家族と仲間',
+          'ur' => 'خاندان اور دوسرے',
           _ => 'Family & others',
         },
       'gratitude' => switch (language) {
           'id' => 'Syukur',
           'zh' => '感恩',
           'ja' => '感謝',
+          'ur' => 'شکر گزاری',
           _ => 'Gratitude',
         },
       'hope' => switch (language) {
           'id' => 'Harapan & tawakal',
           'zh' => '希望与托靠',
           'ja' => '希望と托靠',
+          'ur' => 'امید اور توکل',
           _ => 'Hope & trust',
         },
       'character' => switch (language) {
           'id' => 'Akhlak & diri',
           'zh' => '品性与内心',
           'ja' => '品性と心',
+          'ur' => 'اخلاق اور نفس',
           _ => 'Character & self',
         },
       'world_hereafter' => switch (language) {
           'id' => 'Kebaikan dunia & akhirat',
           'zh' => '今世与后世的福泽',
           'ja' => '現世と来世の善',
+          'ur' => 'دنیا اور آخرت کی بھلائی',
           _ => 'Good in this life & the next',
         },
       _ => category,
@@ -803,6 +889,7 @@ class AppLocalizations {
       'en' => 'How to reflect',
       'zh' => '如何思考',
       'ja' => '味わい方',
+      'ur' => 'غور و فکر کیسے کریں',
       _ => 'How to reflect',
     };
   }
@@ -812,6 +899,7 @@ class AppLocalizations {
       'id' => '$ayahCount ayat',
       'zh' => '$ayahCount 节',
       'ja' => '$ayahCount 節',
+      'ur' => '$ayahCount آیات',
       _ => '$ayahCount verses',
     };
   }
@@ -823,6 +911,7 @@ class AppLocalizations {
       'en' => 'Could not load the life themes catalog. Fully restart the app.',
       'zh' => '无法加载生活主题目录。请完全关闭后重新打开应用。',
       'ja' => '生活テーマの目録を読み込めませんでした。アプリを完全に終了して再起動してください。',
+      'ur' => 'زندگی کے موضوعات کا کیٹلاگ لوڈ نہیں ہو سکا۔ ایپ کو مکمل طور پر بند کر کے دوبارہ شروع کریں۔',
       _ => 'Could not load the life themes catalog. Fully restart the app.',
     };
   }
@@ -837,6 +926,7 @@ class AppLocalizations {
       'en' => 'Remembering this name',
       'zh' => '记念此名',
       'ja' => 'この御名を思う',
+      'ur' => 'اس نام کو یاد کرنا',
       _ => 'Remembering this name',
     };
   }
@@ -850,6 +940,7 @@ class AppLocalizations {
       'zh' => '无法加载真主美名目录。请停止应用并完整重新安装（flutter run）。热重载不会打包新文件。',
       'ja' =>
         'アッラーの美名の目録を読み込めませんでした。アプリを停止し、完全に再ビルドしてください（flutter run）。ホットリロードでは新しいファイルは含まれません。',
+      'ur' => 'اللہ کے ناموں کا کیٹلاگ لوڈ نہیں ہو سکا۔ ایپ بند کریں اور مکمل rebuild کریں (flutter run)۔ Hot reload نئی فائلیں شامل نہیں کرتا۔',
       _ =>
         'Could not load the Names of Allah catalog. Stop the app and run a full rebuild (flutter run).',
     };
@@ -861,6 +952,7 @@ class AppLocalizations {
       'en' => 'Scroll for more',
       'zh' => '向上滑动查看更多',
       'ja' => 'スクロールして続きを見る',
+      'ur' => 'مزید کے لیے اسکرول کریں',
       _ => 'Scroll for more',
     };
   }
@@ -871,6 +963,7 @@ class AppLocalizations {
       'en' => 'Juz Amma',
       'zh' => '阿玛章',
       'ja' => 'ジュズ・アンマー',
+      'ur' => 'پارہ عم',
       _ => 'Juz Amma',
     };
   }
@@ -881,6 +974,7 @@ class AppLocalizations {
       'en' => 'Juz Amma — memorize the short surahs (Juz 30)',
       'zh' => '阿玛章 — 背诵短章（第30卷）',
       'ja' => 'ジュズ・アンマー — 短いスーラの暗誦（第30ジュズ）',
+      'ur' => 'پارہ عم — چھوٹی سورتیں حفظ کریں (پارہ 30)',
       _ => 'Juz Amma — memorize the short surahs (Juz 30)',
     };
   }
@@ -895,6 +989,7 @@ class AppLocalizations {
       'en' => 'Juz $juzNo',
       'zh' => '第$juzNo卷',
       'ja' => '第$juzNoジュズ',
+      'ur' => 'پارہ $juzNo',
       _ => 'Juz $juzNo',
     };
   }
@@ -911,6 +1006,7 @@ class AppLocalizations {
       'id' => '$ayahCount ayah · $range',
       'zh' => '$ayahCount 节 · $range',
       'ja' => '$ayahCount 節 · $range',
+      'ur' => '$ayahCount آیات · $range',
       _ => '$ayahCount ayah · $range',
     };
   }
@@ -924,6 +1020,7 @@ class AppLocalizations {
       'zh' => '结构化方法：平日背新内容（一个单元），周五复习（setoran），随后几天塔辛巩固。周五复习自动显示在任务卡片。每天坚持。',
       'ja' =>
         '構成された方法：平日は新しい暗誦（1単位）、金曜は復習（セットラン）、その後数日タフスィーンで定着。金曜の復習はタスクカードに表示されます。毎日続けましょう。',
+      'ur' => 'منظم طریقہ: ہفتے کے دنوں میں نیا حفظ (ایک حصہ)، جمعہ کو سماعت (دہرائی)، پھر پختگی کے لیے چند دن تحسین۔ جمعہ کی سماعت ٹاسک کارڈ میں نظر آتی ہے۔ باقاعدگی برقرار رکھیں۔',
       _ =>
         'Structured method: weekdays for new units, Friday setoran, then tahsin days.',
     };
@@ -935,6 +1032,7 @@ class AppLocalizations {
       'en' => 'Program',
       'zh' => '计划模式',
       'ja' => 'プログラム',
+      'ur' => 'پروگرام',
       _ => 'Program',
     };
   }
@@ -945,6 +1043,7 @@ class AppLocalizations {
       'en' => 'Free',
       'zh' => '自由模式',
       'ja' => '自由',
+      'ur' => 'آزاد',
       _ => 'Free',
     };
   }
@@ -955,6 +1054,7 @@ class AppLocalizations {
       'en' => 'Start program',
       'zh' => '开始计划',
       'ja' => 'プログラムを始める',
+      'ur' => 'پروگرام شروع کریں',
       _ => 'Start program',
     };
   }
@@ -965,6 +1065,7 @@ class AppLocalizations {
       'en' => 'Today\'s new memorization',
       'zh' => '今日新背',
       'ja' => '今日の新しい暗誦',
+      'ur' => 'آج کا نیا حفظ',
       _ => 'Today\'s new memorization',
     };
   }
@@ -975,6 +1076,7 @@ class AppLocalizations {
       'en' => 'Friday setoran',
       'zh' => '周五复习',
       'ja' => '金曜セットラン',
+      'ur' => 'جمعہ کی سماعت',
       _ => 'Friday setoran',
     };
   }
@@ -985,6 +1087,7 @@ class AppLocalizations {
       'en' => 'Review everything you memorized this week.',
       'zh' => '复习本周已背内容。',
       'ja' => '今週覚えた範囲を復習します。',
+      'ur' => 'اس ہفتے حفظ کیا گیا سب کچھ دہرائیں۔',
       _ => 'Review this week\'s memorization.',
     };
   }
@@ -995,6 +1098,7 @@ class AppLocalizations {
       'en' => 'Strengthen memorization — day $day of $total',
       'zh' => '巩固背诵 — 第 $day / $total 天',
       'ja' => '定着の日 — $day / $total 日目',
+      'ur' => 'حفظ پختہ کریں — دن $day از $total',
       _ => 'Strengthen — day $day of $total',
     };
   }
@@ -1005,6 +1109,7 @@ class AppLocalizations {
       'en' => 'Program complete — keep reviewing Juz Amma',
       'zh' => '计划完成 — 继续复习阿玛章',
       'ja' => 'プログラム完了 — ジュズ・アンマーを復習し続けましょう',
+      'ur' => 'پروگرام مکمل — پارہ عم کی دہرائی جاری رکھیں',
       _ => 'Program complete — keep reviewing',
     };
   }
@@ -1015,6 +1120,7 @@ class AppLocalizations {
       'en' => 'Open today\'s lesson',
       'zh' => '打开今日内容',
       'ja' => '今日の範囲を開く',
+      'ur' => 'آج کا سبق کھولیں',
       _ => 'Open today\'s lesson',
     };
   }
@@ -1025,6 +1131,7 @@ class AppLocalizations {
       'en' => 'Start Friday setoran',
       'zh' => '开始周五复习',
       'ja' => '金曜セットランを始める',
+      'ur' => 'جمعہ کی سماعت شروع کریں',
       _ => 'Start Friday setoran',
     };
   }
@@ -1035,6 +1142,7 @@ class AppLocalizations {
       'en' => 'Open memorization program',
       'zh' => '打开背诵计划',
       'ja' => '暗誦プログラムを開く',
+      'ur' => 'حفظ کا پروگرام کھولیں',
       _ => 'Open memorization program',
     };
   }
@@ -1045,6 +1153,7 @@ class AppLocalizations {
       'en' => 'Today: $detail',
       'zh' => '今日：$detail',
       'ja' => '今日：$detail',
+      'ur' => 'آج: $detail',
       _ => 'Today: $detail',
     };
   }
@@ -1059,6 +1168,7 @@ class AppLocalizations {
       'en' => '$surahName (unit $unitNo)',
       'zh' => '$surahName（第 $unitNo 单元）',
       'ja' => '$surahName（ユニット $unitNo）',
+      'ur' => '$surahName (حصہ $unitNo)',
       _ => '$surahName (unit $unitNo)',
     };
   }
@@ -1073,6 +1183,7 @@ class AppLocalizations {
       'en' => '[Friday] Setoran: $done/$total surahs this week',
       'zh' => '[周五] 复习：本周 $done/$total 个苏拉',
       'ja' => '[金曜] セットラン：今週 $done/$total スーラ',
+      'ur' => '[جمعہ] سماعت: اس ہفتے $done/$total سورتیں',
       _ => '[Friday] Setoran: $done/$total surahs this week',
     };
   }
@@ -1089,6 +1200,7 @@ class AppLocalizations {
         '$done of $total marked done — see checkmarks in the setoran queue.',
       'zh' => '已标记 $done/$total — 在复习列表中查看勾选。',
       'ja' => '$done / $total 件済み — キューでチェックを確認。',
+      'ur' => '$total میں سے $done مکمل — سماعت کی فہرست میں نشانات دیکھیں۔',
       _ => '$done of $total marked — see the setoran queue.',
     };
   }
@@ -1099,6 +1211,7 @@ class AppLocalizations {
       'en' => 'This week\'s setoran progress',
       'zh' => '本周复习进度',
       'ja' => '今週のセットラン進捗',
+      'ur' => 'اس ہفتے کی سماعت کی پیش رفت',
       _ => 'This week\'s setoran progress',
     };
   }
@@ -1109,6 +1222,7 @@ class AppLocalizations {
       'en' => 'Memorization program',
       'zh' => '背诵计划',
       'ja' => '暗誦プログラム',
+      'ur' => 'حفظ کا پروگرام',
       _ => 'Memorization program',
     };
   }
@@ -1119,6 +1233,7 @@ class AppLocalizations {
       'en' => 'Reading collection',
       'zh' => '阅读收藏',
       'ja' => '読書コレクション',
+      'ur' => 'مطالعے کا مجموعہ',
       _ => 'Reading collection',
     };
   }
@@ -1133,6 +1248,7 @@ class AppLocalizations {
       'en' => 'Setoran $done/$total',
       'zh' => '复习 $done/$total',
       'ja' => 'セットラン $done/$total',
+      'ur' => 'سماعت $done/$total',
       _ => 'Setoran $done/$total',
     };
   }
@@ -1147,6 +1263,7 @@ class AppLocalizations {
       'en' => 'Juz Amma · $percent% · $detail',
       'zh' => '阿玛章 · $percent% · $detail',
       'ja' => 'ジュズ・アンマー · $percent% · $detail',
+      'ur' => 'پارہ عم · $percent% · $detail',
       _ => 'Juz Amma · $percent% · $detail',
     };
   }
@@ -1157,6 +1274,7 @@ class AppLocalizations {
       'en' => 'Collapse memorization program',
       'zh' => '收起背诵计划',
       'ja' => '暗誦プログラムを折りたたむ',
+      'ur' => 'حفظ کا پروگرام سمیٹیں',
       _ => 'Collapse memorization program',
     };
   }
@@ -1167,6 +1285,7 @@ class AppLocalizations {
       'en' => 'Expand memorization program',
       'zh' => '展开背诵计划',
       'ja' => '暗誦プログラムを展開',
+      'ur' => 'حفظ کا پروگرام پھیلائیں',
       _ => 'Expand memorization program',
     };
   }
@@ -1177,6 +1296,7 @@ class AppLocalizations {
       'en' => 'Friday — time for setoran',
       'zh' => '周五 — 复习时间',
       'ja' => '金曜 — セットランの日',
+      'ur' => 'جمعہ — سبق سنانے کا دن',
       _ => 'Friday — time for setoran',
     };
   }
@@ -1189,6 +1309,7 @@ class AppLocalizations {
         '$pending items from this week not yet setoran. Self-practice — not a substitute for a teacher.',
       'zh' => '本周还有 $pending 项未复习。自主练习，不能替代老师。',
       'ja' => '今週 $pending 件が未セットラン。自主練習であり、師匠の代わりにはなりません。',
+      'ur' => 'اس ہفتے کے $pending حصے ابھی سنائے نہیں گئے۔ یہ ذاتی مشق ہے — استاد کا متبادل نہیں۔',
       _ => '$pending items pending setoran this week.',
     };
   }
@@ -1199,6 +1320,7 @@ class AppLocalizations {
       'en' => 'Friday setoran',
       'zh' => '周五复习',
       'ja' => '金曜セットラン',
+      'ur' => 'جمعہ کو سبق سنانا',
       _ => 'Friday setoran',
     };
   }
@@ -1211,6 +1333,7 @@ class AppLocalizations {
         'Nothing to setoran yet. Mark memorized ayahs on the Juz Amma surah list.',
       'zh' => '暂无可复习内容。请在 Juz Amma 列表中标记已背经文。',
       'ja' => 'セットランする項目がありません。Juz Amma で暗誦済みの節をマークしてください。',
+      'ur' => 'ابھی سنانے کے لیے کچھ نہیں۔ پارہ عمّ کی سورتوں کی فہرست میں حفظ شدہ آیات نشان زد کریں۔',
       _ => 'Nothing to setoran yet. Mark memorized ayahs in Juz Amma.',
     };
   }
@@ -1223,6 +1346,7 @@ class AppLocalizations {
         'Review Sat–Thu memorization. Mark "setoran done" after practice (personal note).',
       'zh' => '复习本周六至周四内容。练习后可标记“已复习”（个人记录）。',
       'ja' => '土〜木曜の暗誦を復習。練習後に「済み」とマーク（個人メモ）。',
+      'ur' => 'ہفتہ تا جمعرات کا حفظ دہرائیں۔ مشق کے بعد "سنا دیا" نشان زد کریں (ذاتی نوٹ)۔',
       _ => 'Review this week\'s units. Mark done after self-practice.',
     };
   }
@@ -1233,6 +1357,7 @@ class AppLocalizations {
       'en' => 'Setoran done',
       'zh' => '已复习',
       'ja' => 'セットラン済み',
+      'ur' => 'سنا دیا',
       _ => 'Setoran done',
     };
   }
@@ -1243,6 +1368,7 @@ class AppLocalizations {
       'en' => 'Mark setoran done',
       'zh' => '标记已复习',
       'ja' => 'セットラン済みにする',
+      'ur' => 'سنا دیا نشان زد کریں',
       _ => 'Mark setoran done',
     };
   }
@@ -1253,6 +1379,7 @@ class AppLocalizations {
       'en' => 'Undo setoran mark',
       'zh' => '取消复习标记',
       'ja' => 'マークを取り消す',
+      'ur' => 'سنانے کا نشان ہٹائیں',
       _ => 'Undo setoran mark',
     };
   }
@@ -1263,6 +1390,7 @@ class AppLocalizations {
       'en' => 'Setoran mode',
       'zh' => '复习模式',
       'ja' => 'セットランモード',
+      'ur' => 'سبق سنانے کا موڈ',
       _ => 'Setoran mode',
     };
   }
@@ -1273,6 +1401,7 @@ class AppLocalizations {
       'en' => 'Hide text',
       'zh' => '隐藏文字',
       'ja' => '文字を隠す',
+      'ur' => 'متن چھپائیں',
       _ => 'Hide text',
     };
   }
@@ -1283,6 +1412,7 @@ class AppLocalizations {
       'en' => 'Show text',
       'zh' => '显示文字',
       'ja' => '文字を表示',
+      'ur' => 'متن دکھائیں',
       _ => 'Show text',
     };
   }
@@ -1293,6 +1423,7 @@ class AppLocalizations {
       'en' => 'Play ayah audio',
       'zh' => '播放经文音频',
       'ja' => '音節を再生',
+      'ur' => 'آیت کی آڈیو چلائیں',
       _ => 'Play ayah audio',
     };
   }
@@ -1303,6 +1434,7 @@ class AppLocalizations {
       'en' => 'Next ayah',
       'zh' => '下一节',
       'ja' => '次の節',
+      'ur' => 'اگلی آیت',
       _ => 'Next ayah',
     };
   }
@@ -1313,6 +1445,7 @@ class AppLocalizations {
       'en' => 'Previous ayah',
       'zh' => '上一节',
       'ja' => '前の節',
+      'ur' => 'پچھلی آیت',
       _ => 'Previous ayah',
     };
   }
@@ -1325,6 +1458,7 @@ class AppLocalizations {
         'Self-practice only — setoran with a teacher happens outside the app.',
       'zh' => '自主练习记录，向老师复习请在应用外进行。',
       'ja' => '自主練習の記録です。師匠へのセットランはアプリ外で行ってください。',
+      'ur' => 'صرف ذاتی مشق — استاد کو سبق سنانا ایپ سے باہر ہوتا ہے۔',
       _ => 'Self-practice note — teacher setoran is outside the app.',
     };
   }
@@ -1337,6 +1471,7 @@ class AppLocalizations {
         'Recite from memory — faint sketch text. Tap Check recitation, recite, then Finish check. Correct = bold; wrong = red.',
       'zh' => '凭记忆诵读 — 淡影文字。点核对诵读，诵读后点完成。正确加粗，错误变红。',
       'ja' => '暗誦で読む — 薄い文字。読みチェック→読む→完了。正しければ太字、誤りは赤。',
+      'ur' => 'زبانی پڑھیں — متن ہلکا دکھایا گیا ہے۔ تلاوت جانچیں پر ٹیپ کریں، تلاوت کریں، پھر جانچ مکمل کریں۔ درست = گہرا؛ غلط = سرخ۔',
       _ =>
         'Recite from memory. Check recitation, then finish. Correct = bold; wrong = red.',
     };
@@ -1348,6 +1483,7 @@ class AppLocalizations {
       'en' => 'Or use Already correct / Need repeat when offline',
       'zh' => '无网络时可用手动标记',
       'ja' => 'オフライン時は手動で判定できます',
+      'ur' => 'یا آف لائن ہونے پر "پہلے سے درست" / "دہرانا ہے" استعمال کریں',
       _ => 'Or mark manually when offline',
     };
   }
@@ -1358,6 +1494,7 @@ class AppLocalizations {
       'en' => 'Recording — tap Stop when finished',
       'zh' => '正在录音 — 完成后点停止',
       'ja' => '録音中 — 終わったら停止をタップ',
+      'ur' => 'ریکارڈنگ جاری ہے — مکمل ہونے پر روکیں پر ٹیپ کریں',
       _ => 'Recording — tap Stop when finished',
     };
   }
@@ -1368,6 +1505,7 @@ class AppLocalizations {
       'en' => 'Recording saved — replay or tap Check recitation',
       'zh' => '录音已保存 — 回放或点核对诵读',
       'ja' => '録音を保存 — 再生するか読みチェックをタップ',
+      'ur' => 'ریکارڈنگ محفوظ ہو گئی — دوبارہ سنیں یا تلاوت جانچیں پر ٹیپ کریں',
       _ => 'Recording saved — replay or check recitation',
     };
   }
@@ -1378,6 +1516,7 @@ class AppLocalizations {
       'en' => 'Check recitation',
       'zh' => '核对诵读',
       'ja' => '読みをチェック',
+      'ur' => 'تلاوت جانچیں',
       _ => 'Check recitation',
     };
   }
@@ -1389,6 +1528,7 @@ class AppLocalizations {
       'en' => 'Recite the ayah now — text turns bold if correct, red if wrong',
       'zh' => '请诵读本节 — 正确则加粗，错误则变红',
       'ja' => '節を読んでください — 正しければ太字、誤りは赤',
+      'ur' => 'اب آیت کی تلاوت کریں — درست ہونے پر متن گہرا، غلط ہونے پر سرخ ہو جائے گا',
       _ => 'Recite now — bold if correct, red if wrong',
     };
   }
@@ -1399,6 +1539,7 @@ class AppLocalizations {
       'en' => 'Finish check',
       'zh' => '完成核对',
       'ja' => 'チェック完了',
+      'ur' => 'جانچ مکمل کریں',
       _ => 'Finish check',
     };
   }
@@ -1409,6 +1550,7 @@ class AppLocalizations {
       'en' => 'Heard: $text',
       'zh' => '识别到：$text',
       'ja' => '認識：$text',
+      'ur' => 'سنا گیا: $text',
       _ => 'Heard: $text',
     };
   }
@@ -1420,6 +1562,7 @@ class AppLocalizations {
       'en' => 'Match: $pct%',
       'zh' => '匹配度：$pct%',
       'ja' => '一致度：$pct%',
+      'ur' => 'مطابقت: $pct%',
       _ => 'Match: $pct%',
     };
   }
@@ -1431,6 +1574,7 @@ class AppLocalizations {
       'en' => 'Heard your recording? Tap Check recitation and recite once more',
       'zh' => '听完录音？点核对诵读并再读一遍',
       'ja' => '録音を聞き終えたら読みチェックで再度読んでください',
+      'ur' => 'اپنی ریکارڈنگ سن لی؟ تلاوت جانچیں پر ٹیپ کریں اور ایک بار پھر تلاوت کریں',
       _ => 'Heard recording? Tap Check recitation and recite again',
     };
   }
@@ -1441,6 +1585,7 @@ class AppLocalizations {
       'en' => 'Checking recitation...',
       'zh' => '正在核对诵读...',
       'ja' => '読みを確認中...',
+      'ur' => 'تلاوت جانچی جا رہی ہے...',
       _ => 'Checking recitation...',
     };
   }
@@ -1451,6 +1596,7 @@ class AppLocalizations {
       'en' => 'Recitation matched — ayah revealed',
       'zh' => '诵读匹配 — 经文已显示',
       'ja' => '一致 — 節を表示しました',
+      'ur' => 'تلاوت درست ہے — آیت ظاہر کر دی گئی',
       _ => 'Recitation matched — ayah revealed',
     };
   }
@@ -1461,6 +1607,7 @@ class AppLocalizations {
       'en' => 'Recitation did not match — try again',
       'zh' => '诵读未匹配 — 请重试',
       'ja' => '一致しません — やり直してください',
+      'ur' => 'تلاوت مطابق نہیں — دوبارہ کوشش کریں',
       _ => 'Recitation did not match — try again',
     };
   }
@@ -1471,6 +1618,7 @@ class AppLocalizations {
       'en' => 'Could not hear clearly — mark manually or record again',
       'zh' => '听不清楚 — 请手动标记或重新录音',
       'ja' => '聞き取れません — 手動で判定するか再録音してください',
+      'ur' => 'واضح طور پر سنائی نہیں دیا — خود نشان زد کریں یا دوبارہ ریکارڈ کریں',
       _ => 'Could not hear clearly — mark manually or record again',
     };
   }
@@ -1481,6 +1629,7 @@ class AppLocalizations {
       'en' => 'Speech recognition unavailable — use manual marking',
       'zh' => '语音识别不可用 — 请手动标记',
       'ja' => '音声認識が使えません — 手動で判定してください',
+      'ur' => 'آواز کی شناخت دستیاب نہیں — خود نشان زد کریں',
       _ => 'Speech recognition unavailable — mark manually',
     };
   }
@@ -1493,6 +1642,7 @@ class AppLocalizations {
         'Check recitation needs internet (Wi‑Fi/data). Offline Arabic is optional on Pixel.',
       'zh' => '核对诵读需要网络。Pixel 上阿拉伯语离线包不是必需的。',
       'ja' => '読みチェックはインターネットが必要です。オフラインアラビア語は必須ではありません。',
+      'ur' => 'تلاوت جانچنے کے لیے انٹرنیٹ (Wi‑Fi/ڈیٹا) درکار ہے۔ Pixel پر آف لائن عربی اختیاری ہے۔',
       _ => 'Check recitation needs internet. Offline Arabic pack is optional.',
     };
   }
@@ -1506,6 +1656,7 @@ class AppLocalizations {
       'zh' => '未安装阿拉伯语语音包。无需更改系统语言 — 仅在 Google 语音输入中添加阿拉伯语，或手动标记。',
       'ja' =>
         'アラビア語の音声パックがありません。システム言語は変更不要 — Google 音声入力にアラビア語を追加するか、手動で判定してください。',
+      'ur' => 'عربی وائس پیک انسٹال نہیں ہے۔ سسٹم کی زبان بدلنے کی ضرورت نہیں — صرف Google وائس ان پٹ میں عربی شامل کریں، یا خود نشان زد کریں۔',
       _ =>
         'Arabic voice pack is not installed. Add Arabic in voice input settings, or mark manually.',
     };
@@ -1523,6 +1674,8 @@ class AppLocalizations {
       'zh' => '自动核对需要阿拉伯语语音包。新版 Gboard 可能没有 Languages 菜单 — 请按下方步骤操作。',
       'ja' => '自動チェックにはアラビア語音声パックが必要です。'
           '新しい Gboard では Languages がない場合があります — 下の手順を参照。',
+      'ur' => 'خودکار جانچ کے لیے عربی وائس پیک درکار ہے (سسٹم کی زبان بدلنا نہیں)۔ '
+          'نئے Gboard ورژنز میں اکثر Languages نظر نہیں آتا — نیچے دیے گئے مراحل دیکھیں۔',
       _ => 'Auto check needs Arabic voice input. See steps below.',
     };
   }
@@ -1574,6 +1727,20 @@ class AppLocalizations {
           '→ Google 音声入力 → オフライン音声認識 → アラビア語\n\n'
           'または 設定 → Google → 音声 → オフライン音声認識\n\n'
           '戻って「再確認」をタップ。',
+      'ur' => 'Pixel اور Samsung (سسٹم کی زبان بدلے بغیر):\n\n'
+          'A) Google وائس ٹائپنگ\n'
+          'Settings → System → Languages & input\n'
+          '→ On-screen keyboard → Google voice typing\n'
+          '→ Offline speech recognition → All\n'
+          '→ قرآن کے لیے Arabic (Saudi Arabia) بہتر ہے\n\n'
+          'B) Google ترتیبات\n'
+          'Settings → Google → Search, Assistant & Voice → Voice\n'
+          '→ Offline speech recognition → Arabic\n\n'
+          'C) Samsung\n'
+          'Settings → General management → Keyboard list and default\n'
+          '→ Google voice typing → Offline speech recognition\n\n'
+          'D) Google، Gboard اور Speech Services by Google اپ ڈیٹ کریں\n\n'
+          'پھر یہاں واپس آ کر دوبارہ جانچیں پر ٹیپ کریں۔',
       _ => 'Settings → Languages & input → Google voice typing\n'
           '→ Offline speech recognition → Arabic',
     };
@@ -1585,6 +1752,7 @@ class AppLocalizations {
       'en' => 'Open voice settings',
       'zh' => '打开语音设置',
       'ja' => '音声設定を開く',
+      'ur' => 'وائس ترتیبات کھولیں',
       _ => 'Open voice settings',
     };
   }
@@ -1595,6 +1763,7 @@ class AppLocalizations {
       'en' => 'Check again',
       'zh' => '重新检测',
       'ja' => '再確認',
+      'ur' => 'دوبارہ جانچیں',
       _ => 'Check again',
     };
   }
@@ -1605,6 +1774,7 @@ class AppLocalizations {
       'en' => 'Arabic voice ready ($locale) — you can check recitation',
       'zh' => '阿拉伯语语音已就绪（$locale）— 可以核对诵读',
       'ja' => 'アラビア語音声の準備完了（$locale）',
+      'ur' => 'عربی آواز تیار ہے ($locale) — آپ تلاوت جانچ سکتے ہیں',
       _ => 'Arabic voice ready ($locale)',
     };
   }
@@ -1615,6 +1785,7 @@ class AppLocalizations {
       'en' => 'Detected: $locale — tap Check recitation',
       'zh' => '已检测到：$locale — 请点核对诵读',
       'ja' => '検出：$locale — 読みチェックをタップ',
+      'ur' => 'شناخت ہوئی: $locale — تلاوت جانچیں پر ٹیپ کریں',
       _ => 'Detected: $locale',
     };
   }
@@ -1627,6 +1798,7 @@ class AppLocalizations {
         'Not detected yet — add Arabic (Saudi Arabia) in Google voice typing, then Check again',
       'zh' => '未检测到 — 请在 Google 语音输入中添加阿拉伯语后重新检测',
       'ja' => '未検出 — Google 音声入力でアラビア語を追加して再確認',
+      'ur' => 'ابھی شناخت نہیں ہوئی — Google وائس ٹائپنگ میں Arabic (Saudi Arabia) شامل کریں، پھر دوبارہ جانچیں',
       _ => 'Arabic voice not detected yet',
     };
   }
@@ -1637,6 +1809,7 @@ class AppLocalizations {
       'en' => 'Arabic voice not ready',
       'zh' => '阿拉伯语语音未就绪',
       'ja' => 'アラビア語音声が未設定',
+      'ur' => 'عربی آواز تیار نہیں',
       _ => 'Arabic voice not ready',
     };
   }
@@ -1651,6 +1824,9 @@ class AppLocalizations {
           'then use Check recitation — or mark manually.',
       'zh' => '设备尚未注册阿拉伯语语音识别。请先添加阿拉伯语并重新检测，或手动标记。',
       'ja' => '端末がアラビア語音声認識を検出していません。設定後に再確認するか、手動で判定してください。',
+      'ur' => 'اس ڈیوائس نے آواز کی شناخت کے لیے عربی رجسٹر نہیں کی۔ '
+          'Google وائس ٹائپنگ میں Arabic (Saudi Arabia) شامل کریں، دوبارہ جانچیں پر ٹیپ کریں، '
+          'پھر تلاوت جانچیں استعمال کریں — یا خود نشان زد کریں۔',
       _ => 'Add Arabic voice input first, or mark manually.',
     };
   }
@@ -1661,6 +1837,7 @@ class AppLocalizations {
       'en' => 'See steps',
       'zh' => '查看步骤',
       'ja' => '手順を見る',
+      'ur' => 'مراحل دیکھیں',
       _ => 'See steps',
     };
   }
@@ -1671,6 +1848,7 @@ class AppLocalizations {
       'en' => 'Tajweed: no specific notes',
       'zh' => '塔吉维德：无特别说明',
       'ja' => 'タジウィード：特記事項なし',
+      'ur' => 'تجوید: کوئی خاص نوٹ نہیں',
       _ => 'Tajweed: no specific notes',
     };
   }
@@ -1681,6 +1859,7 @@ class AppLocalizations {
       'en' => '$count tajweed notes — tap for details',
       'zh' => '$count 条塔吉维德说明 — 点击查看',
       'ja' => 'タジウィードの注意 $count 件 — タップで詳細',
+      'ur' => 'تجوید کے $count نوٹ — تفصیل کے لیے ٹیپ کریں',
       _ => '$count tajweed notes — tap for details',
     };
   }
@@ -1691,6 +1870,7 @@ class AppLocalizations {
       'en' => 'Per word',
       'zh' => '逐词',
       'ja' => '単語ごと',
+      'ur' => 'ہر لفظ',
       _ => 'Per word',
     };
   }
@@ -1701,6 +1881,7 @@ class AppLocalizations {
       'en' => 'Lam shamsiyah',
       'zh' => '太阳 Lam',
       'ja' => '太陽のラーム',
+      'ur' => 'لام شمسیہ',
       _ => 'Lam shamsiyah',
     };
   }
@@ -1711,6 +1892,7 @@ class AppLocalizations {
       'en' => 'Ghunnah',
       'zh' => '鼻音',
       'ja' => 'グンナ',
+      'ur' => 'غنہ',
       _ => 'Ghunnah',
     };
   }
@@ -1721,6 +1903,7 @@ class AppLocalizations {
       'en' => 'Major',
       'zh' => '主要',
       'ja' => '重要',
+      'ur' => 'اہم',
       _ => 'Major',
     };
   }
@@ -1731,6 +1914,7 @@ class AppLocalizations {
       'en' => 'Minor',
       'zh' => '次要',
       'ja' => '軽微',
+      'ur' => 'معمولی',
       _ => 'Minor',
     };
   }
@@ -1741,6 +1925,7 @@ class AppLocalizations {
       'en' => 'Expected',
       'zh' => '期望',
       'ja' => '期待',
+      'ur' => 'متوقع',
       _ => 'Expected',
     };
   }
@@ -1751,6 +1936,7 @@ class AppLocalizations {
       'en' => 'Heard',
       'zh' => '听到',
       'ja' => '認識',
+      'ur' => 'سنا گیا',
       _ => 'Heard',
     };
   }
@@ -1763,6 +1949,7 @@ class AppLocalizations {
         'Recitation may be too fast. Madd lazim requires 6 counts — longer than other madd.',
       'zh' => '诵读可能过快。必要长音需 6 拍。',
       'ja' => '読みが速すぎる可能性があります。ラズムは6拍必要です。',
+      'ur' => 'تلاوت شاید بہت تیز ہے۔ مدِ لازم میں 6 حرکات درکار ہیں — دوسری مدوں سے لمبا۔',
       _ => 'Recitation may be too fast for madd lazim.',
     };
   }
@@ -1773,6 +1960,7 @@ class AppLocalizations {
       'en' => 'QUL preview',
       'zh' => 'QUL 预览',
       'ja' => 'QULプレビュー',
+      'ur' => 'QUL پیش نظارہ',
       _ => 'QUL preview',
     };
   }
@@ -1783,6 +1971,7 @@ class AppLocalizations {
       'en' => 'About this surah',
       'zh' => '关于此章',
       'ja' => 'このスーラについて',
+      'ur' => 'اس سورہ کے بارے میں',
       _ => 'About this surah',
     };
   }
@@ -1793,6 +1982,7 @@ class AppLocalizations {
       'en' => 'English',
       'zh' => '英语',
       'ja' => '英語',
+      'ur' => 'انگریزی',
       _ => 'English',
     };
   }
@@ -1803,6 +1993,7 @@ class AppLocalizations {
       'en' => 'Urdu',
       'zh' => '乌尔都语',
       'ja' => 'ウルドゥー語',
+      'ur' => 'اردو',
       _ => 'Urdu',
     };
   }
@@ -1813,6 +2004,7 @@ class AppLocalizations {
       'en' => 'Indonesian',
       'zh' => '印尼语',
       'ja' => 'インドネシア語',
+      'ur' => 'انڈونیشیائی',
       _ => 'Indonesian',
     };
   }
@@ -1823,6 +2015,7 @@ class AppLocalizations {
       'en' => 'Could not load QUL surah info.',
       'zh' => '无法加载 QUL 章节信息。',
       'ja' => 'QULのスーラ情報を読み込めませんでした。',
+      'ur' => 'QUL سے سورہ کی معلومات لوڈ نہیں ہو سکیں۔',
       _ => 'Could not load QUL surah info.',
     };
   }
@@ -1833,6 +2026,7 @@ class AppLocalizations {
       'en' => 'Surah info not available for this surah.',
       'zh' => '此章信息不可用。',
       'ja' => 'このスーラの情報はありません。',
+      'ur' => 'اس سورہ کی معلومات دستیاب نہیں۔',
       _ => 'Surah info not available.',
     };
   }
@@ -1843,6 +2037,7 @@ class AppLocalizations {
       'en' => 'Meccan',
       'zh' => '麦加章',
       'ja' => 'マッカ',
+      'ur' => 'مکی',
       _ => 'Meccan',
     };
   }
@@ -1853,6 +2048,7 @@ class AppLocalizations {
       'en' => 'Medinan',
       'zh' => '麦地那章',
       'ja' => 'マディーナ',
+      'ur' => 'مدنی',
       _ => 'Medinan',
     };
   }
@@ -1863,6 +2059,7 @@ class AppLocalizations {
       'en' => '$count verses',
       'zh' => '$count 节',
       'ja' => '$count 節',
+      'ur' => '$count آیات',
       _ => '$count verses',
     };
   }
@@ -1873,6 +2070,7 @@ class AppLocalizations {
       'en' => 'Recitation summary',
       'zh' => '诵读总结',
       'ja' => 'セットラン要約',
+      'ur' => 'تلاوت کا خلاصہ',
       _ => 'Recitation summary',
     };
   }
@@ -1883,6 +2081,7 @@ class AppLocalizations {
       'en' => 'Ready to submit',
       'zh' => '可以提交',
       'ja' => '提出可能',
+      'ur' => 'سنانے کے لیے تیار',
       _ => 'Ready to submit',
     };
   }
@@ -1893,6 +2092,7 @@ class AppLocalizations {
       'en' => 'Needs improvement',
       'zh' => '需要改进',
       'ja' => '要改善',
+      'ur' => 'بہتری درکار ہے',
       _ => 'Needs improvement',
     };
   }
@@ -1903,6 +2103,7 @@ class AppLocalizations {
       'en' => 'Ayahs done',
       'zh' => '已完成经文',
       'ja' => '完了した節',
+      'ur' => 'مکمل آیات',
       _ => 'Ayahs done',
     };
   }
@@ -1913,6 +2114,7 @@ class AppLocalizations {
       'en' => 'Text',
       'zh' => '文本',
       'ja' => 'テキスト',
+      'ur' => 'متن',
       _ => 'Text',
     };
   }
@@ -1923,6 +2125,7 @@ class AppLocalizations {
       'en' => 'Tajweed',
       'zh' => '塔吉维德',
       'ja' => 'タジウィード',
+      'ur' => 'تجوید',
       _ => 'Tajweed',
     };
   }
@@ -1933,6 +2136,7 @@ class AppLocalizations {
       'en' => 'Main tajweed notes',
       'zh' => '主要塔吉维德说明',
       'ja' => '主なタジウィードの注意',
+      'ur' => 'تجوید کے اہم نوٹ',
       _ => 'Main tajweed notes',
     };
   }
@@ -1943,6 +2147,7 @@ class AppLocalizations {
       'en' => 'Ayahs to retry',
       'zh' => '需重试的经文',
       'ja' => 'やり直す節',
+      'ur' => 'دوبارہ پڑھنے والی آیات',
       _ => 'Ayahs to retry',
     };
   }
@@ -1953,6 +2158,7 @@ class AppLocalizations {
       'en' => '$count ayah(s) not correct — use Try again',
       'zh' => '$count 节尚未正确 — 请重试',
       'ja' => '未達成の節 $count — もう一度お試しください',
+      'ur' => '$count آیات درست نہیں — دوبارہ کوشش کریں استعمال کریں',
       _ => '$count ayah(s) not correct',
     };
   }
@@ -1965,6 +2171,7 @@ class AppLocalizations {
         'Some ayahs are correct but tajweed notes remain. You may mark done or retry weaker ayahs.',
       'zh' => '部分经文已正确但仍有塔吉维德说明。可提交或重试薄弱经文。',
       'ja' => '正解の節もありますがタジウィードの注意があります。提出するか弱い節をやり直せます。',
+      'ur' => 'کچھ آیات درست ہیں لیکن تجوید کے نوٹ باقی ہیں۔ آپ مکمل نشان زد کر سکتے ہیں یا کمزور آیات دوبارہ پڑھ سکتے ہیں۔',
       _ => 'You may mark done or retry weaker ayahs.',
     };
   }
@@ -1975,6 +2182,7 @@ class AppLocalizations {
       'en' => 'Try again',
       'zh' => '再试',
       'ja' => 'もう一度',
+      'ur' => 'دوبارہ کوشش کریں',
       _ => 'Try again',
     };
   }
@@ -1985,6 +2193,7 @@ class AppLocalizations {
       'en' => 'View summary',
       'zh' => '查看总结',
       'ja' => '要約を見る',
+      'ur' => 'خلاصہ دیکھیں',
       _ => 'View summary',
     };
   }
@@ -2004,6 +2213,8 @@ class AppLocalizations {
           '${noteCount > 0 ? '有 $noteCount 条塔吉维德说明可供复习。' : '无特别塔吉维德说明。'}',
       'ja' => '$total 節中 $done 節を完了しました。'
           '${noteCount > 0 ? 'タジウィードの注意が $noteCount 件あります。' : '特記事項はありません。'}',
+      'ur' => 'آپ نے $total میں سے $done آیات مکمل کیں۔ '
+          '${noteCount > 0 ? 'تجوید کے $noteCount نوٹ دیکھنے باقی ہیں۔' : 'تجوید کا کوئی خاص نوٹ نہیں۔'}',
       _ => 'Completed $done of $total ayahs.',
     };
   }
@@ -2014,6 +2225,7 @@ class AppLocalizations {
       'en' => 'Ayah $ayahNo',
       'zh' => '第 $ayahNo 节',
       'ja' => '第 $ayahNo 節',
+      'ur' => 'آیت $ayahNo',
       _ => 'Ayah $ayahNo',
     };
   }
@@ -2024,6 +2236,7 @@ class AppLocalizations {
       'en' => 'Tajweed score:',
       'zh' => '塔吉维德得分：',
       'ja' => 'タジウィードスコア：',
+      'ur' => 'تجوید اسکور:',
       _ => 'Tajweed score:',
     };
   }
@@ -2036,6 +2249,7 @@ class AppLocalizations {
         'Not Arabic — install Arabic speech recognition or use manual buttons',
       'zh' => '非阿拉伯语识别 — 请安装阿拉伯语或手动标记',
       'ja' => 'アラビア語ではありません — 手動で判定してください',
+      'ur' => 'عربی نہیں — عربی آواز کی شناخت انسٹال کریں یا دستی بٹن استعمال کریں',
       _ => 'Not recognized as Arabic',
     };
   }
@@ -2046,6 +2260,7 @@ class AppLocalizations {
       'en' => 'Recording is empty — try again closer to the mic',
       'zh' => '录音为空 — 请靠近麦克风重试',
       'ja' => '録音が空です — マイクに近づけて再試行してください',
+      'ur' => 'ریکارڈنگ خالی ہے — مائیک کے قریب ہو کر دوبارہ کوشش کریں',
       _ => 'Recording is empty — try again',
     };
   }
@@ -2056,6 +2271,7 @@ class AppLocalizations {
       'en' => 'Could not play recording — try recording again',
       'zh' => '无法播放录音 — 请重新录制',
       'ja' => '再生できません — 再録音してください',
+      'ur' => 'ریکارڈنگ نہیں چل سکی — دوبارہ ریکارڈ کریں',
       _ => 'Playback failed',
     };
   }
@@ -2068,6 +2284,7 @@ class AppLocalizations {
         'Old recording cannot play — tap mic, record again, then Play recording',
       'zh' => '旧录音无法播放 — 请重新录制后再播放',
       'ja' => '古い録音は再生できません — 再録音してください',
+      'ur' => 'پرانی ریکارڈنگ نہیں چل سکتی — مائیک پر ٹیپ کریں، دوبارہ ریکارڈ کریں، پھر ریکارڈنگ چلائیں',
       _ => 'Please record again, then play',
     };
   }
@@ -2078,6 +2295,7 @@ class AppLocalizations {
       'en' => 'Correct',
       'zh' => '读对了',
       'ja' => '正しい',
+      'ur' => 'درست',
       _ => 'Correct',
     };
   }
@@ -2088,6 +2306,7 @@ class AppLocalizations {
       'en' => 'Try again',
       'zh' => '需要重读',
       'ja' => 'やり直す',
+      'ur' => 'دوبارہ کوشش کریں',
       _ => 'Try again',
     };
   }
@@ -2098,6 +2317,7 @@ class AppLocalizations {
       'en' => 'Retry ayah',
       'zh' => '重读本节',
       'ja' => '再読',
+      'ur' => 'آیت دوبارہ پڑھیں',
       _ => 'Retry ayah',
     };
   }
@@ -2108,6 +2328,7 @@ class AppLocalizations {
       'en' => 'Record recitation',
       'zh' => '录音诵读',
       'ja' => '録音する',
+      'ur' => 'تلاوت ریکارڈ کریں',
       _ => 'Record recitation',
     };
   }
@@ -2118,6 +2339,7 @@ class AppLocalizations {
       'en' => 'Stop recording',
       'zh' => '停止录音',
       'ja' => '録音停止',
+      'ur' => 'ریکارڈنگ روکیں',
       _ => 'Stop recording',
     };
   }
@@ -2128,6 +2350,7 @@ class AppLocalizations {
       'en' => 'Play recording',
       'zh' => '播放录音',
       'ja' => '録音を再生',
+      'ur' => 'ریکارڈنگ چلائیں',
       _ => 'Play recording',
     };
   }
@@ -2138,6 +2361,7 @@ class AppLocalizations {
       'en' => 'Stop playback',
       'zh' => '停止播放',
       'ja' => '再生停止',
+      'ur' => 'پلے بیک روکیں',
       _ => 'Stop playback',
     };
   }
@@ -2148,6 +2372,7 @@ class AppLocalizations {
       'en' => 'Recording saved',
       'zh' => '录音已保存',
       'ja' => '録音を保存しました',
+      'ur' => 'ریکارڈنگ محفوظ ہو گئی',
       _ => 'Recording saved',
     };
   }
@@ -2158,6 +2383,7 @@ class AppLocalizations {
       'en' => 'Microphone permission denied — enable it in device settings',
       'zh' => '麦克风权限被拒绝 — 请在设备设置中开启',
       'ja' => 'マイクの許可がありません — 設定で有効にしてください',
+      'ur' => 'مائیکروفون کی اجازت نہیں ملی — ڈیوائس کی ترتیبات میں اسے فعال کریں',
       _ => 'Microphone permission denied',
     };
   }
@@ -2169,6 +2395,7 @@ class AppLocalizations {
         'Revealed: $done / $total — complete all ayahs to finish setoran.',
       'zh' => '已显示：$done / $total — 完成所有节后标记复习。',
       'ja' => '表示済み：$done / $total — 全節で完了。',
+      'ur' => 'ظاہر شدہ: $done / $total — سبق سنانا مکمل کرنے کے لیے تمام آیات مکمل کریں۔',
       _ => 'Revealed: $done / $total ayahs.',
     };
   }
@@ -2179,6 +2406,7 @@ class AppLocalizations {
       'en' => 'Ayahs memorized',
       'zh' => '已背经文',
       'ja' => '暗誦した節',
+      'ur' => 'حفظ شدہ آیات',
       _ => 'Ayahs memorized',
     };
   }
@@ -2189,6 +2417,7 @@ class AppLocalizations {
       'en' => 'Mark memorized',
       'zh' => '标记已背',
       'ja' => '暗誦済みにする',
+      'ur' => 'حفظ شدہ نشان زد کریں',
       _ => 'Mark memorized',
     };
   }
@@ -2205,6 +2434,7 @@ class AppLocalizations {
       'en' => 'Q. $ref',
       'zh' => '第 $ref 节',
       'ja' => 'クルアーン $ref',
+      'ur' => 'قرآن $ref',
       _ => 'Q. $ref',
     };
   }
@@ -2215,6 +2445,7 @@ class AppLocalizations {
       'en' => 'No Names of Allah entries yet.',
       'zh' => '尚无真主美名条目。',
       'ja' => 'アッラーの美名の項目がありません。',
+      'ur' => 'ابھی اسماء الحسنیٰ کا کوئی اندراج نہیں۔',
       _ => 'No Names of Allah entries yet.',
     };
   }
@@ -2225,84 +2456,98 @@ class AppLocalizations {
           'id' => 'Nabi Adam',
           'zh' => '先知阿丹',
           'ja' => 'アダム',
+          'ur' => 'حضرت آدمؑ',
           _ => 'Prophet Adam',
         },
       'nuh' => switch (language) {
           'id' => 'Nabi Nuh',
           'zh' => '先知努哈',
           'ja' => 'ヌーフ',
+          'ur' => 'حضرت نوحؑ',
           _ => 'Prophet Nuh',
         },
       'hud' => switch (language) {
           'id' => 'Nabi Hud',
           'zh' => '先知呼德',
           'ja' => 'フード',
+          'ur' => 'حضرت ہودؑ',
           _ => 'Prophet Hud',
         },
       'ibrahim' => switch (language) {
           'id' => 'Nabi Ibrahim',
           'zh' => '先知易卜拉欣',
           'ja' => 'イブラーヒーム',
+          'ur' => 'حضرت ابراہیمؑ',
           _ => 'Prophet Ibrahim',
         },
       'lut' => switch (language) {
           'id' => 'Nabi Lut',
           'zh' => '先知鲁特',
           'ja' => 'ルート',
+          'ur' => 'حضرت لوطؑ',
           _ => 'Prophet Lut',
         },
       'yusuf' => switch (language) {
           'id' => 'Nabi Yusuf',
           'zh' => '先知优素福',
           'ja' => 'ユースフ',
+          'ur' => 'حضرت یوسفؑ',
           _ => 'Prophet Yusuf',
         },
       'ayyub' => switch (language) {
           'id' => 'Nabi Ayyub',
           'zh' => '先知艾优卜',
           'ja' => 'アイユーブ',
+          'ur' => 'حضرت ایوبؑ',
           _ => 'Prophet Ayyub',
         },
       'syuaib' => switch (language) {
           'id' => 'Nabi Syu\'aib',
           'zh' => '先知舒阿卜',
           'ja' => 'シュアイブ',
+          'ur' => 'حضرت شعیبؑ',
           _ => 'Prophet Shu\'ayb',
         },
       'musa' => switch (language) {
           'id' => 'Nabi Musa',
           'zh' => '先知穆萨',
           'ja' => 'ムーサー',
+          'ur' => 'حضرت موسیٰؑ',
           _ => 'Prophet Musa',
         },
       'sulaiman' => switch (language) {
           'id' => 'Nabi Sulaiman',
           'zh' => '先知苏莱曼',
           'ja' => 'スライマーン',
+          'ur' => 'حضرت سلیمانؑ',
           _ => 'Prophet Sulaiman',
         },
       'yunus' => switch (language) {
           'id' => 'Nabi Yunus',
           'zh' => '先知优努斯',
           'ja' => 'ユーヌス',
+          'ur' => 'حضرت یونسؑ',
           _ => 'Prophet Yunus',
         },
       'zakaria' => switch (language) {
           'id' => 'Nabi Zakaria',
           'zh' => '先知宰凯里雅',
           'ja' => 'ザカリーヤー',
+          'ur' => 'حضرت زکریاؑ',
           _ => 'Prophet Zakariyya',
         },
       'isa' => switch (language) {
           'id' => 'Nabi Isa',
           'zh' => '先知尔萨',
           'ja' => 'イーサー',
+          'ur' => 'حضرت عیسیٰؑ',
           _ => 'Prophet Isa',
         },
       'muhammad' => switch (language) {
           'id' => 'Nabi Muhammad',
           'zh' => '先知穆罕默德',
           'ja' => 'ムハンマド',
+          'ur' => 'حضرت محمد ﷺ',
           _ => 'Prophet Muhammad',
         },
       _ => key,
@@ -2314,6 +2559,7 @@ class AppLocalizations {
       'id' => '$count doa',
       'zh' => '$count 则祈祷',
       'ja' => '祈り $count 件',
+      'ur' => '$count دعائیں',
       _ => '$count prayers',
     };
   }
@@ -2324,6 +2570,7 @@ class AppLocalizations {
       'id' => 'QS $surah:$range',
       'zh' => '第$surah章 $range节',
       'ja' => '第$surah章 $range節',
+      'ur' => 'سورہ $surah:$range',
       _ => 'Surah $surah:$range',
     };
   }
@@ -2334,6 +2581,7 @@ class AppLocalizations {
       'en' => 'Open in Reader',
       'zh' => '在阅读器中打开',
       'ja' => 'リーダーで開く',
+      'ur' => 'ریڈر میں کھولیں',
       _ => 'Open in Reader',
     };
   }
@@ -2344,6 +2592,7 @@ class AppLocalizations {
       'en' => 'Choose ayah',
       'zh' => '选择经文',
       'ja' => '节を選ぶ',
+      'ur' => 'آیت منتخب کریں',
       _ => 'Choose ayah',
     };
   }
@@ -2354,6 +2603,7 @@ class AppLocalizations {
       'en' => 'Could not load the dua catalog.',
       'zh' => '无法加载祈祷目录。',
       'ja' => '祈りの目録を読み込めませんでした。',
+      'ur' => 'دعاؤں کا مجموعہ لوڈ نہیں ہو سکا۔',
       _ => 'Could not load the dua catalog.',
     };
   }
@@ -2364,6 +2614,7 @@ class AppLocalizations {
       'en' => 'No duas in this category yet.',
       'zh' => '此类别暂无祈祷。',
       'ja' => 'このカテゴリにはまだ祈りがありません。',
+      'ur' => 'اس زمرے میں ابھی کوئی دعا نہیں۔',
       _ => 'No duas in this category yet.',
     };
   }
@@ -2374,6 +2625,7 @@ class AppLocalizations {
       'en' => 'Verse text is unavailable.',
       'zh' => '节文不可用。',
       'ja' => '節のテキストを利用できません。',
+      'ur' => 'آیت کا متن دستیاب نہیں۔',
       _ => 'Verse text is unavailable.',
     };
   }
@@ -2385,6 +2637,7 @@ class AppLocalizations {
       'en' => 'Read Juz',
       'zh' => '阅读章节',
       'ja' => 'ジュズを読む',
+      'ur' => 'پارہ پڑھیں',
       _ => 'Read Juz',
     };
   }
@@ -2396,6 +2649,7 @@ class AppLocalizations {
       'en' => 'Read Page',
       'zh' => '阅读页',
       'ja' => 'ページを読む',
+      'ur' => 'صفحہ پڑھیں',
       _ => 'Read Page',
     };
   }
@@ -2407,6 +2661,7 @@ class AppLocalizations {
       'en' => 'Last Read',
       'zh' => '最后阅读',
       'ja' => '最後に読んだ',
+      'ur' => 'آخری بار پڑھا',
       _ => 'Last Read',
     };
   }
@@ -2418,6 +2673,7 @@ class AppLocalizations {
       'en' => 'Continue reading',
       'zh' => '继续阅读',
       'ja' => '読み続ける',
+      'ur' => 'پڑھنا جاری رکھیں',
       _ => 'Continue reading',
     };
   }
@@ -2446,6 +2702,7 @@ class AppLocalizations {
       'id' => 'Halaman $first–$last',
       'zh' => '第 $first–$last 页',
       'ja' => '$first–$last ページ',
+      'ur' => 'صفحات $first–$last',
       _ => 'Pages $first–$last',
     };
   }
@@ -2462,6 +2719,7 @@ class AppLocalizations {
     return switch (language) {
       'zh' => '第$range卷',
       'ja' => '第$rangeジュズ',
+      'ur' => '${_getJuz(language)} $range',
       _ => '${_getJuz(language)} $range',
     };
   }
@@ -2488,6 +2746,7 @@ class AppLocalizations {
         'id' => 'Surah $firstSurahName',
         'zh' => '苏拉 $firstSurahName',
         'ja' => 'スーラ $firstSurahName',
+        'ur' => 'سورہ $firstSurahName',
         _ => 'Surah $firstSurahName',
       };
     }
@@ -2495,6 +2754,7 @@ class AppLocalizations {
       'id' => 'Surah $firstSurahName — Surah $last',
       'zh' => '苏拉 $firstSurahName — $last',
       'ja' => 'スーラ $firstSurahName — $last',
+      'ur' => 'سورہ $firstSurahName — سورہ $last',
       _ => 'Surah $firstSurahName — Surah $last',
     };
   }
@@ -2505,6 +2765,7 @@ class AppLocalizations {
       'en' => 'Tap a verse to play. Long-press for meaning & bookmark.',
       'zh' => '点按播放经文。长按查看释义与书签。',
       'ja' => 'タップで再生。長押しで意味とブックマーク。',
+      'ur' => 'چلانے کے لیے آیت پر ٹیپ کریں۔ معنی اور بُک مارک کے لیے دیر تک دبائیں۔',
       _ => 'Tap a verse to play. Long-press for meaning & bookmark.',
     };
   }
@@ -2515,6 +2776,7 @@ class AppLocalizations {
       'en' => 'Support the app',
       'zh' => '支持应用',
       'ja' => 'アプリを支援',
+      'ur' => 'ایپ کی مدد کریں',
       _ => 'Support the app',
     };
   }
@@ -2525,6 +2787,7 @@ class AppLocalizations {
       'en' => 'Support this app',
       'zh' => '支持这个应用',
       'ja' => 'このアプリを支援',
+      'ur' => 'اس ایپ کی مدد کریں',
       _ => 'Support this app',
     };
   }
@@ -2535,6 +2798,7 @@ class AppLocalizations {
       'en' => 'Through Google Play, for development and upkeep',
       'zh' => '通过 Google Play，用于开发和维护',
       'ja' => 'Google Play 経由。開発と維持のため',
+      'ur' => 'Google Play کے ذریعے، ترقی اور دیکھ بھال کے لیے',
       _ => 'Through Google Play, for development and upkeep',
     };
   }
@@ -2545,6 +2809,7 @@ class AppLocalizations {
       'en' => 'Support Quran Offline',
       'zh' => '支持 Quran Offline',
       'ja' => 'Quran Offline を支援',
+      'ur' => 'Quran Offline کی مدد کریں',
       _ => 'Support Quran Offline',
     };
   }
@@ -2557,6 +2822,7 @@ class AppLocalizations {
         'Free, with no ads and no account. Your support goes to new features and keeping the app running.',
       'zh' => '免费、无广告、无需账户。你的支持用于功能开发和日常维护。',
       'ja' => '無料、広告なし、アカウント不要。支援は機能の開発とアプリの維持に使われます。',
+      'ur' => 'مفت، بغیر اشتہارات اور بغیر اکاؤنٹ۔ آپ کی مدد نئی خصوصیات اور ایپ کو چلائے رکھنے پر خرچ ہوتی ہے۔',
       _ =>
         'Free, with no ads and no account. Your support goes to new features and keeping the app running.',
     };
@@ -2569,6 +2835,7 @@ class AppLocalizations {
           'en' => 'A cup of coffee',
           'zh' => '一杯咖啡',
           'ja' => '一杯のコーヒー',
+          'ur' => 'ایک کپ کافی',
           _ => 'A cup of coffee',
         },
       'support_50k' => switch (language) {
@@ -2576,6 +2843,7 @@ class AppLocalizations {
           'en' => 'Full support',
           'zh' => '全力支持',
           'ja' => 'フルサポート',
+          'ur' => 'مکمل مدد',
           _ => 'Full support',
         },
       _ => switch (language) {
@@ -2583,6 +2851,7 @@ class AppLocalizations {
           'en' => 'Lunch',
           'zh' => '一顿午餐',
           'ja' => 'ランチ',
+          'ur' => 'دوپہر کا کھانا',
           _ => 'Lunch',
         },
     };
@@ -2596,6 +2865,7 @@ class AppLocalizations {
         'Want to give more? You can choose a quantity on the Google Play screen.',
       'zh' => '想多支持一些？你可以在 Google Play 页面选择数量。',
       'ja' => 'もっと支援しますか？数量は Google Play の画面で選べます。',
+      'ur' => 'مزید دینا چاہتے ہیں؟ آپ Google Play کی اسکرین پر مقدار منتخب کر سکتے ہیں۔',
       _ =>
         'Want to give more? You can choose a quantity on the Google Play screen.',
     };
@@ -2607,6 +2877,7 @@ class AppLocalizations {
       'en' => 'Continue to Google Play',
       'zh' => '继续前往 Google Play',
       'ja' => 'Google Play に進む',
+      'ur' => 'Google Play پر جاری رکھیں',
       _ => 'Continue to Google Play',
     };
   }
@@ -2619,6 +2890,7 @@ class AppLocalizations {
         'Payment through Google Play. This does not unlock anything — every feature stays free for everyone.',
       'zh' => '通过 Google Play 付款。不会解锁任何功能——所有功能对所有人保持免费。',
       'ja' => '支払いは Google Play 経由です。機能は解放されません。すべての機能は、すべての人に無料のままです。',
+      'ur' => 'ادائیگی Google Play کے ذریعے۔ اس سے کچھ بھی اَن لاک نہیں ہوتا — ہر خصوصیت سب کے لیے مفت رہتی ہے۔',
       _ =>
         'Payment through Google Play. This does not unlock anything — every feature stays free for everyone.',
     };
@@ -2630,6 +2902,7 @@ class AppLocalizations {
       'en' => 'Payment is processing',
       'zh' => '付款处理中',
       'ja' => '支払いを処理しています',
+      'ur' => 'ادائیگی پر کارروائی ہو رہی ہے',
       _ => 'Payment is processing',
     };
   }
@@ -2640,6 +2913,7 @@ class AppLocalizations {
       'en' => 'Not available on this device yet',
       'zh' => '此设备上暂不可用',
       'ja' => 'この端末ではまだ利用できません',
+      'ur' => 'اس ڈیوائس پر ابھی دستیاب نہیں',
       _ => 'Not available on this device yet',
     };
   }
@@ -2650,12 +2924,14 @@ class AppLocalizations {
       'en' => 'Payment did not finish',
       'zh' => '付款未完成',
       'ja' => '支払いが完了しませんでした',
+      'ur' => 'ادائیگی مکمل نہیں ہوئی',
       _ => 'Payment did not finish',
     };
   }
 
   static String supportThanksTitle(String language) {
     return switch (language) {
+      'ur' => 'جزاک اللہ خیراً',
       _ => 'Jazakallahu khairan',
     };
   }
@@ -2668,6 +2944,7 @@ class AppLocalizations {
         'Thank you for supporting Quran Offline. May it be a good deed for you.',
       'zh' => '感谢你支持 Quran Offline。愿这成为你的善行。',
       'ja' => 'Quran Offline を支えてくれてありがとう。あなたにとっての善い行いとなりますように。',
+      'ur' => 'Quran Offline کی مدد کرنے کا شکریہ۔ یہ آپ کے لیے نیکی کا باعث بنے۔',
       _ =>
         'Thank you for supporting Quran Offline. May it be a good deed for you.',
     };
@@ -2679,12 +2956,14 @@ class AppLocalizations {
       'en' => 'Close',
       'zh' => '关闭',
       'ja' => '閉じる',
+      'ur' => 'بند کریں',
       _ => 'Close',
     };
   }
 
   static String supportAlhamdulillah(String language) {
     return switch (language) {
+      'ur' => 'الحمدللہ',
       _ => 'Alhamdulillah',
     };
   }
@@ -2697,6 +2976,7 @@ class AppLocalizations {
           'en' => 'Khatam, all 30 juz',
           'zh' => '30卷诵读完成',
           'ja' => '30ジュズを読み終えました',
+          'ur' => 'ختم، تمام 30 پارے',
           _ => 'Khatam, all 30 juz',
         },
       ReadingMilestoneKind.ten || ReadingMilestoneKind.twenty => switch (
@@ -2705,6 +2985,7 @@ class AppLocalizations {
           'en' => '${milestone.completedJuz} juz read',
           'zh' => '已读完${milestone.completedJuz}卷',
           'ja' => '${milestone.completedJuz}ジュズを読み終えました',
+          'ur' => '${milestone.completedJuz} پارے پڑھ لیے',
           _ => '${milestone.completedJuz} juz read',
         },
       ReadingMilestoneKind.juz => switch (language) {
@@ -2712,6 +2993,7 @@ class AppLocalizations {
           'en' => 'Juz ${milestone.juzNumber} finished',
           'zh' => '第${milestone.juzNumber}卷已读完',
           'ja' => '第${milestone.juzNumber}ジュズを読み終えました',
+          'ur' => 'پارہ ${milestone.juzNumber} مکمل',
           _ => 'Juz ${milestone.juzNumber} finished',
         },
     };
@@ -2723,6 +3005,7 @@ class AppLocalizations {
       'en' => '$completed of 30 juz · this khatam cycle',
       'zh' => '本轮诵读 $completed/30 卷',
       'ja' => 'このキータム周期 · 30ジュズ中$completed',
+      'ur' => '30 میں سے $completed پارے · یہ ختم کا دور',
       _ => '$completed of 30 juz · this khatam cycle',
     };
   }
@@ -2735,6 +3018,7 @@ class AppLocalizations {
         'If Quran Offline has kept you company, you can help support its development.',
       'zh' => '如果 Quran Offline 陪伴了你的诵读，你可以一起支持它的开发。',
       'ja' => 'Quran Offline が読みの伴になっているなら、開発を支えることができます。',
+      'ur' => 'اگر Quran Offline آپ کا ساتھی رہا ہے، تو آپ اس کی ترقی میں مدد کر سکتے ہیں۔',
       _ =>
         'If Quran Offline has kept you company, you can help support its development.',
     };
@@ -2746,6 +3030,7 @@ class AppLocalizations {
       'en' => 'Support',
       'zh' => '支持',
       'ja' => '支援する',
+      'ur' => 'مدد کریں',
       _ => 'Support',
     };
   }
@@ -2756,6 +3041,7 @@ class AppLocalizations {
       'en' => 'Download audio for offline playback.',
       'zh' => '下载音频以离线播放。',
       'ja' => 'オフライン再生用に音声をダウンロード。',
+      'ur' => 'آف لائن سننے کے لیے آڈیو ڈاؤن لوڈ کریں۔',
       _ => 'Download audio for offline playback.',
     };
   }
@@ -2767,6 +3053,7 @@ class AppLocalizations {
       'en' => plural ? 'Download surahs' : 'Download surah',
       'zh' => plural ? '下载章节' : '下载章节',
       'ja' => plural ? '章をDL' : '章をDL',
+      'ur' => plural ? 'سورتیں ڈاؤن لوڈ کریں' : 'سورہ ڈاؤن لوڈ کریں',
       _ => plural ? 'Download surahs' : 'Download surah',
     };
   }
@@ -2805,6 +3092,7 @@ class AppLocalizations {
       'en' => 'Home',
       'zh' => '首页',
       'ja' => 'ホーム',
+      'ur' => 'سرورق',
       _ => 'Home',
     };
   }
@@ -2815,6 +3103,7 @@ class AppLocalizations {
       'en' => 'Read',
       'zh' => '阅读',
       'ja' => '読む',
+      'ur' => 'پڑھیں',
       _ => 'Read',
     };
   }
@@ -2825,6 +3114,7 @@ class AppLocalizations {
       'en' => 'Memorize',
       'zh' => '背诵',
       'ja' => '暗誦',
+      'ur' => 'حفظ',
       _ => 'Memorize',
     };
   }
@@ -2839,6 +3129,7 @@ class AppLocalizations {
       'en' => 'Search',
       'zh' => '搜索',
       'ja' => '検索',
+      'ur' => 'تلاش',
       _ => 'Search',
     };
   }
@@ -2849,6 +3140,7 @@ class AppLocalizations {
       'en' => 'Bookmarks',
       'zh' => '书签',
       'ja' => 'ブックマーク',
+      'ur' => 'بُک مارکس',
       _ => 'Bookmarks',
     };
   }
@@ -2859,20 +3151,30 @@ class AppLocalizations {
       'en' => 'Settings',
       'zh' => '设置',
       'ja' => '設定',
+      'ur' => 'ترتیبات',
       _ => 'Settings',
     };
   }
 
   static String _getSurah(String language) {
-    return 'Surah';
+    return switch (language) {
+      'ur' => 'سورہ',
+      _ => 'Surah',
+    };
   }
 
   static String _getJuz(String language) {
-    return 'Juz';
+    return switch (language) {
+      'ur' => 'پارہ',
+      _ => 'Juz',
+    };
   }
 
   static String _getMushaf(String language) {
-    return 'Mushaf';
+    return switch (language) {
+      'ur' => 'مصحف',
+      _ => 'Mushaf',
+    };
   }
 
   static String _getPage(String language) {
@@ -2881,6 +3183,7 @@ class AppLocalizations {
       'en' => 'Page',
       'zh' => '页',
       'ja' => 'ページ',
+      'ur' => 'صفحہ',
       _ => 'Page',
     };
   }
@@ -2891,6 +3194,7 @@ class AppLocalizations {
       'en' => 'Preferences & display',
       'zh' => '偏好和显示',
       'ja' => '設定と表示',
+      'ur' => 'ترجیحات اور ڈسپلے',
       _ => 'Preferences & display',
     };
   }
@@ -2901,6 +3205,7 @@ class AppLocalizations {
       'en' => 'Version, support & legal',
       'zh' => '版本、支持与条款',
       'ja' => 'バージョン・サポート・法的情報',
+      'ur' => 'ورژن، مدد اور قانونی معلومات',
       _ => 'Version, support & legal',
     };
   }
@@ -2913,6 +3218,7 @@ class AppLocalizations {
       'en' => 'Surah, juz, or mushaf — choose how you read',
       'zh' => 'Surah、Juz 或 Mushaf — 选择您的阅读方式',
       'ja' => 'Surah、Juz、Mushaf — 読み方を選びましょう',
+      'ur' => 'سورہ، پارہ یا مصحف — منتخب کریں کہ آپ کیسے پڑھیں',
       _ => 'Surah, juz, or mushaf — choose how you read',
     };
   }
@@ -2923,6 +3229,7 @@ class AppLocalizations {
       'en' => 'Al-Qur\'an',
       'zh' => '古兰经',
       'ja' => 'アル・クルアーン',
+      'ur' => 'القرآن',
       _ => 'Al-Qur\'an',
     };
   }
@@ -2933,6 +3240,7 @@ class AppLocalizations {
       'en' => 'Your activity',
       'zh' => '您的活动',
       'ja' => 'あなたの活動',
+      'ur' => 'آپ کی سرگرمی',
       _ => 'Your activity',
     };
   }
@@ -2943,6 +3251,7 @@ class AppLocalizations {
       'en' => 'View all in Library',
       'zh' => '在收藏中查看全部',
       'ja' => 'ライブラリですべて表示',
+      'ur' => 'مجموعے میں سب دیکھیں',
       _ => 'View all in Library',
     };
   }
@@ -2953,6 +3262,7 @@ class AppLocalizations {
       'en' => 'No bookmarks, notes, or highlights yet.',
       'zh' => '尚无书签、笔记或高亮。',
       'ja' => 'ブックマーク、メモ、ハイライトはまだありません。',
+      'ur' => 'ابھی کوئی بُک مارک، نوٹ یا ہائی لائٹ نہیں۔',
       _ => 'No bookmarks, notes, or highlights yet.',
     };
   }
@@ -2963,6 +3273,7 @@ class AppLocalizations {
       'en' => 'Juz Amma memorization will appear here.',
       'zh' => '朱兹阿迈背诵计划将在此显示。',
       'ja' => 'ジュズ・アンマーの暗誦プログラムはここに表示されます。',
+      'ur' => 'پارہ عمّ کا حفظ یہاں دکھائی دے گا۔',
       _ => 'Juz Amma memorization will appear here.',
     };
   }
@@ -2975,6 +3286,7 @@ class AppLocalizations {
       'en' => 'Assalamu\'alaikum',
       'zh' => 'Assalamu\'alaikum',
       'ja' => 'Assalamu\'alaikum',
+      'ur' => 'Assalamu\'alaikum',
       _ => 'Assalamu\'alaikum',
     };
   }
@@ -3035,6 +3347,7 @@ class AppLocalizations {
           (text: '今日は一節で足りる。', period: null),
           (text: '穏やかな心はクルアーンのそばに。', period: null),
         ],
+      'ur' => const [(text: 'قرآن آپ کے ہاتھوں میں، سکون آپ کے دل میں۔', period: null), (text: 'اس کے کلام کے ساتھ ایک پُرسکون صبح۔', period: 'morning'), (text: 'تھوڑی سی تلاوت، کشادہ دل۔', period: null), (text: 'اسے یاد کرنے کے لیے ایک نرم شام۔', period: 'evening'), (text: 'آج ایک آیت بھی کافی ہو سکتی ہے۔', period: null), (text: 'پُرسکون دل قرآن کے قریب رہتا ہے۔', period: null),],
       _ => const [
           (
             text: 'The Qur\'an in your hands, peace in your heart.',
@@ -3056,6 +3369,7 @@ class AppLocalizations {
       'en' => 'Friday — Al-Kahf reflection awaits',
       'zh' => '周五 — 洞穴章默想等你',
       'ja' => '金曜日 — カーフの黙想が待っています',
+      'ur' => 'جمعہ — الکہف پر غور و فکر آپ کا منتظر ہے',
       _ => 'Friday — Al-Kahf reflection awaits',
     };
   }
@@ -3089,6 +3403,7 @@ class AppLocalizations {
           '土曜日',
           '日曜日',
         ],
+      'ur' => const ['پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ', 'اتوار',],
       _ => const [
           'Monday',
           'Tuesday',
@@ -3149,6 +3464,7 @@ class AppLocalizations {
           'ズー・アル＝カアダ',
           'ズー・アル＝ヒッジャ',
         ],
+      'ur' => const ['محرم', 'صفر', 'ربیع الاول', 'ربیع الثانی', 'جمادی الاول', 'جمادی الثانی', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذوالقعدہ', 'ذوالحجہ',],
       _ => const [
           'Muharram',
           'Safar',
@@ -3204,6 +3520,7 @@ class AppLocalizations {
       'id' => 'Malam $name',
       'zh' => '$name前夜',
       'ja' => '$nameの前夜',
+      'ur' => 'شبِ $name',
       _ => 'Eve of $name',
     };
   }
@@ -3214,6 +3531,7 @@ class AppLocalizations {
       'en' => 'Have you read the Qur\'an this week?',
       'zh' => '本周读过古兰经了吗？',
       'ja' => '今週クルアーンを読みましたか？',
+      'ur' => 'کیا آپ نے اس ہفتے قرآن پڑھا؟',
       _ => 'Have you read the Qur\'an this week?',
     };
   }
@@ -3225,6 +3543,7 @@ class AppLocalizations {
         'Take a moment this afternoon — continue from where you left off.',
       'zh' => '今天下午抽空继续阅读，从上次位置接着读。',
       'ja' => '午後の時間に、前回の続きから読みましょう。',
+      'ur' => 'آج سہ پہر کچھ وقت نکالیں — جہاں چھوڑا تھا وہیں سے جاری رکھیں۔',
       _ => 'Take a moment this afternoon — continue from where you left off.',
     };
   }
@@ -3235,6 +3554,7 @@ class AppLocalizations {
       'en' => 'Alhamdulillah — you\'ve read this week',
       'zh' => 'Alhamdulillah — 本周已阅读',
       'ja' => 'Alhamdulillah — 今週は読みました',
+      'ur' => 'الحمدللہ — آپ نے اس ہفتے پڑھ لیا',
       _ => 'Alhamdulillah — you\'ve read this week',
     };
   }
@@ -3245,6 +3565,7 @@ class AppLocalizations {
       'en' => 'Friday — Al-Kahf reflection awaits on Home.',
       'zh' => '周五 — 首页有洞穴章默想等你。',
       'ja' => '金曜日 — ホームでカーフの黙想が待っています。',
+      'ur' => 'جمعہ — سرورق پر الکہف پر غور و فکر آپ کا منتظر ہے۔',
       _ => 'Friday — Al-Kahf reflection awaits on Home.',
     };
   }
@@ -3255,6 +3576,7 @@ class AppLocalizations {
       'en' => 'Weekly reading reminders',
       'zh' => '每周阅读提醒',
       'ja' => '週間読書リマインダー',
+      'ur' => 'ہفتہ وار تلاوت کی یاد دہانیاں',
       _ => 'Weekly reading reminders',
     };
   }
@@ -3265,6 +3587,7 @@ class AppLocalizations {
       'en' => 'Continue reading',
       'zh' => '继续阅读',
       'ja' => '読み続ける',
+      'ur' => 'پڑھنا جاری رکھیں',
       _ => 'Continue reading',
     };
   }
@@ -3275,6 +3598,7 @@ class AppLocalizations {
       'en' => 'Continue',
       'zh' => '继续阅读',
       'ja' => '続きを読む',
+      'ur' => 'جاری رکھیں',
       _ => 'Continue',
     };
   }
@@ -3285,6 +3609,7 @@ class AppLocalizations {
       'en' => 'Continue',
       'zh' => '继续',
       'ja' => '続ける',
+      'ur' => 'جاری رکھیں',
       _ => 'Continue',
     };
   }
@@ -3295,6 +3620,7 @@ class AppLocalizations {
       'en' => 'Start reading',
       'zh' => '开始阅读',
       'ja' => '読み始める',
+      'ur' => 'پڑھنا شروع کریں',
       _ => 'Start reading',
     };
   }
@@ -3305,6 +3631,7 @@ class AppLocalizations {
       'en' => 'Start',
       'zh' => '开始',
       'ja' => '始める',
+      'ur' => 'شروع کریں',
       _ => 'Start',
     };
   }
@@ -3316,6 +3643,7 @@ class AppLocalizations {
           'en' => 'Surah progress',
           'zh' => '章节进度',
           'ja' => 'スーラの進捗',
+          'ur' => 'سورہ کی پیش رفت',
           _ => 'Surah progress',
         },
       'juz' => switch (language) {
@@ -3323,6 +3651,7 @@ class AppLocalizations {
           'en' => 'Juz progress',
           'zh' => '卷进度',
           'ja' => 'ジュズの進捗',
+          'ur' => 'پارے کی پیش رفت',
           _ => 'Juz progress',
         },
       'page' => switch (language) {
@@ -3330,6 +3659,7 @@ class AppLocalizations {
           'en' => 'Mushaf progress',
           'zh' => '穆沙夫进度',
           'ja' => 'ムシャフの進捗',
+          'ur' => 'مصحف کی پیش رفت',
           _ => 'Mushaf progress',
         },
       _ => switch (language) {
@@ -3337,6 +3667,7 @@ class AppLocalizations {
           'en' => 'Progress',
           'zh' => '进度',
           'ja' => '進捗',
+          'ur' => 'پیش رفت',
           _ => 'Progress',
         },
     };
@@ -3373,7 +3704,7 @@ class AppLocalizations {
         : '${getAyahLabel(language)} $current';
     final of = switch (language) {
       'id' => 'dari',
-      'zh' || 'ja' => '/',
+      'zh' || 'ja' || 'ur' => '/',
       _ => 'of',
     };
     final position = '$unit $of $total';
@@ -3394,6 +3725,7 @@ class AppLocalizations {
       'en' => '$surahName ayah $ayahNo · $indexInJuz of $juzTotal ayahs',
       'zh' => '$surahName 第 $ayahNo 节 · 第 $indexInJuz / $juzTotal 节',
       'ja' => '$surahName $ayahNo 節 · $indexInJuz / $juzTotal 節',
+      'ur' => '$surahName آیت $ayahNo · $juzTotal آیات میں سے $indexInJuz',
       _ => '$surahName ayah $ayahNo · $indexInJuz of $juzTotal ayahs',
     };
   }
@@ -3408,6 +3740,7 @@ class AppLocalizations {
         'id' || 'en' => 'Juz 30 (Juz Amma)',
         'zh' => '第 30 卷（阿玛章）',
         'ja' => '第 30 ジュズ（ジュズ・アンマー）',
+        'ur' => 'پارہ 30 (پارہ عمّ)',
         _ => 'Juz 30 (Juz Amma)',
       };
     }
@@ -3415,6 +3748,7 @@ class AppLocalizations {
       'id' || 'en' => 'Juz $juzNo',
       'zh' => '第 $juzNo 卷',
       'ja' => '第 $juzNo ジュズ',
+      'ur' => 'پارہ $juzNo',
       _ => 'Juz $juzNo',
     };
   }
@@ -3437,6 +3771,7 @@ class AppLocalizations {
         'en' => 'p. $pageInJuz of $juzPages',
         'zh' => '第 $pageInJuz / $juzPages 页',
         'ja' => '$pageInJuz / $juzPages ページ',
+        'ur' => '$juzPages میں سے صفحہ $pageInJuz',
         _ => 'p. $pageInJuz of $juzPages',
       });
     }
@@ -3467,6 +3802,7 @@ class AppLocalizations {
       'en' => 'Alhamdulillah, $unit complete',
       'zh' => 'Alhamdulillah，$unit 已完成',
       'ja' => 'Alhamdulillah、$unit を読了しました',
+      'ur' => 'الحمدللہ، $unit مکمل',
       _ => 'Alhamdulillah, $unit complete',
     };
   }
@@ -3490,6 +3826,7 @@ class AppLocalizations {
       'en' => 'Continue to $target',
       'zh' => '继续到 $target',
       'ja' => '$target に進む',
+      'ur' => '$target پر جاری رکھیں',
       _ => 'Continue to $target',
     };
   }
@@ -3500,6 +3837,7 @@ class AppLocalizations {
       'en' => 'Alhamdulillah, you have completed the Qur\'an',
       'zh' => 'Alhamdulillah，你已完成古兰经',
       'ja' => 'Alhamdulillah、クルアーンを読了しました',
+      'ur' => 'الحمدللہ، آپ نے قرآن مکمل کر لیا',
       _ => 'Alhamdulillah, you have completed the Qur\'an',
     };
   }
@@ -3510,6 +3848,7 @@ class AppLocalizations {
       'en' => 'Start again from Al-Fatihah',
       'zh' => '从 Al-Fatihah 重新开始',
       'ja' => 'Al-Fatihah からやり直す',
+      'ur' => 'الفاتحہ سے دوبارہ شروع کریں',
       _ => 'Start again from Al-Fatihah',
     };
   }
@@ -3520,6 +3859,7 @@ class AppLocalizations {
       'en' => 'Completed',
       'zh' => '已完成',
       'ja' => '読了',
+      'ur' => 'مکمل',
       _ => 'Completed',
     };
   }
@@ -3532,6 +3872,7 @@ class AppLocalizations {
           'en' => '$percent% of this surah',
           'zh' => '本章 $percent%',
           'ja' => 'このスーラ $percent%',
+          'ur' => 'اس سورہ کا $percent%',
           _ => '$percent% of this surah',
         },
       'juz' => switch (language) {
@@ -3539,6 +3880,7 @@ class AppLocalizations {
           'en' => '$percent% of this juz',
           'zh' => '本卷 $percent%',
           'ja' => 'このジュズ $percent%',
+          'ur' => 'اس پارے کا $percent%',
           _ => '$percent% of this juz',
         },
       'page' => switch (language) {
@@ -3546,6 +3888,7 @@ class AppLocalizations {
           'en' => '$percent% of mushaf',
           'zh' => '穆沙夫 $percent%',
           'ja' => 'ムシャフ $percent%',
+          'ur' => 'مصحف کا $percent%',
           _ => '$percent% of mushaf',
         },
       _ => '$percent%',
@@ -3558,6 +3901,7 @@ class AppLocalizations {
       'en' => 'Start reading the Qur\'an',
       'zh' => '开始阅读古兰经',
       'ja' => 'クルアーンを読み始める',
+      'ur' => 'قرآن پڑھنا شروع کریں',
       _ => 'Start reading the Qur\'an',
     };
   }
@@ -3568,6 +3912,7 @@ class AppLocalizations {
       'en' => 'Pick a surah and begin your journey.',
       'zh' => '选择章节，开始您的旅程。',
       'ja' => 'スーラを選んで旅を始めましょう。',
+      'ur' => 'ایک سورہ منتخب کریں اور اپنا سفر شروع کریں۔',
       _ => 'Pick a surah and begin your journey.',
     };
   }
@@ -3578,6 +3923,7 @@ class AppLocalizations {
       'en' => 'FIND IN THE QUR\'AN',
       'zh' => '在古兰经中寻找',
       'ja' => 'クルアーンで探す',
+      'ur' => 'قرآن میں تلاش کریں',
       _ => 'FIND IN THE QUR\'AN',
     };
   }
@@ -3588,6 +3934,7 @@ class AppLocalizations {
       'en' => 'What are you going through?',
       'zh' => '你正在经历什么？',
       'ja' => '今、どんな気持ちですか？',
+      'ur' => 'آپ کس حال سے گزر رہے ہیں؟',
       _ => 'What are you going through?',
     };
   }
@@ -3599,6 +3946,7 @@ class AppLocalizations {
           'en' => 'Patience',
           'zh' => '忍耐',
           'ja' => '忍耐',
+          'ur' => 'صبر',
           _ => 'Patience',
         },
       'syukur' => switch (language) {
@@ -3606,6 +3954,7 @@ class AppLocalizations {
           'en' => 'Gratitude',
           'zh' => '感恩',
           'ja' => '感謝',
+          'ur' => 'شکر',
           _ => 'Gratitude',
         },
       'rezeki' => switch (language) {
@@ -3613,6 +3962,7 @@ class AppLocalizations {
           'en' => 'Provision',
           'zh' => '给养',
           'ja' => '糧',
+          'ur' => 'رزق',
           _ => 'Provision',
         },
       'orangtua' => switch (language) {
@@ -3620,6 +3970,7 @@ class AppLocalizations {
           'en' => 'Parents',
           'zh' => '父母',
           'ja' => '両親',
+          'ur' => 'والدین',
           _ => 'Parents',
         },
       _ => key,
@@ -3633,6 +3984,7 @@ class AppLocalizations {
           'en' => 'patience',
           'zh' => '忍耐',
           'ja' => '忍耐',
+          'ur' => 'صبر',
           _ => 'patience',
         },
       'syukur' => switch (language) {
@@ -3640,6 +3992,7 @@ class AppLocalizations {
           'en' => 'grateful',
           'zh' => '感恩',
           'ja' => '感謝',
+          'ur' => 'شکر',
           _ => 'grateful',
         },
       'rezeki' => switch (language) {
@@ -3647,6 +4000,7 @@ class AppLocalizations {
           'en' => 'provision',
           'zh' => '给养',
           'ja' => '糧',
+          'ur' => 'رزق',
           _ => 'provision',
         },
       'orangtua' => switch (language) {
@@ -3654,6 +4008,7 @@ class AppLocalizations {
           'en' => 'parents',
           'zh' => '父母',
           'ja' => '両親',
+          'ur' => 'والدین',
           _ => 'parents',
         },
       _ => key,
@@ -3666,6 +4021,7 @@ class AppLocalizations {
       'en' => 'Read the verse',
       'zh' => '阅读经文',
       'ja' => '節を読む',
+      'ur' => 'آیت پڑھیں',
       _ => 'Read the verse',
     };
   }
@@ -3678,6 +4034,7 @@ class AppLocalizations {
       'en' => 'App update',
       'zh' => '应用更新',
       'ja' => 'アプリの更新',
+      'ur' => 'ایپ اپ ڈیٹ',
       _ => 'App update',
     };
   }
@@ -3689,6 +4046,7 @@ class AppLocalizations {
       'en' => "What's new in $featureVersion",
       'zh' => '$featureVersion 版新功能',
       'ja' => '$featureVersion の新機能',
+      'ur' => '$featureVersion میں نیا کیا ہے',
       _ => "What's new in $featureVersion",
     };
   }
@@ -3699,6 +4057,7 @@ class AppLocalizations {
       'en' => 'Close',
       'zh' => '关闭',
       'ja' => '閉じる',
+      'ur' => 'بند کریں',
       _ => 'Close',
     };
   }
@@ -3724,6 +4083,7 @@ class AppLocalizations {
           '節カードのどこでも長押しして、ハイライト、メモ、ブックマークを追加',
           '朗誦の再生中も、コンテンツがミニプレーヤーに隠れなくなりました',
         ],
+      'ur' => const ['نیا صاف ستھرا انداز: پوری ایپ میں کارڈز، فہرستیں اور آئیکنز', 'ہائی لائٹ، نوٹ یا بُک مارک کے لیے آیت کارڈ پر کہیں بھی دیر تک دبائیں', 'تلاوت چلتے وقت مواد اب منی پلیئر کے پیچھے نہیں چھپتا',],
       _ => const [
           'A cleaner new look: cards, lists, and icons across the app',
           'Long-press anywhere on a verse card to highlight, add a note, or bookmark',
@@ -3739,6 +4099,7 @@ class AppLocalizations {
       'en' => 'Open last page',
       'zh' => '打开上次阅读的页面',
       'ja' => '前回のページを開く',
+      'ur' => 'آخری صفحہ کھولیں',
       _ => 'Open last page',
     };
   }
@@ -3749,6 +4110,7 @@ class AppLocalizations {
       'en' => 'Start $surahName',
       'zh' => '开始阅读 $surahName',
       'ja' => '$surahName を開始',
+      'ur' => '$surahName شروع کریں',
       _ => 'Start $surahName',
     };
   }
@@ -3759,6 +4121,7 @@ class AppLocalizations {
       'en' => 'Start Juz $juzNo',
       'zh' => '开始第 $juzNo 卷',
       'ja' => 'ジュズ $juzNo を開始',
+      'ur' => 'پارہ $juzNo شروع کریں',
       _ => 'Start Juz $juzNo',
     };
   }
@@ -3769,6 +4132,7 @@ class AppLocalizations {
       'en' => 'Start page $pageNo',
       'zh' => '开始第 $pageNo 页',
       'ja' => '$pageNo ページを開始',
+      'ur' => 'صفحہ $pageNo شروع کریں',
       _ => 'Start page $pageNo',
     };
   }
@@ -3779,6 +4143,7 @@ class AppLocalizations {
       'en' => 'Recent from Library',
       'zh' => '收藏中的最新',
       'ja' => 'ライブラリの最新',
+      'ur' => 'مجموعے سے حالیہ',
       _ => 'Recent from Library',
     };
   }
@@ -3789,6 +4154,7 @@ class AppLocalizations {
       'en' => 'Open reflection',
       'zh' => '打开默想',
       'ja' => '黙想を開く',
+      'ur' => 'غور و فکر کھولیں',
       _ => 'Open reflection',
     };
   }
@@ -3799,6 +4165,7 @@ class AppLocalizations {
       'en' => 'RECENT',
       'zh' => '最近',
       'ja' => '最近',
+      'ur' => 'حالیہ',
       _ => 'RECENT',
     };
   }
@@ -3809,6 +4176,7 @@ class AppLocalizations {
       'en' => 'COLLECTION',
       'zh' => '收藏',
       'ja' => 'コレクション',
+      'ur' => 'مجموعہ',
       _ => 'COLLECTION',
     };
   }
@@ -3820,6 +4188,7 @@ class AppLocalizations {
       'en' => 'See all',
       'zh' => '查看全部',
       'ja' => 'すべて見る',
+      'ur' => 'سب دیکھیں',
       _ => 'See all',
     };
   }
@@ -3831,6 +4200,7 @@ class AppLocalizations {
       'en' => 'No notes, bookmarks or highlights yet. Save them while you read.',
       'zh' => '尚无笔记、书签或高亮。阅读时即可保存。',
       'ja' => 'メモ、ブックマーク、ハイライトはまだありません。読みながら保存できます。',
+      'ur' => 'ابھی کوئی نوٹ، بُک مارک یا ہائی لائٹ نہیں۔ پڑھتے ہوئے انہیں محفوظ کریں۔',
       _ => 'No notes, bookmarks or highlights yet. Save them while you read.',
     };
   }
@@ -3852,6 +4222,9 @@ class AppLocalizations {
       ('ja', 'note') => 'メモ $count',
       ('ja', 'bookmark') => 'ブックマーク $count',
       ('ja', 'highlight') => 'ハイライト $count',
+      ('ur', 'note') => '$count نوٹس',
+      ('ur', 'bookmark') => '$count بک مارکس',
+      ('ur', 'highlight') => '$count ہائی لائٹس',
       (_, 'note') => count == 1 ? '1 note' : '$count notes',
       (_, 'bookmark') => count == 1 ? '1 bookmark' : '$count bookmarks',
       (_, _) => count == 1 ? '1 highlight' : '$count highlights',
@@ -3864,6 +4237,7 @@ class AppLocalizations {
       'en' => 'Open',
       'zh' => '打开',
       'ja' => '開く',
+      'ur' => 'کھولیں',
       _ => 'Open',
     };
   }
@@ -3874,6 +4248,7 @@ class AppLocalizations {
       'en' => 'Library',
       'zh' => '收藏',
       'ja' => 'ライブラリ',
+      'ur' => 'مجموعہ',
       _ => 'Library',
     };
   }
@@ -3885,6 +4260,7 @@ class AppLocalizations {
         'id' => 'baru',
         'zh' => '刚刚',
         'ja' => 'たった今',
+        'ur' => 'ابھی',
         _ => 'now',
       };
     }
@@ -3894,6 +4270,7 @@ class AppLocalizations {
         'id' => '${m}m',
         'zh' => '${m}分钟',
         'ja' => '${m}分',
+        'ur' => '$m منٹ',
         _ => '${m}m',
       };
     }
@@ -3903,6 +4280,7 @@ class AppLocalizations {
         'id' => '${h}j',
         'zh' => '${h}小时',
         'ja' => '${h}時間',
+        'ur' => '$h گھنٹے',
         _ => '${h}h',
       };
     }
@@ -3912,6 +4290,7 @@ class AppLocalizations {
         'id' => '${d}hr',
         'zh' => '${d}天',
         'ja' => '${d}日',
+        'ur' => '$d دن',
         _ => '${d}d',
       };
     }
@@ -3920,6 +4299,7 @@ class AppLocalizations {
       'en' => '${at.month}/${at.day}',
       'zh' => '${at.month}/${at.day}',
       'ja' => '${at.month}/${at.day}',
+      'ur' => '${at.month}/${at.day}',
       _ => '${at.month}/${at.day}',
     };
   }
@@ -3934,18 +4314,21 @@ class AppLocalizations {
       'id' => '$bookmarks penanda',
       'zh' => '$bookmarks 个书签',
       'ja' => 'ブックマーク $bookmarks',
+      'ur' => '$bookmarks بُک مارکس',
       _ => '$bookmarks bookmarks',
     };
     final n = switch (language) {
       'id' => '$notes catatan',
       'zh' => '$notes 条笔记',
       'ja' => 'メモ $notes',
+      'ur' => '$notes نوٹس',
       _ => '$notes notes',
     };
     final h = switch (language) {
       'id' => '$highlights sorotan',
       'zh' => '$highlights 处高亮',
       'ja' => 'ハイライト $highlights',
+      'ur' => '$highlights ہائی لائٹس',
       _ => '$highlights highlights',
     };
     return '$b · $n · $h';
@@ -3957,6 +4340,7 @@ class AppLocalizations {
       'en' => 'Saved for later',
       'zh' => '稍后保存',
       'ja' => '後で保存',
+      'ur' => 'بعد کے لیے محفوظ',
       _ => 'Saved for later',
     };
   }
@@ -3967,6 +4351,7 @@ class AppLocalizations {
       'en' => 'No bookmarks yet',
       'zh' => '还没有书签',
       'ja' => 'ブックマークがまだありません',
+      'ur' => 'ابھی کوئی بُک مارک نہیں',
       _ => 'No bookmarks yet',
     };
   }
@@ -3977,6 +4362,7 @@ class AppLocalizations {
       'en' => 'Search across the Qur\'an',
       'zh' => '搜索古兰经',
       'ja' => 'コーラン全体を検索',
+      'ur' => 'پورے قرآن میں تلاش کریں',
       _ => 'Search across the Qur\'an',
     };
   }
@@ -3987,6 +4373,7 @@ class AppLocalizations {
       'en' => 'Search Surah, Juz, or Page...',
       'zh' => '搜索章节、卷或页...',
       'ja' => 'スーラ、ジュズ、またはページを検索...',
+      'ur' => 'سورہ، پارہ یا صفحہ تلاش کریں...',
       _ => 'Search Surah, Juz, or Page...',
     };
   }
@@ -3997,6 +4384,7 @@ class AppLocalizations {
       'en' => 'No results found',
       'zh' => '未找到结果',
       'ja' => '結果が見つかりません',
+      'ur' => 'کوئی نتیجہ نہیں ملا',
       _ => 'No results found',
     };
   }
@@ -4035,6 +4423,7 @@ class AppLocalizations {
             'id' => 'Semua',
             'zh' => '全部',
             'ja' => 'すべて',
+            'ur' => 'سب',
             _ => 'All',
           };
     return switch (filter) {
@@ -4045,6 +4434,7 @@ class AppLocalizations {
             'No surah matches this filter. Try $allLabel or another surah name.',
           'zh' => '此筛选下没有章节。请尝试“$allLabel”或其他章节名。',
           'ja' => 'このフィルターに該当するスーラはありません。「$allLabel」や別の名前をお試しください。',
+          'ur' => 'اس فلٹر سے کوئی سورہ نہیں ملی۔ $allLabel یا کسی اور سورہ کا نام آزمائیں۔',
           _ =>
             'No surah matches this filter. Try $allLabel or another surah name.',
         },
@@ -4055,6 +4445,7 @@ class AppLocalizations {
             'No juz matches this filter. Try 1–30 or the $allLabel filter.',
           'zh' => '此筛选下没有卷。请尝试 1–30 或“$allLabel”。',
           'ja' => 'このフィルターに該当するジュズはありません。1–30 または「$allLabel」をお試しください。',
+          'ur' => 'اس فلٹر سے کوئی پارہ نہیں ملا۔ 1–30 یا $allLabel فلٹر آزمائیں۔',
           _ => 'No juz matches this filter. Try 1–30 or the $allLabel filter.',
         },
       'page' => switch (language) {
@@ -4064,6 +4455,7 @@ class AppLocalizations {
             'No page matches this filter. Try a page number or $allLabel.',
           'zh' => '此筛选下没有页。请尝试页码或“$allLabel”。',
           'ja' => 'このフィルターに該当するページはありません。ページ番号または「$allLabel」をお試しください。',
+          'ur' => 'اس فلٹر سے کوئی صفحہ نہیں ملا۔ صفحہ نمبر یا $allLabel آزمائیں۔',
           _ => 'No page matches this filter. Try a page number or $allLabel.',
         },
       'ayat' => switch (language) {
@@ -4073,6 +4465,7 @@ class AppLocalizations {
             'No verse matches this filter. Try 2:255, Arabic verse text, or $allLabel.',
           'zh' => '此筛选下没有经文。请尝试 2:255、阿拉伯文经文或“$allLabel”。',
           'ja' => 'このフィルターに該当する節はありません。2:255、アラビア語、または「$allLabel」をお試しください。',
+          'ur' => 'اس فلٹر سے کوئی آیت نہیں ملی۔ 2:255، عربی آیت کا متن، یا $allLabel آزمائیں۔',
           _ =>
             'No verse matches this filter. Try 2:255, Arabic verse text, or $allLabel.',
         },
@@ -4083,6 +4476,7 @@ class AppLocalizations {
             'No translation matches this filter. Try a word from the translation or $allLabel.',
           'zh' => '此筛选下没有翻译结果。请尝试译文中的词或“$allLabel”。',
           'ja' => 'このフィルターに該当する翻訳はありません。訳文の語句または「$allLabel」をお試しください。',
+          'ur' => 'اس فلٹر سے کوئی ترجمہ نہیں ملا۔ ترجمے کا کوئی لفظ یا $allLabel آزمائیں۔',
           _ =>
             'No translation matches this filter. Try a word from the translation or $allLabel.',
         },
@@ -4093,6 +4487,7 @@ class AppLocalizations {
             'No results for this filter. Try $allLabel or a different keyword.',
           'zh' => '此筛选下没有结果。请尝试“$allLabel”或其他关键词。',
           'ja' => 'このフィルターに結果はありません。「$allLabel」や別のキーワードをお試しください。',
+          'ur' => 'اس فلٹر کے لیے کوئی نتیجہ نہیں۔ $allLabel یا کوئی اور لفظ آزمائیں۔',
           _ =>
             'No results for this filter. Try $allLabel or a different keyword.',
         },
@@ -4105,6 +4500,7 @@ class AppLocalizations {
       'en' => 'Results',
       'zh' => '结果',
       'ja' => '検索結果',
+      'ur' => 'نتائج',
       _ => 'Results',
     };
   }
@@ -4115,6 +4511,7 @@ class AppLocalizations {
       'en' => 'Surah, Juz, page, 2:255, Arabic text, or translation...',
       'zh' => '章节、卷、页、2:255、阿拉伯文或翻译...',
       'ja' => '章、ジュズ、ページ、2:255、阿拉伯文または翻訳...',
+      'ur' => 'سورہ، پارہ، صفحہ، 2:255، عربی متن، یا ترجمہ...',
       _ => 'Surah, Juz, page, 2:255, Arabic text, or translation...',
     };
   }
@@ -4125,6 +4522,7 @@ class AppLocalizations {
       'en' => 'Search the Qur\'an',
       'zh' => '搜索古兰经',
       'ja' => 'コーランを検索',
+      'ur' => 'قرآن میں تلاش کریں',
       _ => 'Search the Qur\'an',
     };
   }
@@ -4135,6 +4533,7 @@ class AppLocalizations {
       'en' => 'You can search by:',
       'zh' => '您可以按以下方式搜索：',
       'ja' => '次の方法で検索できます：',
+      'ur' => 'آپ ان طریقوں سے تلاش کر سکتے ہیں:',
       _ => 'You can search by:',
     };
   }
@@ -4145,6 +4544,7 @@ class AppLocalizations {
       'en' => 'Al-Fatihah, Al-Baqarah, etc.',
       'zh' => '开端章、黄牛章等',
       'ja' => 'アル・ファーティハ、アル・バカラなど',
+      'ur' => 'Al-Fatihah, Al-Baqarah، وغیرہ',
       _ => 'Al-Fatihah, Al-Baqarah, etc.',
     };
   }
@@ -4156,6 +4556,7 @@ class AppLocalizations {
       'en' => '$juzLabel 1, $juzLabel 2, etc.',
       'zh' => '$juzLabel 1、$juzLabel 2 等',
       'ja' => '$juzLabel 1、$juzLabel 2 など',
+      'ur' => '$juzLabel 1، $juzLabel 2، وغیرہ',
       _ => '$juzLabel 1, $juzLabel 2, etc.',
     };
   }
@@ -4167,6 +4568,7 @@ class AppLocalizations {
       'en' => '$pageLabel 604, $pageLabel 1, etc.',
       'zh' => '$pageLabel 604、$pageLabel 1 等',
       'ja' => '$pageLabel 604、$pageLabel 1 など',
+      'ur' => '$pageLabel 604، $pageLabel 1، وغیرہ',
       _ => '$pageLabel 604, $pageLabel 1, etc.',
     };
   }
@@ -4177,6 +4579,7 @@ class AppLocalizations {
       'en' => '2:255, 3:190, etc.',
       'zh' => '2:255、3:190 等',
       'ja' => '2:255、3:190 など',
+      'ur' => '2:255، 3:190، وغیرہ',
       _ => '2:255, 3:190, etc.',
     };
   }
@@ -4187,6 +4590,7 @@ class AppLocalizations {
       'en' => 'Any word in translation text',
       'zh' => '翻译文本中的任何单词',
       'ja' => '翻訳テキスト内の任意の単語',
+      'ur' => 'ترجمے کے متن کا کوئی بھی لفظ',
       _ => 'Any word in translation text',
     };
   }
@@ -4197,6 +4601,7 @@ class AppLocalizations {
       'en' => 'Verse',
       'zh' => '经文',
       'ja' => '節',
+      'ur' => 'آیت',
       _ => 'Verse',
     };
   }
@@ -4207,6 +4612,7 @@ class AppLocalizations {
       'en' => 'Translation',
       'zh' => '翻译',
       'ja' => '翻訳',
+      'ur' => 'ترجمہ',
       _ => 'Translation',
     };
   }
@@ -4217,6 +4623,7 @@ class AppLocalizations {
       'en' => 'Arabic verse text',
       'zh' => '阿拉伯文经文',
       'ja' => 'アラビア語の節',
+      'ur' => 'عربی آیت کا متن',
       _ => 'Arabic verse text',
     };
   }
@@ -4227,6 +4634,7 @@ class AppLocalizations {
       'en' => 'A fragment such as الرحمن (works without diacritics too)',
       'zh' => '例如 الرحمن（可无音标）',
       'ja' => '例: الرحمن（短音符なしでも可）',
+      'ur' => 'کوئی ٹکڑا جیسے الرحمن (اعراب کے بغیر بھی چلتا ہے)',
       _ => 'A fragment such as الرحمن (works without diacritics too)',
     };
   }
@@ -4243,6 +4651,7 @@ class AppLocalizations {
           'en' => 'mercy',
           'zh' => '慈悲',
           'ja' => '慈悲',
+          'ur' => 'رحمت',
           _ => 'mercy',
         },
       'arabic' => 'الرحمن',
@@ -4256,6 +4665,7 @@ class AppLocalizations {
       'en' => 'No results found',
       'zh' => '未找到结果',
       'ja' => '結果が見つかりません',
+      'ur' => 'کوئی نتیجہ نہیں ملا',
       _ => 'No results found',
     };
   }
@@ -4266,6 +4676,7 @@ class AppLocalizations {
       'en' => 'Show all results',
       'zh' => '显示全部结果',
       'ja' => 'すべての結果を表示',
+      'ur' => 'تمام نتائج دکھائیں',
       _ => 'Show all results',
     };
   }
@@ -4276,6 +4687,7 @@ class AppLocalizations {
       'en' => 'Find in the Qur\'an',
       'zh' => '在古兰经中查找',
       'ja' => 'クルアーンで見つける',
+      'ur' => 'قرآن میں تلاش کریں',
       _ => 'Find in the Qur\'an',
     };
   }
@@ -4286,6 +4698,7 @@ class AppLocalizations {
       'en' => 'From verses, tafsir, dua, and the Names of Allah',
       'zh' => '来自经文、经注、祈祷和真主的美名',
       'ja' => '節、タフスィール、祈り、アッラーの美名から',
+      'ur' => 'آیات، تفسیر، دعا، اور اللہ کے ناموں سے',
       _ => 'From verses, tafsir, dua, and the Names of Allah',
     };
   }
@@ -4296,6 +4709,7 @@ class AppLocalizations {
       'en' => 'Search patience, provision, or 2:255',
       'zh' => '搜索忍耐、供养或 2:255',
       'ja' => '忍耐、糧、または 2:255 を検索',
+      'ur' => 'صبر، رزق، یا 2:255 تلاش کریں',
       _ => 'Search patience, provision, or 2:255',
     };
   }
@@ -4306,6 +4720,7 @@ class AppLocalizations {
       'en' => 'Try',
       'zh' => '试试',
       'ja' => '試す',
+      'ur' => 'آزمائیں',
       _ => 'Try',
     };
   }
@@ -4316,6 +4731,7 @@ class AppLocalizations {
       'en' => 'You can also type 2:255, juz 30, page 5, or Arabic text.',
       'zh' => '也可以输入 2:255、juz 30、第 5 页或阿拉伯文。',
       'ja' => '2:255、juz 30、5ページ、アラビア語も入力できます。',
+      'ur' => 'آپ 2:255، juz 30، page 5، یا عربی متن بھی لکھ سکتے ہیں۔',
       _ => 'You can also type 2:255, juz 30, page 5, or Arabic text.',
     };
   }
@@ -4326,6 +4742,7 @@ class AppLocalizations {
       'en' => 'How to type',
       'zh' => '输入方式',
       'ja' => '入力の仕方',
+      'ur' => 'کیسے لکھیں',
       _ => 'How to type',
     };
   }
@@ -4348,6 +4765,11 @@ class AppLocalizations {
           (sample: 'juz 30', caption: 'ジュズを開く', query: 'juz 30'),
           (sample: '5ページ', caption: 'ページを開く', query: 'page 5'),
         ],
+      'ur' => const [
+          (sample: '2:255', caption: 'آیت پر جائیں', query: '2:255'),
+          (sample: 'juz 30', caption: 'پارہ کھولیں', query: 'juz 30'),
+          (sample: 'page 5', caption: 'صفحہ کھولیں', query: 'page 5'),
+          ],
       _ => const [
           (sample: '2:255', caption: 'Go to a verse', query: '2:255'),
           (sample: 'juz 30', caption: 'Open a juz', query: 'juz 30'),
@@ -4362,6 +4784,7 @@ class AppLocalizations {
       'en' => 'Go directly',
       'zh' => '直接前往',
       'ja' => '直接移動',
+      'ur' => 'براہ راست جائیں',
       _ => 'Go directly',
     };
   }
@@ -4372,6 +4795,7 @@ class AppLocalizations {
       'en' => 'Arabic text',
       'zh' => '阿拉伯文',
       'ja' => 'アラビア語',
+      'ur' => 'عربی متن',
       _ => 'Arabic text',
     };
   }
@@ -4382,6 +4806,7 @@ class AppLocalizations {
       'en' => 'See translation results',
       'zh' => '查看译文结果',
       'ja' => '翻訳結果を見る',
+      'ur' => 'ترجمے کے نتائج دیکھیں',
       _ => 'See translation results',
     };
   }
@@ -4396,6 +4821,12 @@ class AppLocalizations {
         ],
       'zh' => const ['忍耐', '供养', '为父母祈祷', '内心不安'],
       'ja' => const ['忍耐', '糧', '両親のための祈り', '落ち着かない心'],
+      'ur' => const [
+          'صبر',
+          'رزق',
+          'والدین کے لیے دعا',
+          'بے چین دل',
+          ],
       _ => const [
           'patience',
           'provision',
@@ -4411,6 +4842,7 @@ class AppLocalizations {
       'en' => 'Nothing found',
       'zh' => '尚未找到',
       'ja' => 'まだ見つかりません',
+      'ur' => 'کچھ نہیں ملا',
       _ => 'Nothing found',
     };
   }
@@ -4421,6 +4853,7 @@ class AppLocalizations {
       'en' => 'See all',
       'zh' => '查看全部',
       'ja' => 'すべて見る',
+      'ur' => 'سب دیکھیں',
       _ => 'See all',
     };
   }
@@ -4431,6 +4864,7 @@ class AppLocalizations {
       'en' => 'Translation results ($count)',
       'zh' => '译文结果 ($count)',
       'ja' => '翻訳結果 ($count)',
+      'ur' => 'ترجمے کے نتائج ($count)',
       _ => 'Translation results ($count)',
     };
   }
@@ -4441,6 +4875,7 @@ class AppLocalizations {
       'en' => 'Curated explanation',
       'zh' => '编辑说明',
       'ja' => '編集による解説',
+      'ur' => 'منتخب وضاحت',
       _ => 'Curated explanation',
     };
   }
@@ -4451,6 +4886,7 @@ class AppLocalizations {
           'id' => 'Ayat',
           'zh' => '经文',
           'ja' => '節',
+          'ur' => 'آیت',
           _ => 'Verse',
         },
       'tafsir' => getTafsirPanelTitle(language),
@@ -4459,6 +4895,7 @@ class AppLocalizations {
           'id' => 'Doa Nabi',
           'zh' => '先知祈祷',
           'ja' => '預言者の祈り',
+          'ur' => 'مسنون دعا',
           _ => 'Prophetic dua',
         },
       'quran_dua' => switch (language) {
@@ -4466,6 +4903,7 @@ class AppLocalizations {
           'en' => 'Dua from the Qur\'an',
           'zh' => '古兰经中的祈祷',
           'ja' => 'クルアーンの祈り',
+          'ur' => 'قرآنی دعا',
           _ => 'Dua from the Qur\'an',
         },
       'asma' => getDuaCategoryLabel('asma', language),
@@ -4480,6 +4918,7 @@ class AppLocalizations {
       'id' => 'As-Sa\'di',
       'zh' => 'Mokhtasar',
       'ja' => 'Mokhtasar',
+      'ur' => 'Ibn Kathir',
       _ => 'Ibn Kathir',
     };
     return 'Tafsir $author $surah:$ayah';
@@ -4494,6 +4933,7 @@ class AppLocalizations {
       'id' => 'QS $surah',
       'zh' => '第$surah章',
       'ja' => '第$surah章',
+      'ur' => 'سورہ $surah',
       _ => 'Surah $surah',
     };
   }
@@ -4504,6 +4944,7 @@ class AppLocalizations {
       'en' => 'Dua for your need',
       'zh' => '按需要查找祈祷',
       'ja' => '必要に応じた祈り',
+      'ur' => 'آپ کی ضرورت کے لیے دعا',
       _ => 'Dua for your need',
     };
   }
@@ -4518,6 +4959,7 @@ class AppLocalizations {
       'en' => 'What do you need right now?',
       'zh' => '您现在需要什么？',
       'ja' => '今、何が必要ですか？',
+      'ur' => 'آپ کو اس وقت کس چیز کی ضرورت ہے؟',
       _ => 'What do you need right now?',
     };
   }
@@ -4536,6 +4978,7 @@ class AppLocalizations {
       'en' => 'Related verses — not a dua formula',
       'zh' => '相关经文 — 不是祈祷文',
       'ja' => '関連する節 — 祈り文言ではない',
+      'ur' => 'متعلقہ آیات — دعا کے الفاظ نہیں',
       _ => 'Related verses — not a dua formula',
     };
   }
@@ -4546,6 +4989,7 @@ class AppLocalizations {
       'en' => 'Related Names of Allah',
       'zh' => '相关的真主美名',
       'ja' => '関連するアッラーの美名',
+      'ur' => 'اللہ کے متعلقہ نام',
       _ => 'Related Names of Allah',
     };
   }
@@ -4556,6 +5000,7 @@ class AppLocalizations {
       'en' => 'No dua found for this need yet',
       'zh' => '尚未找到符合此需要的祈祷',
       'ja' => 'この必要に合う祈りはまだ見つかりません',
+      'ur' => 'اس ضرورت کے لیے ابھی کوئی دعا نہیں ملی',
       _ => 'No dua found for this need yet',
     };
   }
@@ -4566,6 +5011,7 @@ class AppLocalizations {
       'en' => 'Related content',
       'zh' => '相关内容',
       'ja' => '関連コンテンツ',
+      'ur' => 'متعلقہ مواد',
       _ => 'Related content',
     };
   }
@@ -4576,6 +5022,7 @@ class AppLocalizations {
       'en' => 'No related content yet',
       'zh' => '暂无相关内容',
       'ja' => '関連コンテンツはまだありません',
+      'ur' => 'ابھی کوئی متعلقہ مواد نہیں',
       _ => 'No related content yet',
     };
   }
@@ -4586,6 +5033,7 @@ class AppLocalizations {
       'en' => 'See prophetic duas',
       'zh' => '查看先知祈祷',
       'ja' => '預言者の祈りを見る',
+      'ur' => 'مسنون دعائیں دیکھیں',
       _ => 'See prophetic duas',
     };
   }
@@ -4801,6 +5249,7 @@ class AppLocalizations {
       'en' => 'Settings',
       'zh' => '设置',
       'ja' => '設定',
+      'ur' => 'ترتیبات',
       _ => 'Settings',
     };
   }
@@ -4811,6 +5260,7 @@ class AppLocalizations {
       'en' => 'Qur\'an Settings',
       'zh' => '古兰经设置',
       'ja' => 'コーラン設定',
+      'ur' => 'قرآن کی ترتیبات',
       _ => 'Qur\'an Settings',
     };
   }
@@ -4821,6 +5271,7 @@ class AppLocalizations {
       'en' => 'Language',
       'zh' => '语言',
       'ja' => '言語',
+      'ur' => 'زبان',
       _ => 'Language',
     };
   }
@@ -4832,6 +5283,7 @@ class AppLocalizations {
         'Menus, translation, tafsir, and surah info follow this language.',
       'zh' => '菜单、翻译、注释和章节信息均使用此语言。',
       'ja' => 'メニュー、翻訳、タフスィール、スーラ情報はこの言語に従います。',
+      'ur' => 'مینو، ترجمہ، تفسیر، اور سورہ کا تعارف اسی زبان میں ہوں گے۔',
       _ => 'Menus, translation, tafsir, and surah info follow this language.',
     };
   }
@@ -4842,6 +5294,7 @@ class AppLocalizations {
       'en' => 'Translation Language',
       'zh' => '翻译语言',
       'ja' => '翻訳言語',
+      'ur' => 'ترجمے کی زبان',
       _ => 'Translation Language',
     };
   }
@@ -4852,6 +5305,7 @@ class AppLocalizations {
       'en' => 'Language used for Qur\'an translation text.',
       'zh' => '用于古兰经翻译文本的语言。',
       'ja' => 'コーラン翻訳テキストに使用される言語。',
+      'ur' => 'قرآن کے ترجمے کے متن کی زبان۔',
       _ => 'Language used for Qur\'an translation text.',
     };
   }
@@ -4862,6 +5316,7 @@ class AppLocalizations {
       'en' => 'Show Transliteration',
       'zh' => '显示音译',
       'ja' => '音訳を表示',
+      'ur' => 'لاطینی تلفظ دکھائیں',
       _ => 'Show Transliteration',
     };
   }
@@ -4872,6 +5327,7 @@ class AppLocalizations {
       'en' => 'Show Latin transliteration under Arabic verses.',
       'zh' => '在阿拉伯经文下方显示拉丁音译。',
       'ja' => 'アラビア語の節の下にラテン音訳を表示。',
+      'ur' => 'عربی آیات کے نیچے لاطینی تلفظ دکھائیں۔',
       _ => 'Show Latin transliteration under Arabic verses.',
     };
   }
@@ -4882,6 +5338,7 @@ class AppLocalizations {
       'en' => 'Show Translation',
       'zh' => '显示翻译',
       'ja' => '翻訳を表示',
+      'ur' => 'ترجمہ دکھائیں',
       _ => 'Show Translation',
     };
   }
@@ -4892,6 +5349,7 @@ class AppLocalizations {
       'en' => 'Show translation for each verse',
       'zh' => '显示每节经文的翻译',
       'ja' => '各節の翻訳を表示',
+      'ur' => 'ہر آیت کا ترجمہ دکھائیں',
       _ => 'Show translation for each verse',
     };
   }
@@ -4902,6 +5360,7 @@ class AppLocalizations {
       'en' => 'Show tafsir',
       'zh' => '显示经注',
       'ja' => 'タフスィールを表示',
+      'ur' => 'تفسیر دکھائیں',
       _ => 'Show tafsir',
     };
   }
@@ -4914,6 +5373,7 @@ class AppLocalizations {
         'Verse commentary follows translation language (As-Sa\'di, Ibn Kathir, etc.). Hidden in Mushaf mode.',
       'zh' => '经注随翻译语言显示。穆沙夫模式不显示。',
       'ja' => '翻訳言語に合わせたタフスィール。ムスハフでは非表示。',
+      'ur' => 'آیت کی تفسیر ترجمے کی زبان کے مطابق ہوتی ہے (As-Sa\'di، Ibn Kathir، وغیرہ)۔ مصحف موڈ میں چھپی رہتی ہے۔',
       _ =>
         'Verse commentary follows translation language. Hidden in Mushaf mode.',
     };
@@ -4936,6 +5396,7 @@ class AppLocalizations {
           'en' => '$count $ayah until the end of the surah',
           'zh' => '距离本章结束还有 $count 节',
           'ja' => 'このスーラの終わりまであと $count 節',
+          'ur' => 'سورہ کے اختتام تک $count آیات',
           _ => '$count $ayah until the end of the surah',
         },
       ResumeBoundaryKind.juzEndAyahs => switch (language) {
@@ -4943,6 +5404,7 @@ class AppLocalizations {
           'en' => '$count $ayah until the end of Juz $juz',
           'zh' => '距离第 $juz 卷结束还有 $count 节',
           'ja' => 'ジュズ $juz の終わりまであと $count 節',
+          'ur' => 'پارہ $juz کے اختتام تک $count آیات',
           _ => '$count $ayah until the end of Juz $juz',
         },
       ResumeBoundaryKind.juzEndPages => switch (language) {
@@ -4950,6 +5412,7 @@ class AppLocalizations {
           'en' => '$count $page until the end of Juz $juz',
           'zh' => '距离第 $juz 卷结束还有 $count 页',
           'ja' => 'ジュズ $juz の終わりまであと $count ページ',
+          'ur' => 'پارہ $juz کے اختتام تک $count صفحات',
           _ => '$count $page until the end of Juz $juz',
         },
     };
@@ -4961,6 +5424,7 @@ class AppLocalizations {
       'en' => 'Tafsir',
       'zh' => '经注',
       'ja' => 'タフスィール',
+      'ur' => 'تفسیر',
       _ => 'Tafsir',
     };
   }
@@ -4971,6 +5435,7 @@ class AppLocalizations {
       'en' => 'Read tafsir for this verse',
       'zh' => '阅读本节经注',
       'ja' => 'この節のタフスィールを読む',
+      'ur' => 'اس آیت کی تفسیر پڑھیں',
       _ => 'Read tafsir for this verse',
     };
   }
@@ -4982,6 +5447,7 @@ class AppLocalizations {
       'en' => 'Tafsir for $ref',
       'zh' => '经注 $ref',
       'ja' => 'タフスィール $ref',
+      'ur' => '$ref کی تفسیر',
       _ => 'Tafsir for $ref',
     };
   }
@@ -4992,6 +5458,7 @@ class AppLocalizations {
       'en' => 'Covers verses $range',
       'zh' => '涵盖经文 $range',
       'ja' => '対象: $range',
+      'ur' => 'آیات $range پر مشتمل',
       _ => 'Covers verses $range',
     };
   }
@@ -5002,6 +5469,7 @@ class AppLocalizations {
       'en' => 'Tafsir not available for this verse.',
       'zh' => '此节暂无经注。',
       'ja' => 'この節のタフスィールはありません。',
+      'ur' => 'اس آیت کی تفسیر دستیاب نہیں۔',
       _ => 'Tafsir not available for this verse.',
     };
   }
@@ -5015,6 +5483,7 @@ class AppLocalizations {
       'en' => isMadani ? 'Madaniyah' : 'Makkiyah',
       'zh' => isMadani ? '麦地那章' : '麦加章',
       'ja' => isMadani ? 'マディーナ啓示' : 'マッカ啓示',
+      'ur' => isMadani ? 'مدنی' : 'مکی',
       _ => isMadani ? 'Madaniyah' : 'Makkiyah',
     };
   }
@@ -5025,6 +5494,7 @@ class AppLocalizations {
       'en' => 'App Settings',
       'zh' => '应用设置',
       'ja' => 'アプリ設定',
+      'ur' => 'ایپ کی ترتیبات',
       _ => 'App Settings',
     };
   }
@@ -5035,6 +5505,7 @@ class AppLocalizations {
       'en' => 'Reminders',
       'zh' => '提醒',
       'ja' => 'リマインダー',
+      'ur' => 'یاد دہانیاں',
       _ => 'Reminders',
     };
   }
@@ -5045,6 +5516,7 @@ class AppLocalizations {
       'en' => 'Weekly reading reminder',
       'zh' => '每周阅读提醒',
       'ja' => '週間読書リマインダー',
+      'ur' => 'ہفتہ وار پڑھنے کی یاد دہانی',
       _ => 'Weekly reading reminder',
     };
   }
@@ -5055,6 +5527,7 @@ class AppLocalizations {
       'en' => 'Every Friday afternoon — check if you\'ve read this week.',
       'zh' => '每周五下午 — 检查本周是否已阅读。',
       'ja' => '毎週金曜午後 — 今週読んだか確認します。',
+      'ur' => 'ہر جمعہ کی سہ پہر — دیکھیں کہ آپ نے اس ہفتے پڑھا یا نہیں۔',
       _ => 'Every Friday afternoon — check if you\'ve read this week.',
     };
   }
@@ -5065,6 +5538,7 @@ class AppLocalizations {
       'en' => 'Reminder time',
       'zh' => '提醒时间',
       'ja' => 'リマインダー時刻',
+      'ur' => 'یاد دہانی کا وقت',
       _ => 'Reminder time',
     };
   }
@@ -5075,6 +5549,7 @@ class AppLocalizations {
       'en' => 'Asr time varies — adjust if needed.',
       'zh' => '晡礼时间因地区而异 — 可按需调整。',
       'ja' => 'アスルの時間は地域により異なります — 必要に応じて調整してください。',
+      'ur' => 'عصر کا وقت بدلتا رہتا ہے — ضرورت ہو تو تبدیل کریں۔',
       _ => 'Asr time varies — adjust if needed.',
     };
   }
@@ -5087,6 +5562,7 @@ class AppLocalizations {
         'Notification permission denied. Enable it in device settings to receive reminders.',
       'zh' => '通知权限被拒绝。请在设备设置中启用以接收提醒。',
       'ja' => '通知の許可が拒否されました。リマインダーを受け取るには端末設定で有効にしてください。',
+      'ur' => 'اطلاع کی اجازت نہیں دی گئی۔ یاد دہانیاں پانے کے لیے ڈیوائس کی ترتیبات میں اسے فعال کریں۔',
       _ =>
         'Notification permission denied. Enable it in device settings to receive reminders.',
     };
@@ -5098,6 +5574,7 @@ class AppLocalizations {
       'en' => 'App Language',
       'zh' => '应用语言',
       'ja' => 'アプリ言語',
+      'ur' => 'ایپ کی زبان',
       _ => 'App Language',
     };
   }
@@ -5108,6 +5585,7 @@ class AppLocalizations {
       'en' => 'Language for menus and app interface.',
       'zh' => '菜单和应用界面的语言。',
       'ja' => 'メニューとアプリインターフェースの言語。',
+      'ur' => 'مینو اور ایپ انٹرفیس کی زبان۔',
       _ => 'Language for menus and app interface.',
     };
   }
@@ -5118,6 +5596,7 @@ class AppLocalizations {
       'en' => 'Theme',
       'zh' => '主题',
       'ja' => 'テーマ',
+      'ur' => 'تھیم',
       _ => 'Theme',
     };
   }
@@ -5128,6 +5607,7 @@ class AppLocalizations {
       'en' => 'Choose Light, Dark, or System default.',
       'zh' => '选择浅色、深色或系统默认。',
       'ja' => 'ライト、ダーク、またはシステムデフォルトを選択。',
+      'ur' => 'ہلکا، گہرا، یا سسٹم ڈیفالٹ منتخب کریں۔',
       _ => 'Choose Light, Dark, or System default.',
     };
   }
@@ -5139,6 +5619,7 @@ class AppLocalizations {
       'en' => 'Menu and content in Indonesian',
       'zh' => '菜单和内容使用印尼语',
       'ja' => 'メニューとコンテンツはインドネシア語',
+      'ur' => 'مینو اور مواد انڈونیشیائی میں',
       _ => 'Menu and content in Indonesian',
     };
   }
@@ -5149,6 +5630,7 @@ class AppLocalizations {
       'en' => 'Menu and content in English',
       'zh' => '菜单和内容使用英语',
       'ja' => 'メニューとコンテンツは英語',
+      'ur' => 'مینو اور مواد انگریزی میں',
       _ => 'Menu and content in English',
     };
   }
@@ -5159,17 +5641,19 @@ class AppLocalizations {
       'en' => 'Menu and content in Chinese',
       'zh' => '菜单和内容使用中文',
       'ja' => 'メニューとコンテンツは中国語',
+      'ur' => 'مینو اور مواد چینی میں',
       _ => 'Menu and content in Chinese',
     };
   }
 
   static String _getLanguageUrduDesc(String language) {
     return switch (language) {
-      'id' => "Terjemahan (Junagarhi), tafsir (As-Sa'di) dan info surat dalam bahasa Urdu. Menu tidak berubah",
-      'en' => "Translation (Junagarhi), tafsir (As-Sa'di) and surah info in Urdu. Menus stay as they are",
-      'zh' => "乌尔都语译本（Junagarhi）、经注（As-Sa'di）和章节简介。菜单不变",
-      'ja' => "ウルドゥー語の訳（Junagarhi）、タフスィール（As-Sa'di）、スーラ解説。メニューはそのまま",
-      _ => "Translation (Junagarhi), tafsir (As-Sa'di) and surah info in Urdu. Menus stay as they are",
+      'id' => "Menu dan konten dalam bahasa Urdu. Terjemahan Junagarhi, tafsir As-Sa'di",
+      'en' => "Menu and content in Urdu. Junagarhi translation, As-Sa'di tafsir",
+      'zh' => "菜单和内容使用乌尔都语。Junagarhi 译本，As-Sa'di 经注",
+      'ja' => "メニューとコンテンツはウルドゥー語。Junagarhi 訳、As-Sa'di のタフスィール",
+      'ur' => 'مینو اور مواد اردو میں۔ ترجمہ جوناگڑھی، تفسیر السعدی',
+      _ => "Menu and content in Urdu. Junagarhi translation, As-Sa'di tafsir",
     };
   }
 
@@ -5179,6 +5663,7 @@ class AppLocalizations {
       'en' => 'Menu and content in Japanese',
       'zh' => '菜单和内容使用日语',
       'ja' => 'メニューとコンテンツは日本語',
+      'ur' => 'مینو اور مواد جاپانی میں',
       _ => 'Menu and content in Japanese',
     };
   }
@@ -5190,6 +5675,7 @@ class AppLocalizations {
       'en' => 'Menu and interface in Indonesian',
       'zh' => '菜单和界面使用印尼语',
       'ja' => 'メニューとインターフェースはインドネシア語',
+      'ur' => 'مینو اور انٹرفیس انڈونیشیائی میں',
       _ => 'Menu and interface in Indonesian',
     };
   }
@@ -5200,6 +5686,7 @@ class AppLocalizations {
       'en' => 'Menu and interface in English',
       'zh' => '菜单和界面使用英语',
       'ja' => 'メニューとインターフェースは英語',
+      'ur' => 'مینو اور انٹرفیس انگریزی میں',
       _ => 'Menu and interface in English',
     };
   }
@@ -5210,6 +5697,7 @@ class AppLocalizations {
       'en' => 'Menu and interface in Chinese',
       'zh' => '菜单和界面使用中文',
       'ja' => 'メニューとインターフェースは中国語',
+      'ur' => 'مینو اور انٹرفیس چینی میں',
       _ => 'Menu and interface in Chinese',
     };
   }
@@ -5220,6 +5708,7 @@ class AppLocalizations {
       'en' => 'Menu and interface in Japanese',
       'zh' => '菜单和界面使用日语',
       'ja' => 'メニューとインターフェースは日本語',
+      'ur' => 'مینو اور انٹرفیس جاپانی میں',
       _ => 'Menu and interface in Japanese',
     };
   }
@@ -5231,6 +5720,7 @@ class AppLocalizations {
       'en' => 'Follow device system theme settings',
       'zh' => '跟随设备系统主题设置',
       'ja' => 'デバイスのシステムテーマ設定に従う',
+      'ur' => 'ڈیوائس کی سسٹم تھیم کی ترتیبات اپنائیں',
       _ => 'Follow device system theme settings',
     };
   }
@@ -5241,6 +5731,7 @@ class AppLocalizations {
       'en' => 'Light theme for daytime use',
       'zh' => '浅色主题，适合白天使用',
       'ja' => '昼間の使用に適したライトテーマ',
+      'ur' => 'دن کے وقت کے لیے ہلکا تھیم',
       _ => 'Light theme for daytime use',
     };
   }
@@ -5251,6 +5742,7 @@ class AppLocalizations {
       'en' => 'Dark theme for nighttime use',
       'zh' => '深色主题，适合夜间使用',
       'ja' => '夜間の使用に適したダークテーマ',
+      'ur' => 'رات کے وقت کے لیے گہرا تھیم',
       _ => 'Dark theme for nighttime use',
     };
   }
@@ -5261,6 +5753,7 @@ class AppLocalizations {
       'en' => 'About',
       'zh' => '关于',
       'ja' => 'について',
+      'ur' => 'تعارف',
       _ => 'About',
     };
   }
@@ -5271,6 +5764,7 @@ class AppLocalizations {
       'en' => 'Version',
       'zh' => '版本',
       'ja' => 'バージョン',
+      'ur' => 'ورژن',
       _ => 'Version',
     };
   }
@@ -5281,6 +5775,7 @@ class AppLocalizations {
       'en' => 'Support Quran Offline',
       'zh' => '支持 Quran Offline',
       'ja' => 'Quran Offline をサポート',
+      'ur' => 'Quran Offline کی مدد کریں',
       _ => 'Support Quran Offline',
     };
   }
@@ -5291,6 +5786,7 @@ class AppLocalizations {
       'en' => 'Optional donation — keep the app free & ad-free',
       'zh' => '可选捐赠 — 帮助应用保持免费且无广告',
       'ja' => '任意の寄付 — 無料・広告なしのまま維持',
+      'ur' => 'اختیاری عطیہ — ایپ کو مفت اور اشتہارات سے پاک رکھیں',
       _ => 'Optional donation — keep the app free & ad-free',
     };
   }
@@ -5301,6 +5797,7 @@ class AppLocalizations {
       'en' => 'Privacy Policy',
       'zh' => '隐私政策',
       'ja' => 'プライバシーポリシー',
+      'ur' => 'رازداری کی پالیسی',
       _ => 'Privacy Policy',
     };
   }
@@ -5312,6 +5809,7 @@ class AppLocalizations {
       'en' => 'Read how we handle privacy (no ads, no tracking).',
       'zh' => '阅读我们如何处理隐私（无广告，无跟踪）。',
       'ja' => 'プライバシーの処理方法を読む（広告なし、追跡なし）。',
+      'ur' => 'پڑھیں ہم رازداری کو کیسے سنبھالتے ہیں (نہ اشتہارات، نہ ٹریکنگ)۔',
       _ => 'Read how we handle privacy (no ads, no tracking).',
     };
   }
@@ -5322,6 +5820,7 @@ class AppLocalizations {
       'en' => 'Terms of Service',
       'zh' => '服务条款',
       'ja' => '利用規約',
+      'ur' => 'سروس کی شرائط',
       _ => 'Terms of Service',
     };
   }
@@ -5332,6 +5831,7 @@ class AppLocalizations {
       'en' => 'Review the terms for using the app.',
       'zh' => '查看使用应用的条款。',
       'ja' => 'アプリを使用するための条件を確認。',
+      'ur' => 'ایپ کے استعمال کی شرائط دیکھیں۔',
       _ => 'Review the terms for using the app.',
     };
   }
@@ -5342,6 +5842,7 @@ class AppLocalizations {
       'en' => 'Rate this app',
       'zh' => '评价此应用',
       'ja' => 'このアプリを評価',
+      'ur' => 'اس ایپ کی ریٹنگ دیں',
       _ => 'Rate this app',
     };
   }
@@ -5352,6 +5853,7 @@ class AppLocalizations {
       'en' => 'Support us with a review on Google Play.',
       'zh' => '在 Google Play 留下你的评价。',
       'ja' => 'Google Play でレビューをお願いします。',
+      'ur' => 'Google Play پر ریویو دے کر ہماری مدد کریں۔',
       _ => 'Support us with a review on Google Play.',
     };
   }
@@ -5362,6 +5864,7 @@ class AppLocalizations {
       'en' => 'Share Quran Offline',
       'zh' => '分享 Quran Offline',
       'ja' => 'Quran Offline を共有',
+      'ur' => 'Quran Offline شیئر کریں',
       _ => 'Share Quran Offline',
     };
   }
@@ -5372,6 +5875,7 @@ class AppLocalizations {
       'en' => 'Invite friends to use this app',
       'zh' => '邀请好友使用此应用',
       'ja' => '友だちにこのアプリを紹介',
+      'ur' => 'دوستوں کو یہ ایپ استعمال کرنے کی دعوت دیں',
       _ => 'Invite friends to use this app',
     };
   }
@@ -5382,6 +5886,7 @@ class AppLocalizations {
       'en' => 'App',
       'zh' => '应用',
       'ja' => 'アプリ',
+      'ur' => 'ایپ',
       _ => 'App',
     };
   }
@@ -5392,6 +5897,7 @@ class AppLocalizations {
       'en' => 'Ramadan in %d days',
       'zh' => '距斋月还有 %d 天',
       'ja' => 'ラマダーンまであと %d 日',
+      'ur' => 'رمضان میں %d دن باقی',
       _ => 'Ramadan in %d days',
     };
   }
@@ -5402,6 +5908,7 @@ class AppLocalizations {
       'en' => 'Ramadan starts today',
       'zh' => '斋月今天开始',
       'ja' => 'ラマダーン開始',
+      'ur' => 'رمضان آج سے شروع',
       _ => 'Ramadan starts today',
     };
   }
@@ -5412,6 +5919,7 @@ class AppLocalizations {
       'en' => 'Ramadan is here',
       'zh' => '斋月进行中',
       'ja' => 'ラマダーン中',
+      'ur' => 'رمضان آ گیا',
       _ => 'Ramadan is here',
     };
   }
@@ -5422,6 +5930,7 @@ class AppLocalizations {
       'en' => 'Ready for Ramadan?',
       'zh' => '准备好迎接斋月了吗？',
       'ja' => 'ラマダーンの準備はできましたか？',
+      'ur' => 'رمضان کے لیے تیار ہیں؟',
       _ => 'Ready for Ramadan?',
     };
   }
@@ -5432,6 +5941,7 @@ class AppLocalizations {
       'en' => 'Track fasting, tarawih, and Quran reading in one app.',
       'zh' => '在一个应用中记录斋戒、塔拉威和古兰经诵读。',
       'ja' => '断食・タラウィーフ・クルアーン読誦を一つのアプリで。',
+      'ur' => 'روزے، تراویح، اور قرآن کی تلاوت ایک ہی ایپ میں ٹریک کریں۔',
       _ => 'Track fasting, tarawih, and Quran reading in one app.',
     };
   }
@@ -5442,6 +5952,7 @@ class AppLocalizations {
       'en' => 'Try Ramadan Tracker',
       'zh' => '试试 Ramadan Tracker',
       'ja' => 'Ramadan Tracker を試す',
+      'ur' => 'Ramadan Tracker آزمائیں',
       _ => 'Try Ramadan Tracker',
     };
   }
@@ -5452,6 +5963,7 @@ class AppLocalizations {
       'en' => 'Open Ramadan Tracker',
       'zh' => '打开 Ramadan Tracker',
       'ja' => 'Ramadan Tracker を開く',
+      'ur' => 'Ramadan Tracker کھولیں',
       _ => 'Open Ramadan Tracker',
     };
   }
@@ -5473,6 +5985,7 @@ class AppLocalizations {
       'en' => 'Support',
       'zh' => '支持',
       'ja' => 'サポート',
+      'ur' => 'مدد',
       _ => 'Support',
     };
   }
@@ -5483,6 +5996,7 @@ class AppLocalizations {
       'en' => 'Legal',
       'zh' => '法律信息',
       'ja' => '法的情報',
+      'ur' => 'قانونی',
       _ => 'Legal',
     };
   }
@@ -5493,6 +6007,7 @@ class AppLocalizations {
       'en' => 'Feedback',
       'zh' => '反馈',
       'ja' => 'フィードバック',
+      'ur' => 'رائے',
       _ => 'Feedback',
     };
   }
@@ -5503,6 +6018,7 @@ class AppLocalizations {
       'en' => 'Data sources',
       'zh' => '数据来源',
       'ja' => 'データソース',
+      'ur' => 'ڈیٹا کے ذرائع',
       _ => 'Data sources',
     };
   }
@@ -5515,6 +6031,7 @@ class AppLocalizations {
         'Al-Quran and translations from Quran Foundation and QUL (Quranic Universal Library)',
       'zh' => '古兰经与翻译来自 Quran Foundation 与 QUL（Quranic Universal Library）',
       'ja' => 'クルアーンと翻訳: Quran Foundation および QUL（Quranic Universal Library）',
+      'ur' => 'القرآن اور تراجم Quran Foundation اور QUL (Quranic Universal Library) سے',
       _ =>
         'Al-Quran and translations from Quran Foundation and QUL (Quranic Universal Library)',
     };
@@ -5526,6 +6043,7 @@ class AppLocalizations {
       'en' => 'Al Quran Recitation Audio from EveryAyah',
       'zh' => '古兰经朗诵音频来自 EveryAyah',
       'ja' => 'クルアーン朗読音声: EveryAyah',
+      'ur' => 'القرآن کی تلاوت کی آڈیو EveryAyah سے',
       _ => 'Al Quran Recitation Audio from EveryAyah',
     };
   }
@@ -5536,6 +6054,7 @@ class AppLocalizations {
       'en' => 'Select Theme',
       'zh' => '选择主题',
       'ja' => 'テーマを選択',
+      'ur' => 'تھیم منتخب کریں',
       _ => 'Select Theme',
     };
   }
@@ -5546,6 +6065,7 @@ class AppLocalizations {
       'en' => 'System',
       'zh' => '系统',
       'ja' => 'システム',
+      'ur' => 'سسٹم',
       _ => 'System',
     };
   }
@@ -5556,6 +6076,7 @@ class AppLocalizations {
       'en' => 'Light',
       'zh' => '浅色',
       'ja' => 'ライト',
+      'ur' => 'ہلکا',
       _ => 'Light',
     };
   }
@@ -5566,6 +6087,7 @@ class AppLocalizations {
       'en' => 'Dark',
       'zh' => '深色',
       'ja' => 'ダーク',
+      'ur' => 'گہرا',
       _ => 'Dark',
     };
   }
@@ -5576,6 +6098,7 @@ class AppLocalizations {
       'en' => 'Support the developer',
       'zh' => '支持开发者',
       'ja' => '開発者をサポート',
+      'ur' => 'ڈویلپر کی مدد کریں',
       _ => 'Support the developer',
     };
   }
@@ -5587,6 +6110,7 @@ class AppLocalizations {
         'This is an optional external donation and does not unlock features.',
       'zh' => '这是可选的外部捐赠，不会解锁功能。',
       'ja' => 'これはオプションの外部寄付であり、機能のロックを解除しません。',
+      'ur' => 'یہ ایک اختیاری بیرونی عطیہ ہے اور اس سے کوئی فیچر نہیں کھلتا۔',
       _ =>
         'This is an optional external donation and does not unlock features.',
     };
@@ -5598,6 +6122,7 @@ class AppLocalizations {
       'en' => 'Suggest a feature',
       'zh' => '建议新功能',
       'ja' => '新機能を提案',
+      'ur' => 'فیچر تجویز کریں',
       _ => 'Suggest a feature',
     };
   }
@@ -5608,6 +6133,7 @@ class AppLocalizations {
       'en' => 'Send a feature idea to the team',
       'zh' => '向开发团队发送功能建议',
       'ja' => '開発チームに機能アイデアを送る',
+      'ur' => 'ٹیم کو فیچر کا خیال بھیجیں',
       _ => 'Send a feature idea to the team',
     };
   }
@@ -5618,6 +6144,7 @@ class AppLocalizations {
       'en' => 'Report a problem',
       'zh' => '报告问题',
       'ja' => '問題を報告',
+      'ur' => 'مسئلہ رپورٹ کریں',
       _ => 'Report a problem',
     };
   }
@@ -5628,6 +6155,7 @@ class AppLocalizations {
       'en' => 'Bugs, display issues, or unexpected behavior',
       'zh' => '错误、显示异常或意外行为',
       'ja' => 'バグ、表示の問題、想定外の動作',
+      'ur' => 'خرابیاں، ڈسپلے کے مسائل، یا غیر متوقع رویہ',
       _ => 'Bugs, display issues, or unexpected behavior',
     };
   }
@@ -5638,6 +6166,7 @@ class AppLocalizations {
       'en' => 'Report a problem',
       'zh' => '报告问题',
       'ja' => '問題を報告',
+      'ur' => 'مسئلہ رپورٹ کریں',
       _ => 'Report a problem',
     };
   }
@@ -5648,6 +6177,7 @@ class AppLocalizations {
       'en' => 'Suggest a feature',
       'zh' => '建议新功能',
       'ja' => '新機能を提案',
+      'ur' => 'فیچر تجویز کریں',
       _ => 'Suggest a feature',
     };
   }
@@ -5658,6 +6188,7 @@ class AppLocalizations {
       'en' => 'Report a problem',
       'zh' => '报告问题',
       'ja' => '問題を報告',
+      'ur' => 'مسئلہ رپورٹ کریں',
       _ => 'Report a problem',
     };
   }
@@ -5668,6 +6199,7 @@ class AppLocalizations {
       'en' => 'Title',
       'zh' => '标题',
       'ja' => 'タイトル',
+      'ur' => 'عنوان',
       _ => 'Title',
     };
   }
@@ -5678,6 +6210,7 @@ class AppLocalizations {
       'en' => 'e.g. Night mode for Mushaf',
       'zh' => '例如： Mushaf 夜间模式',
       'ja' => '例： Mushaf のナイトモード',
+      'ur' => 'مثلاً مصحف کے لیے نائٹ موڈ',
       _ => 'e.g. Night mode for Mushaf',
     };
   }
@@ -5688,6 +6221,7 @@ class AppLocalizations {
       'en' => 'e.g. Wrong tajweed color on QS 56:91',
       'zh' => '例如： 56:91 泰吉维德颜色错误',
       'ja' => '例： 56:91 のタジウィード色が誤り',
+      'ur' => 'مثلاً QS 56:91 پر تجوید کا غلط رنگ',
       _ => 'e.g. Wrong tajweed color on QS 56:91',
     };
   }
@@ -5698,6 +6232,7 @@ class AppLocalizations {
       'en' => 'Description',
       'zh' => '描述',
       'ja' => '説明',
+      'ur' => 'تفصیل',
       _ => 'Description',
     };
   }
@@ -5709,6 +6244,7 @@ class AppLocalizations {
       'en' => 'Describe in detail. For bugs, include steps to reproduce.',
       'zh' => '请详细说明。如是错误，请附上重现步骤。',
       'ja' => '詳しく記入してください。バグの場合は再現手順も。',
+      'ur' => 'تفصیل سے لکھیں۔ خرابی کی صورت میں اسے دہرانے کے مراحل بھی لکھیں۔',
       _ => 'Describe in detail. For bugs, include steps to reproduce.',
     };
   }
@@ -5719,6 +6255,7 @@ class AppLocalizations {
       'en' => 'Submit',
       'zh' => '提交',
       'ja' => '送信',
+      'ur' => 'بھیجیں',
       _ => 'Submit',
     };
   }
@@ -5729,6 +6266,7 @@ class AppLocalizations {
       'en' => 'Submitting…',
       'zh' => '提交中…',
       'ja' => '送信中…',
+      'ur' => 'بھیجا جا رہا ہے…',
       _ => 'Submitting…',
     };
   }
@@ -5739,6 +6277,7 @@ class AppLocalizations {
       'en' => 'Thank you! Your report was submitted.',
       'zh' => '谢谢！您的反馈已提交。',
       'ja' => 'ありがとうございます。報告を送信しました。',
+      'ur' => 'شکریہ! آپ کی رپورٹ بھیج دی گئی۔',
       _ => 'Thank you! Your report was submitted.',
     };
   }
@@ -5751,6 +6290,7 @@ class AppLocalizations {
         'Could not submit automatically. Your email app was opened as a fallback.',
       'zh' => '无法自动提交。已打开邮件应用作为备用方式。',
       'ja' => '自動送信できませんでした。メールアプリをフォールバックとして開きました。',
+      'ur' => 'خودکار طور پر نہیں بھیجا جا سکا۔ متبادل کے طور پر آپ کی ای میل ایپ کھول دی گئی۔',
       _ =>
         'Could not submit automatically. Your email app was opened as a fallback.',
     };
@@ -5762,6 +6302,7 @@ class AppLocalizations {
       'en' => 'Could not submit. Check your connection and try again.',
       'zh' => '提交失败。请检查网络连接后重试。',
       'ja' => '送信に失敗しました。接続を確認して再試行してください。',
+      'ur' => 'نہیں بھیجا جا سکا۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔',
       _ => 'Could not submit. Check your connection and try again.',
     };
   }
@@ -5772,6 +6313,7 @@ class AppLocalizations {
       'en' => 'Too many submissions. Please try again later.',
       'zh' => '提交次数过多，请稍后再试。',
       'ja' => '送信回数が多すぎます。しばらくしてから再試行してください。',
+      'ur' => 'بہت زیادہ بار بھیجا گیا۔ براہ کرم کچھ دیر بعد دوبارہ کوشش کریں۔',
       _ => 'Too many submissions. Please try again later.',
     };
   }
@@ -5782,6 +6324,7 @@ class AppLocalizations {
       'en' => 'Title is required',
       'zh' => '请填写标题',
       'ja' => 'タイトルは必須です',
+      'ur' => 'عنوان ضروری ہے',
       _ => 'Title is required',
     };
   }
@@ -5792,6 +6335,7 @@ class AppLocalizations {
       'en' => 'Description is required',
       'zh' => '请填写描述',
       'ja' => '説明は必須です',
+      'ur' => 'تفصیل ضروری ہے',
       _ => 'Description is required',
     };
   }
@@ -5802,6 +6346,7 @@ class AppLocalizations {
       'en' => 'Verse: QS {surah}:{ayah}',
       'zh' => '经文: {surah}:{ayah}',
       'ja' => '節: {surah}:{ayah}',
+      'ur' => 'آیت: QS {surah}:{ayah}',
       _ => 'Verse: QS {surah}:{ayah}',
     };
   }
@@ -5812,6 +6357,7 @@ class AppLocalizations {
       'en' => 'quran.com reference: {url}',
       'zh' => 'quran.com 参考: {url}',
       'ja' => 'quran.com 参照: {url}',
+      'ur' => 'quran.com حوالہ: {url}',
       _ => 'quran.com reference: {url}',
     };
   }
@@ -5822,6 +6368,7 @@ class AppLocalizations {
       'en' => 'Arabic text (in app):',
       'zh' => '阿拉伯文（应用中）:',
       'ja' => 'アラビア語（アプリ内）:',
+      'ur' => 'عربی متن (ایپ میں):',
       _ => 'Arabic text (in app):',
     };
   }
@@ -5832,6 +6379,7 @@ class AppLocalizations {
       'en' => 'App: {version}\nData: {dataVersion}',
       'zh' => '应用: {version}\n数据: {dataVersion}',
       'ja' => 'アプリ: {version}\nデータ: {dataVersion}',
+      'ur' => 'ایپ: {version}\nڈیٹا: {dataVersion}',
       _ => 'App: {version}\nData: {dataVersion}',
     };
   }
@@ -5842,6 +6390,7 @@ class AppLocalizations {
       'en' => 'Problem report — QS {surah}:{ayah}',
       'zh' => '问题报告 — {surah}:{ayah}',
       'ja' => '問題報告 — {surah}:{ayah}',
+      'ur' => 'مسئلے کی رپورٹ — QS {surah}:{ayah}',
       _ => 'Problem report — QS {surah}:{ayah}',
     };
   }
@@ -5852,6 +6401,7 @@ class AppLocalizations {
       'en' => 'Problem report — Quran Offline',
       'zh' => '问题报告 — Quran Offline',
       'ja' => '問題報告 — Quran Offline',
+      'ur' => 'مسئلے کی رپورٹ — Quran Offline',
       _ => 'Problem report — Quran Offline',
     };
   }
@@ -5862,6 +6412,7 @@ class AppLocalizations {
       'en' => 'Feature request — Quran Offline',
       'zh' => '功能建议 — Quran Offline',
       'ja' => '機能提案 — Quran Offline',
+      'ur' => 'فیچر کی درخواست — Quran Offline',
       _ => 'Feature request — Quran Offline',
     };
   }
@@ -5872,6 +6423,7 @@ class AppLocalizations {
       'en' => 'Feature request — Quran Offline',
       'zh' => '功能建议 — Quran Offline',
       'ja' => '機能提案 — Quran Offline',
+      'ur' => 'فیچر کی درخواست — Quran Offline',
       _ => 'Feature request — Quran Offline',
     };
   }
@@ -5882,6 +6434,7 @@ class AppLocalizations {
       'en' => 'Problem report — Quran Offline',
       'zh' => '问题报告 — Quran Offline',
       'ja' => '問題報告 — Quran Offline',
+      'ur' => 'مسئلے کی رپورٹ — Quran Offline',
       _ => 'Problem report — Quran Offline',
     };
   }
@@ -5892,6 +6445,7 @@ class AppLocalizations {
       'en' => 'Could not submit or open email app',
       'zh' => '无法提交或打开邮件应用',
       'ja' => '送信またはメールアプリを開けませんでした',
+      'ur' => 'نہ بھیجا جا سکا اور نہ ای میل ایپ کھل سکی',
       _ => 'Could not submit or open email app',
     };
   }
@@ -5902,6 +6456,7 @@ class AppLocalizations {
       'en' => 'Note',
       'zh' => '笔记',
       'ja' => 'メモ',
+      'ur' => 'نوٹ',
       _ => 'Note',
     };
   }
@@ -5912,6 +6467,7 @@ class AppLocalizations {
       'en' => 'Write a note for this verse...',
       'zh' => '为这节经文写笔记...',
       'ja' => 'この節のメモを書く...',
+      'ur' => 'اس آیت کے لیے نوٹ لکھیں...',
       _ => 'Write a note for this verse...',
     };
   }
@@ -5922,6 +6478,7 @@ class AppLocalizations {
       'en' => 'Delete note?',
       'zh' => '删除笔记？',
       'ja' => 'メモを削除しますか？',
+      'ur' => 'نوٹ حذف کریں؟',
       _ => 'Delete note?',
     };
   }
@@ -5932,6 +6489,7 @@ class AppLocalizations {
       'en' => 'This note will be permanently deleted.',
       'zh' => '此笔记将被永久删除。',
       'ja' => 'このメモは完全に削除されます。',
+      'ur' => 'یہ نوٹ مستقل طور پر حذف ہو جائے گا۔',
       _ => 'This note will be permanently deleted.',
     };
   }
@@ -5942,6 +6500,7 @@ class AppLocalizations {
       'en' => 'Select Highlight Color',
       'zh' => '选择高亮颜色',
       'ja' => 'ハイライト色を選択',
+      'ur' => 'ہائی لائٹ کا رنگ منتخب کریں',
       _ => 'Select Highlight Color',
     };
   }
@@ -5952,6 +6511,7 @@ class AppLocalizations {
       'en' => 'Remove Highlight',
       'zh' => '移除高亮',
       'ja' => 'ハイライトを削除',
+      'ur' => 'ہائی لائٹ ہٹائیں',
       _ => 'Remove Highlight',
     };
   }
@@ -5962,6 +6522,7 @@ class AppLocalizations {
       'en' => 'Save',
       'zh' => '保存',
       'ja' => '保存',
+      'ur' => 'محفوظ کریں',
       _ => 'Save',
     };
   }
@@ -5972,6 +6533,7 @@ class AppLocalizations {
       'en' => 'Cancel',
       'zh' => '取消',
       'ja' => 'キャンセル',
+      'ur' => 'منسوخ کریں',
       _ => 'Cancel',
     };
   }
@@ -5982,6 +6544,7 @@ class AppLocalizations {
       'en' => 'Delete',
       'zh' => '删除',
       'ja' => '削除',
+      'ur' => 'حذف کریں',
       _ => 'Delete',
     };
   }
@@ -5993,6 +6556,7 @@ class AppLocalizations {
       'en' => 'Folder',
       'zh' => '文件夹',
       'ja' => 'フォルダ',
+      'ur' => 'فولڈر',
       _ => 'Folder',
     };
   }
@@ -6003,6 +6567,7 @@ class AppLocalizations {
       'en' => 'Tag',
       'zh' => '标签',
       'ja' => 'タグ',
+      'ur' => 'ٹیگ',
       _ => 'Tag',
     };
   }
@@ -6013,6 +6578,7 @@ class AppLocalizations {
       'en' => 'Color',
       'zh' => '颜色',
       'ja' => '色',
+      'ur' => 'رنگ',
       _ => 'Color',
     };
   }
@@ -6023,6 +6589,7 @@ class AppLocalizations {
       'en' => 'Note',
       'zh' => '笔记',
       'ja' => 'メモ',
+      'ur' => 'نوٹ',
       _ => 'Note',
     };
   }
@@ -6033,6 +6600,7 @@ class AppLocalizations {
       'en' => 'Organize Bookmark',
       'zh' => '整理书签',
       'ja' => 'ブックマークを整理',
+      'ur' => 'بُک مارک ترتیب دیں',
       _ => 'Organize Bookmark',
     };
   }
@@ -6043,6 +6611,7 @@ class AppLocalizations {
       'en' => 'Sort by',
       'zh' => '排序方式',
       'ja' => '並び替え',
+      'ur' => 'ترتیب بلحاظ',
       _ => 'Sort by',
     };
   }
@@ -6053,6 +6622,7 @@ class AppLocalizations {
       'en' => 'Filter by',
       'zh' => '筛选方式',
       'ja' => 'フィルター',
+      'ur' => 'فلٹر بلحاظ',
       _ => 'Filter by',
     };
   }
@@ -6063,6 +6633,7 @@ class AppLocalizations {
       'en' => 'Date',
       'zh' => '日期',
       'ja' => '日付',
+      'ur' => 'تاریخ',
       _ => 'Date',
     };
   }
@@ -6073,6 +6644,7 @@ class AppLocalizations {
       'en' => 'Surah',
       'zh' => '章节',
       'ja' => 'スーラ',
+      'ur' => 'سورہ',
       _ => 'Surah',
     };
   }
@@ -6083,6 +6655,7 @@ class AppLocalizations {
       'en' => 'Category',
       'zh' => '类别',
       'ja' => 'カテゴリ',
+      'ur' => 'زمرہ',
       _ => 'Category',
     };
   }
@@ -6093,6 +6666,7 @@ class AppLocalizations {
       'en' => 'All',
       'zh' => '全部',
       'ja' => 'すべて',
+      'ur' => 'سب',
       _ => 'All',
     };
   }
@@ -6103,6 +6677,7 @@ class AppLocalizations {
       'en' => 'Folder',
       'zh' => '文件夹',
       'ja' => 'フォルダ',
+      'ur' => 'فولڈر',
       _ => 'Folder',
     };
   }
@@ -6113,6 +6688,7 @@ class AppLocalizations {
       'en' => 'Tag',
       'zh' => '标签',
       'ja' => 'タグ',
+      'ur' => 'ٹیگ',
       _ => 'Tag',
     };
   }
@@ -6124,6 +6700,7 @@ class AppLocalizations {
       'en' => 'Text Settings',
       'zh' => '文本设置',
       'ja' => 'テキスト設定',
+      'ur' => 'متن کی ترتیبات',
       _ => 'Text Settings',
     };
   }
@@ -6134,6 +6711,7 @@ class AppLocalizations {
       'en' => 'Arabic Font Size',
       'zh' => '阿拉伯文字体大小',
       'ja' => 'アラビア文字フォントサイズ',
+      'ur' => 'عربی فونٹ کا سائز',
       _ => 'Arabic Font Size',
     };
   }
@@ -6144,6 +6722,7 @@ class AppLocalizations {
       'en' => 'Translation Font Size',
       'zh' => '翻译字体大小',
       'ja' => '翻訳フォントサイズ',
+      'ur' => 'ترجمے کے فونٹ کا سائز',
       _ => 'Translation Font Size',
     };
   }
@@ -6154,6 +6733,7 @@ class AppLocalizations {
       'en' => 'Size',
       'zh' => '大小',
       'ja' => 'サイズ',
+      'ur' => 'سائز',
       _ => 'Size',
     };
   }
@@ -6164,6 +6744,7 @@ class AppLocalizations {
       'en' => 'Apply',
       'zh' => '应用',
       'ja' => '適用',
+      'ur' => 'لاگو کریں',
       _ => 'Apply',
     };
   }
@@ -6174,6 +6755,7 @@ class AppLocalizations {
       'en' => 'Two-page view',
       'zh' => '双页显示',
       'ja' => '2ページ表示',
+      'ur' => 'دو صفحات کا منظر',
       _ => 'Two-page view',
     };
   }
@@ -6184,6 +6766,7 @@ class AppLocalizations {
       'en' => 'Mushaf display',
       'zh' => '古兰经显示',
       'ja' => 'ムスハフの表示',
+      'ur' => 'مصحف کا ڈسپلے',
       _ => 'Mushaf display',
     };
   }
@@ -6194,6 +6777,7 @@ class AppLocalizations {
       'en' => 'Mushaf page turn',
       'zh' => '古兰经页面翻页效果',
       'ja' => 'ムスハフのページめくり効果',
+      'ur' => 'مصحف کا صفحہ پلٹنا',
       _ => 'Mushaf page turn',
     };
   }
@@ -6204,6 +6788,7 @@ class AppLocalizations {
       'en' => 'Choose how pages change while you read the Mushaf.',
       'zh' => '选择阅读古兰经时页面切换的方式。',
       'ja' => 'ムスハフを読むときのページの切り替え方を選びます。',
+      'ur' => 'منتخب کریں کہ مصحف پڑھتے وقت صفحات کیسے بدلیں۔',
       _ => 'Choose how pages change while you read the Mushaf.',
     };
   }
@@ -6214,6 +6799,7 @@ class AppLocalizations {
       'en' => 'Like a book',
       'zh' => '翻书',
       'ja' => '本のように',
+      'ur' => 'کتاب کی طرح',
       _ => 'Like a book',
     };
   }
@@ -6224,6 +6810,7 @@ class AppLocalizations {
       'en' => 'Slide',
       'zh' => '滑动',
       'ja' => 'スライド',
+      'ur' => 'سلائیڈ',
       _ => 'Slide',
     };
   }
@@ -6234,6 +6821,7 @@ class AppLocalizations {
       'en' => 'Instant',
       'zh' => '即时',
       'ja' => 'すぐに',
+      'ur' => 'فوری',
       _ => 'Instant',
     };
   }
@@ -6246,6 +6834,7 @@ class AppLocalizations {
         'Pages curl and turn like a printed mushaf. Best on foldables and tablets.',
       'zh' => '页面像印刷版古兰经一样卷曲翻动。最适合折叠屏手机和平板。',
       'ja' => '印刷されたムスハフのようにページが曲がってめくれます。折りたたみスマホやタブレットに最適です。',
+      'ur' => 'صفحات چھپے ہوئے مصحف کی طرح مڑ کر پلٹتے ہیں۔ فولڈ ایبل فونز اور ٹیبلیٹس پر بہترین۔',
       _ =>
         'Pages curl and turn like a printed mushaf. Best on foldables and tablets.',
     };
@@ -6257,6 +6846,7 @@ class AppLocalizations {
       'en' => 'Pages slide sideways.',
       'zh' => '页面横向滑动。',
       'ja' => 'ページが横にスライドします。',
+      'ur' => 'صفحات ایک طرف کو سلائیڈ ہوتے ہیں۔',
       _ => 'Pages slide sideways.',
     };
   }
@@ -6267,6 +6857,7 @@ class AppLocalizations {
       'en' => 'Pages change instantly, without animation.',
       'zh' => '页面立即切换，没有动画。',
       'ja' => 'アニメーションなしで、すぐにページが切り替わります。',
+      'ur' => 'صفحات بغیر اینیمیشن کے فوراً بدل جاتے ہیں۔',
       _ => 'Pages change instantly, without animation.',
     };
   }
@@ -6280,6 +6871,8 @@ class AppLocalizations {
           'like a printed mushaf.',
       'zh' => '屏幕足够宽时，像纸质 mushaf 一样并排显示两页。',
       'ja' => '画面が十分に広いとき、紙のムスハフのように2ページを並べて表示します。',
+      'ur' => 'جب اسکرین کافی چوڑی ہو تو دو صفحات ساتھ ساتھ پڑھیں، '
+          'چھپے ہوئے مصحف کی طرح۔',
       _ => 'Read two pages side by side when the screen is wide enough, '
           'like a printed mushaf.',
     };
@@ -6291,6 +6884,7 @@ class AppLocalizations {
       'en' => 'Transliteration style',
       'zh' => '音译样式',
       'ja' => '音訳スタイル',
+      'ur' => 'لاطینی تلفظ کا انداز',
       _ => 'Transliteration style',
     };
   }
@@ -6301,6 +6895,7 @@ class AppLocalizations {
       'en' => 'Without tajweed',
       'zh' => '无泰吉威德',
       'ja' => 'タジウィードなし',
+      'ur' => 'تجوید کے بغیر',
       _ => 'Without tajweed',
     };
   }
@@ -6311,6 +6906,7 @@ class AppLocalizations {
       'en' => 'Readable (Recommended)',
       'zh' => '易读（推荐）',
       'ja' => '読みやすい（推奨）',
+      'ur' => 'آسانی سے پڑھنے کے قابل (تجویز کردہ)',
       _ => 'Readable (Recommended)',
     };
   }
@@ -6321,6 +6917,7 @@ class AppLocalizations {
       'en' => 'Raw (exact text)',
       'zh' => '原始文本',
       'ja' => 'そのまま',
+      'ur' => 'خام (اصل متن)',
       _ => 'Raw (exact text)',
     };
   }
@@ -6331,6 +6928,7 @@ class AppLocalizations {
       'en' => 'Transliteration source',
       'zh' => '音译来源',
       'ja' => '音訳ソース',
+      'ur' => 'لاطینی تلفظ کا ماخذ',
       _ => 'Transliteration source',
     };
   }
@@ -6341,6 +6939,7 @@ class AppLocalizations {
       'en' => 'Tajweed',
       'zh' => '塔吉维德',
       'ja' => 'タジウィード',
+      'ur' => 'تجوید',
       _ => 'Tajweed',
     };
   }
@@ -6351,6 +6950,7 @@ class AppLocalizations {
       'en' => 'Pronunciation with tajweed · recommended',
       'zh' => '符合塔吉维德发音 · 推荐',
       'ja' => 'タジウィードに沿った発音 · 推奨',
+      'ur' => 'تجوید کے ساتھ تلفظ · تجویز کردہ',
       _ => 'Pronunciation with tajweed · recommended',
     };
   }
@@ -6361,6 +6961,7 @@ class AppLocalizations {
       'en' => 'Easy to read',
       'zh' => '易读',
       'ja' => '読みやすい',
+      'ur' => 'پڑھنے میں آسان',
       _ => 'Easy to read',
     };
   }
@@ -6371,6 +6972,7 @@ class AppLocalizations {
       'en' => 'Smooth Latin without tajweed marks',
       'zh' => '无塔吉维德标记的流畅拉丁转写',
       'ja' => 'タジウィード記号なしの読みやすいラテン',
+      'ur' => 'تجوید کی علامات کے بغیر رواں لاطینی',
       _ => 'Smooth Latin without tajweed marks',
     };
   }
@@ -6382,6 +6984,7 @@ class AppLocalizations {
       'en' => 'Without tajweed',
       'zh' => '无泰吉威德',
       'ja' => 'タジウィードなし',
+      'ur' => 'تجوید کے بغیر',
       _ => 'Without tajweed',
     };
   }
@@ -6392,6 +6995,7 @@ class AppLocalizations {
       'en' => 'Transliteration',
       'zh' => '音译',
       'ja' => '音訳',
+      'ur' => 'لاطینی تلفظ',
       _ => 'Transliteration',
     };
   }
@@ -6402,6 +7006,7 @@ class AppLocalizations {
       'en' => 'Indonesian',
       'zh' => '印度尼西亚语',
       'ja' => 'インドネシア語',
+      'ur' => 'انڈونیشیائی',
       _ => 'Indonesian',
     };
   }
@@ -6412,6 +7017,7 @@ class AppLocalizations {
       'en' => 'English',
       'zh' => '英语',
       'ja' => '英語',
+      'ur' => 'انگریزی',
       _ => 'English',
     };
   }
@@ -6422,6 +7028,7 @@ class AppLocalizations {
       'en' => 'Chinese',
       'zh' => '中文',
       'ja' => '中国語',
+      'ur' => 'چینی',
       _ => 'Chinese',
     };
   }
@@ -6432,6 +7039,7 @@ class AppLocalizations {
       'en' => 'Urdu',
       'zh' => '乌尔都语',
       'ja' => 'ウルドゥー語',
+      'ur' => 'اردو',
       _ => 'Urdu',
     };
   }
@@ -6442,6 +7050,7 @@ class AppLocalizations {
       'en' => 'Japanese',
       'zh' => '日语',
       'ja' => '日本語',
+      'ur' => 'جاپانی',
       _ => 'Japanese',
     };
   }
@@ -6452,6 +7061,7 @@ class AppLocalizations {
       'en' => 'Your personal notes',
       'zh' => '您的个人笔记',
       'ja' => 'あなたの個人的なメモ',
+      'ur' => 'آپ کے ذاتی نوٹس',
       _ => 'Your personal notes',
     };
   }
@@ -6462,6 +7072,7 @@ class AppLocalizations {
       'en' => 'Search notes...',
       'zh' => '搜索笔记...',
       'ja' => 'メモを検索...',
+      'ur' => 'نوٹس تلاش کریں...',
       _ => 'Search notes...',
     };
   }
@@ -6472,6 +7083,7 @@ class AppLocalizations {
       'en' => 'No notes yet',
       'zh' => '还没有笔记',
       'ja' => 'メモがまだありません',
+      'ur' => 'ابھی کوئی نوٹ نہیں',
       _ => 'No notes yet',
     };
   }
@@ -6482,6 +7094,7 @@ class AppLocalizations {
       'en' => 'No results found',
       'zh' => '未找到结果',
       'ja' => '結果が見つかりません',
+      'ur' => 'کوئی نتیجہ نہیں ملا',
       _ => 'No results found',
     };
   }
@@ -6492,6 +7105,7 @@ class AppLocalizations {
       'en' => 'Notes',
       'zh' => '笔记',
       'ja' => 'メモ',
+      'ur' => 'نوٹس',
       _ => 'Notes',
     };
   }
@@ -6502,6 +7116,7 @@ class AppLocalizations {
       'en' => 'Highlights',
       'zh' => '高亮',
       'ja' => 'ハイライト',
+      'ur' => 'ہائی لائٹس',
       _ => 'Highlights',
     };
   }
@@ -6512,6 +7127,7 @@ class AppLocalizations {
       'en' => 'Search highlights...',
       'zh' => '搜索高亮...',
       'ja' => 'ハイライトを検索...',
+      'ur' => 'ہائی لائٹس تلاش کریں...',
       _ => 'Search highlights...',
     };
   }
@@ -6522,6 +7138,7 @@ class AppLocalizations {
       'en' => 'No highlights yet',
       'zh' => '还没有高亮',
       'ja' => 'ハイライトがまだありません',
+      'ur' => 'ابھی کوئی ہائی لائٹ نہیں',
       _ => 'No highlights yet',
     };
   }
@@ -6532,6 +7149,7 @@ class AppLocalizations {
       'en' => 'No results found',
       'zh' => '未找到结果',
       'ja' => '結果が見つかりません',
+      'ur' => 'کوئی نتیجہ نہیں ملا',
       _ => 'No results found',
     };
   }
@@ -6542,6 +7160,7 @@ class AppLocalizations {
       'en' => 'Your personal collection',
       'zh' => '您的个人收藏',
       'ja' => 'あなたの個人的なコレクション',
+      'ur' => 'آپ کا ذاتی مجموعہ',
       _ => 'Your personal collection',
     };
   }
@@ -6552,6 +7171,7 @@ class AppLocalizations {
       'en' => 'Prayers, science, names of Allah, life themes',
       'zh' => '祈祷、科学、真主美名、生活主题',
       'ja' => '祈り、科学、アッラーの美名、生活のテーマ',
+      'ur' => 'دعائیں، سائنس، اللہ کے نام، زندگی کے موضوعات',
       _ => 'Prayers, science, names of Allah, life themes',
     };
   }
@@ -6562,6 +7182,7 @@ class AppLocalizations {
       'en' => 'My Library',
       'zh' => '我的图书馆',
       'ja' => 'マイライブラリ',
+      'ur' => 'میرا مجموعہ',
       _ => 'My Library',
     };
   }
@@ -6572,6 +7193,7 @@ class AppLocalizations {
       'en' => 'Library',
       'zh' => '收藏',
       'ja' => 'ライブラリ',
+      'ur' => 'مجموعہ',
       _ => 'Library',
     };
   }
@@ -6582,6 +7204,7 @@ class AppLocalizations {
       'en' => 'Settings',
       'zh' => '设置',
       'ja' => '設定',
+      'ur' => 'ترتیبات',
       _ => 'Settings',
     };
   }
@@ -6592,6 +7215,7 @@ class AppLocalizations {
       'en' => 'Explore',
       'zh' => '探索',
       'ja' => '探求',
+      'ur' => 'دریافت',
       _ => 'Explore',
     };
   }
@@ -6602,6 +7226,7 @@ class AppLocalizations {
       'en' => 'Search all collections...',
       'zh' => '搜索所有收藏...',
       'ja' => 'すべてのコレクションを検索...',
+      'ur' => 'تمام مجموعوں میں تلاش کریں...',
       _ => 'Search all collections...',
     };
   }
@@ -6612,6 +7237,7 @@ class AppLocalizations {
       'en' => 'No results found',
       'zh' => '未找到结果',
       'ja' => '結果が見つかりません',
+      'ur' => 'کوئی نتیجہ نہیں ملا',
       _ => 'No results found',
     };
   }
@@ -6623,6 +7249,7 @@ class AppLocalizations {
       'en' => 'Highlight Color Guide',
       'zh' => '高亮颜色指南',
       'ja' => 'ハイライトカラーガイド',
+      'ur' => 'ہائی لائٹ کے رنگوں کی رہنمائی',
       _ => 'Highlight Color Guide',
     };
   }
@@ -6635,6 +7262,7 @@ class AppLocalizations {
         'The following colors can be used to categorize verses you highlight:',
       'zh' => '以下颜色可用于对您高亮的经文进行分类：',
       'ja' => '次の色を使用して、ハイライトした節を分類できます：',
+      'ur' => 'آپ جن آیات کو ہائی لائٹ کرتے ہیں انہیں درجہ بند کرنے کے لیے یہ رنگ استعمال کیے جا سکتے ہیں:',
       _ =>
         'The following colors can be used to categorize verses you highlight:',
     };
@@ -6648,6 +7276,7 @@ class AppLocalizations {
         'Use different colors to organize and categorize your important verses.',
       'zh' => '使用不同的颜色来组织和分类您的重要经文。',
       'ja' => '異なる色を使用して、重要な節を整理して分類します。',
+      'ur' => 'اپنی اہم آیات کو ترتیب دینے اور درجہ بند کرنے کے لیے مختلف رنگ استعمال کریں۔',
       _ =>
         'Use different colors to organize and categorize your important verses.',
     };
@@ -6659,6 +7288,7 @@ class AppLocalizations {
       'en' => 'Got it',
       'zh' => '知道了',
       'ja' => '了解しました',
+      'ur' => 'سمجھ گیا',
       _ => 'Got it',
     };
   }
@@ -6670,6 +7300,7 @@ class AppLocalizations {
       'en' => 'Yellow',
       'zh' => '黄色',
       'ja' => '黄色',
+      'ur' => 'پیلا',
       _ => 'Yellow',
     };
   }
@@ -6680,6 +7311,7 @@ class AppLocalizations {
       'en' => 'Favorite or important verses',
       'zh' => '收藏或重要经文',
       'ja' => 'お気に入りまたは重要な節',
+      'ur' => 'پسندیدہ یا اہم آیات',
       _ => 'Favorite or important verses',
     };
   }
@@ -6690,6 +7322,7 @@ class AppLocalizations {
       'en' => 'Orange',
       'zh' => '橙色',
       'ja' => 'オレンジ',
+      'ur' => 'نارنجی',
       _ => 'Orange',
     };
   }
@@ -6700,6 +7333,7 @@ class AppLocalizations {
       'en' => 'Inspiring or motivating verses',
       'zh' => '鼓舞或激励的经文',
       'ja' => 'インスピレーションを与えるまたは動機付けする節',
+      'ur' => 'متاثر کن یا حوصلہ افزا آیات',
       _ => 'Inspiring or motivating verses',
     };
   }
@@ -6710,6 +7344,7 @@ class AppLocalizations {
       'en' => 'Pink',
       'zh' => '粉色',
       'ja' => 'ピンク',
+      'ur' => 'گلابی',
       _ => 'Pink',
     };
   }
@@ -6720,6 +7355,7 @@ class AppLocalizations {
       'en' => 'Verses about love and compassion',
       'zh' => '关于爱与慈悲的经文',
       'ja' => '愛と慈悲についての節',
+      'ur' => 'محبت اور رحمت کے بارے میں آیات',
       _ => 'Verses about love and compassion',
     };
   }
@@ -6730,6 +7366,7 @@ class AppLocalizations {
       'en' => 'Red',
       'zh' => '红色',
       'ja' => '赤',
+      'ur' => 'سرخ',
       _ => 'Red',
     };
   }
@@ -6740,6 +7377,7 @@ class AppLocalizations {
       'en' => 'Important verses or warnings',
       'zh' => '重要经文或警告',
       'ja' => '重要な節または警告',
+      'ur' => 'اہم آیات یا تنبیہات',
       _ => 'Important verses or warnings',
     };
   }
@@ -6750,6 +7388,7 @@ class AppLocalizations {
       'en' => 'Purple',
       'zh' => '紫色',
       'ja' => '紫',
+      'ur' => 'جامنی',
       _ => 'Purple',
     };
   }
@@ -6760,6 +7399,7 @@ class AppLocalizations {
       'en' => 'Verses to memorize or study',
       'zh' => '需要记忆或学习的经文',
       'ja' => '暗記または学習する節',
+      'ur' => 'حفظ یا مطالعے کی آیات',
       _ => 'Verses to memorize or study',
     };
   }
@@ -6770,6 +7410,7 @@ class AppLocalizations {
       'en' => 'Blue',
       'zh' => '蓝色',
       'ja' => '青',
+      'ur' => 'نیلا',
       _ => 'Blue',
     };
   }
@@ -6780,6 +7421,7 @@ class AppLocalizations {
       'en' => 'Verses about knowledge or wisdom',
       'zh' => '关于知识或智慧的经文',
       'ja' => '知識や知恵についての節',
+      'ur' => 'علم یا حکمت سے متعلق آیات',
       _ => 'Verses about knowledge or wisdom',
     };
   }
@@ -6790,6 +7432,7 @@ class AppLocalizations {
       'en' => 'Cyan',
       'zh' => '青色',
       'ja' => 'シアン',
+      'ur' => 'فیروزی',
       _ => 'Cyan',
     };
   }
@@ -6800,6 +7443,7 @@ class AppLocalizations {
       'en' => 'Verses about tranquility or peace',
       'zh' => '关于宁静或和平的经文',
       'ja' => '静けさや平和についての節',
+      'ur' => 'سکون یا امن سے متعلق آیات',
       _ => 'Verses about tranquility or peace',
     };
   }
@@ -6810,6 +7454,7 @@ class AppLocalizations {
       'en' => 'Green',
       'zh' => '绿色',
       'ja' => '緑',
+      'ur' => 'سبز',
       _ => 'Green',
     };
   }
@@ -6820,6 +7465,7 @@ class AppLocalizations {
       'en' => 'Verses about hope or success',
       'zh' => '关于希望或成功的经文',
       'ja' => '希望や成功についての節',
+      'ur' => 'امید یا کامیابی سے متعلق آیات',
       _ => 'Verses about hope or success',
     };
   }
@@ -6830,6 +7476,7 @@ class AppLocalizations {
       'en' => 'Teal',
       'zh' => '青绿色',
       'ja' => 'ティール',
+      'ur' => 'نیلگوں سبز',
       _ => 'Teal',
     };
   }
@@ -6840,6 +7487,7 @@ class AppLocalizations {
       'en' => 'Verses about nature or creation',
       'zh' => '关于自然或创造的经文',
       'ja' => '自然や創造についての節',
+      'ur' => 'فطرت یا تخلیق سے متعلق آیات',
       _ => 'Verses about nature or creation',
     };
   }
@@ -6850,6 +7498,7 @@ class AppLocalizations {
       'en' => 'Other',
       'zh' => '其他',
       'ja' => 'その他',
+      'ur' => 'دیگر',
       _ => 'Other',
     };
   }
@@ -6860,6 +7509,7 @@ class AppLocalizations {
       'en' => 'Your custom category',
       'zh' => '您的自定义类别',
       'ja' => 'カスタムカテゴリ',
+      'ur' => 'آپ کی اپنی زمرہ بندی',
       _ => 'Your custom category',
     };
   }
@@ -6870,6 +7520,7 @@ class AppLocalizations {
       'en' => 'selected',
       'zh' => '已选择',
       'ja' => '選択済み',
+      'ur' => 'منتخب',
       _ => 'selected',
     };
   }
@@ -6881,6 +7532,7 @@ class AppLocalizations {
       'en' => 'Allah Subhanahu Wa Ta\'ala says:',
       'zh' => '真主说：',
       'ja' => 'アッラーは仰せられました：',
+      'ur' => 'اللہ سبحانہ و تعالیٰ فرماتا ہے:',
       _ => 'Allah Subhanahu Wa Ta\'ala says:',
     };
   }
@@ -6892,6 +7544,7 @@ class AppLocalizations {
       'en' => 'Ayah',
       'zh' => '节',
       'ja' => '節',
+      'ur' => 'آیت',
       _ => 'Ayah',
     };
   }
@@ -6902,6 +7555,7 @@ class AppLocalizations {
       'en' => 'Reader',
       'zh' => '阅读',
       'ja' => 'リーダー',
+      'ur' => 'ریڈر',
       _ => 'Reader',
     };
   }
@@ -6912,6 +7566,7 @@ class AppLocalizations {
       'en' => 'Select a surah, juz, or page to read',
       'zh' => '选择章节、卷或页开始阅读',
       'ja' => 'スーラ、ジュズ、またはページを選んで読み始めてください',
+      'ur' => 'پڑھنے کے لیے سورہ، پارہ یا صفحہ منتخب کریں',
       _ => 'Select a surah, juz, or page to read',
     };
   }
@@ -6922,6 +7577,7 @@ class AppLocalizations {
       'en' => 'Go to ayah',
       'zh' => '跳转到节',
       'ja' => '節へ移動',
+      'ur' => 'آیت پر جائیں',
       _ => 'Go to ayah',
     };
   }
@@ -6932,6 +7588,7 @@ class AppLocalizations {
       'en' => 'Go to which ayah?',
       'zh' => '跳转到第几节？',
       'ja' => 'どの節へ移動しますか？',
+      'ur' => 'کس آیت پر جانا ہے؟',
       _ => 'Go to which ayah?',
     };
   }
@@ -6947,6 +7604,7 @@ class AppLocalizations {
         'Currently on ayah $currentAyah. Choose a number from 1–$verseCount.',
       'zh' => '当前在第 $currentAyah 节。请选择 1–$verseCount。',
       'ja' => '現在 $currentAyah 節です。1–$verseCount から選んでください。',
+      'ur' => 'ابھی آیت $currentAyah پر ہیں۔ 1–$verseCount میں سے کوئی نمبر چنیں۔',
       _ =>
         'Currently on ayah $currentAyah. Choose a number from 1–$verseCount.',
     };
@@ -6958,6 +7616,7 @@ class AppLocalizations {
       'en' => 'Start',
       'zh' => '开头',
       'ja' => '冒頭',
+      'ur' => 'شروع',
       _ => 'Start',
     };
   }
@@ -6968,6 +7627,7 @@ class AppLocalizations {
       'en' => 'Middle',
       'zh' => '中间',
       'ja' => '中間',
+      'ur' => 'درمیان',
       _ => 'Middle',
     };
   }
@@ -6978,6 +7638,7 @@ class AppLocalizations {
       'en' => 'End',
       'zh' => '末尾',
       'ja' => '末尾',
+      'ur' => 'آخر',
       _ => 'End',
     };
   }
@@ -6988,6 +7649,7 @@ class AppLocalizations {
       'en' => 'Ayat al-Kursi',
       'zh' => '宝座节',
       'ja' => 'アーヤトゥル・クルスィー',
+      'ur' => 'آیت الکرسی',
       _ => 'Ayat al-Kursi',
     };
   }
@@ -6998,6 +7660,7 @@ class AppLocalizations {
       'en' => 'Jump to ayah $ayahNo',
       'zh' => '跳转到第 $ayahNo 节',
       'ja' => '第 $ayahNo 節へ移動',
+      'ur' => 'آیت $ayahNo پر جائیں',
       _ => 'Jump to ayah $ayahNo',
     };
   }
@@ -7011,6 +7674,7 @@ class AppLocalizations {
           'en' => 'Highlight',
           'zh' => '高亮',
           'ja' => 'ハイライト',
+          'ur' => 'ہائی لائٹ',
           _ => 'Highlight',
         },
       'change_highlight' => switch (language) {
@@ -7018,6 +7682,7 @@ class AppLocalizations {
           'en' => 'Change highlight',
           'zh' => '更改高亮',
           'ja' => 'ハイライトを変更',
+          'ur' => 'ہائی لائٹ تبدیل کریں',
           _ => 'Change highlight',
         },
       'add_note' => switch (language) {
@@ -7025,6 +7690,7 @@ class AppLocalizations {
           'en' => 'Add note',
           'zh' => '添加笔记',
           'ja' => 'メモを追加',
+          'ur' => 'نوٹ شامل کریں',
           _ => 'Add note',
         },
       'edit_note' => switch (language) {
@@ -7032,6 +7698,7 @@ class AppLocalizations {
           'en' => 'Edit note',
           'zh' => '编辑笔记',
           'ja' => 'メモを編集',
+          'ur' => 'نوٹ میں ترمیم کریں',
           _ => 'Edit note',
         },
       'bookmark' => switch (language) {
@@ -7039,6 +7706,7 @@ class AppLocalizations {
           'en' => 'Bookmark',
           'zh' => '添加书签',
           'ja' => 'ブックマークに追加',
+          'ur' => 'بُک مارک',
           _ => 'Bookmark',
         },
       'remove_bookmark' => switch (language) {
@@ -7046,6 +7714,7 @@ class AppLocalizations {
           'en' => 'Remove bookmark',
           'zh' => '移除书签',
           'ja' => 'ブックマークを解除',
+          'ur' => 'بُک مارک ہٹائیں',
           _ => 'Remove bookmark',
         },
       _ => key,
@@ -7058,6 +7727,7 @@ class AppLocalizations {
       'en' => 'Share',
       'zh' => '分享',
       'ja' => '共有',
+      'ur' => 'شیئر کریں',
       _ => 'Share',
     };
   }
@@ -7068,6 +7738,7 @@ class AppLocalizations {
       'en' => 'Get it free on Google Play',
       'zh' => '在 Google Play 免费下载',
       'ja' => 'Google Playで無料ダウンロード',
+      'ur' => 'Google Play پر مفت حاصل کریں',
       _ => 'Get it free on Google Play',
     };
   }
@@ -7079,6 +7750,7 @@ class AppLocalizations {
       'en' => 'Read the Quran offline by Surah, Juz, or Page with translation',
       'zh' => '离线按章节、卷或页阅读古兰经，附带翻译',
       'ja' => 'スーラ・ジュズ・ページ単位でオフライン読書（翻訳付き）',
+      'ur' => 'قرآن آف لائن پڑھیں، سورہ، پارہ یا صفحے کے لحاظ سے، ترجمے کے ساتھ',
       _ => 'Read the Quran offline by Surah, Juz, or Page with translation',
     };
   }
@@ -7089,6 +7761,7 @@ class AppLocalizations {
       'en' => 'Please wait, getting things ready…',
       'zh' => '请稍候，正在准备…',
       'ja' => '準備中です。少々お待ちください…',
+      'ur' => 'براہ کرم انتظار کریں، تیاری ہو رہی ہے…',
       _ => 'Please wait, getting things ready…',
     };
   }
@@ -7104,6 +7777,7 @@ class AppLocalizations {
       'en' => 'Error loading $page: $error',
       'zh' => '加载$page失败：$error',
       'ja' => '$pageの読み込みエラー：$error',
+      'ur' => '$page لوڈ کرنے میں خرابی: $error',
       _ => 'Error loading $page: $error',
     };
   }
@@ -7119,6 +7793,8 @@ class AppLocalizations {
           '之后可在设置中更改。',
       'ja' => 'メニュー、翻訳、コンテンツはこの言語に従います。\n'
           '後から設定で変更できます。',
+      'ur' => 'مینو، ترجمہ اور مواد اسی زبان میں ہوں گے۔\n'
+          'آپ اسے بعد میں ترتیبات میں تبدیل کر سکتے ہیں۔',
       _ => 'Menus, translation, and content follow this language.\n'
           'You can change this later in Settings.',
     };
@@ -7130,6 +7806,7 @@ class AppLocalizations {
       'en' => 'Welcome',
       'zh' => '欢迎',
       'ja' => 'ようこそ',
+      'ur' => 'خوش آمدید',
       _ => 'Welcome',
     };
   }
@@ -7140,6 +7817,7 @@ class AppLocalizations {
       'en' => 'Choose your language',
       'zh' => '选择您的语言',
       'ja' => '言語を選択',
+      'ur' => 'اپنی زبان منتخب کریں',
       _ => 'Choose your language',
     };
   }
@@ -7157,6 +7835,7 @@ class AppLocalizations {
           'en' => 'Back',
           'zh' => '返回',
           'ja' => '戻る',
+          'ur' => 'واپس',
           _ => 'Back',
         },
       'clear' => switch (language) {
@@ -7164,6 +7843,7 @@ class AppLocalizations {
           'en' => 'Clear',
           'zh' => '清除',
           'ja' => 'クリア',
+          'ur' => 'صاف کریں',
           _ => 'Clear',
         },
       'close' => switch (language) {
@@ -7171,6 +7851,7 @@ class AppLocalizations {
           'en' => 'Close',
           'zh' => '关闭',
           'ja' => '閉じる',
+          'ur' => 'بند کریں',
           _ => 'Close',
         },
       'previous_ayah' => switch (language) {
@@ -7178,6 +7859,7 @@ class AppLocalizations {
           'en' => 'Previous ayah',
           'zh' => '上一节',
           'ja' => '前の節',
+          'ur' => 'پچھلی آیت',
           _ => 'Previous ayah',
         },
       'next_ayah' => switch (language) {
@@ -7185,6 +7867,7 @@ class AppLocalizations {
           'en' => 'Next ayah',
           'zh' => '下一节',
           'ja' => '次の節',
+          'ur' => 'اگلی آیت',
           _ => 'Next ayah',
         },
       'stop_recitation' => switch (language) {
@@ -7192,6 +7875,7 @@ class AppLocalizations {
           'en' => 'Stop recitation',
           'zh' => '停止诵读',
           'ja' => '朗読を停止',
+          'ur' => 'تلاوت روکیں',
           _ => 'Stop recitation',
         },
       'play' => switch (language) {
@@ -7199,6 +7883,7 @@ class AppLocalizations {
           'en' => 'Play',
           'zh' => '播放',
           'ja' => '再生',
+          'ur' => 'چلائیں',
           _ => 'Play',
         },
       'pause' => switch (language) {
@@ -7206,6 +7891,7 @@ class AppLocalizations {
           'en' => 'Pause',
           'zh' => '暂停',
           'ja' => '一時停止',
+          'ur' => 'توقف',
           _ => 'Pause',
         },
       'stop' => switch (language) {
@@ -7213,6 +7899,7 @@ class AppLocalizations {
           'en' => 'Stop',
           'zh' => '停止',
           'ja' => '停止',
+          'ur' => 'روکیں',
           _ => 'Stop',
         },
       'play_surah' => switch (language) {
@@ -7220,6 +7907,7 @@ class AppLocalizations {
           'en' => 'Play surah',
           'zh' => '播放章节',
           'ja' => 'スーラを再生',
+          'ur' => 'سورہ چلائیں',
           _ => 'Play surah',
         },
       'play_bismillah' => switch (language) {
@@ -7227,6 +7915,7 @@ class AppLocalizations {
           'en' => 'Play Bismillah',
           'zh' => '播放 Bismillah',
           'ja' => 'Bismillahを再生',
+          'ur' => 'Bismillah چلائیں',
           _ => 'Play Bismillah',
         },
       'select_all' => switch (language) {
@@ -7234,6 +7923,7 @@ class AppLocalizations {
           'en' => 'Select all',
           'zh' => '全选',
           'ja' => 'すべて選択',
+          'ur' => 'سب منتخب کریں',
           _ => 'Select all',
         },
       'delete_selected' => switch (language) {
@@ -7241,6 +7931,7 @@ class AppLocalizations {
           'en' => 'Delete selected',
           'zh' => '删除所选',
           'ja' => '選択項目を削除',
+          'ur' => 'منتخب حذف کریں',
           _ => 'Delete selected',
         },
       'close_search' => switch (language) {
@@ -7248,6 +7939,7 @@ class AppLocalizations {
           'en' => 'Close search',
           'zh' => '关闭搜索',
           'ja' => '検索を閉じる',
+          'ur' => 'تلاش بند کریں',
           _ => 'Close search',
         },
       'view_notes' => switch (language) {
@@ -7255,6 +7947,7 @@ class AppLocalizations {
           'en' => 'View notes',
           'zh' => '查看笔记',
           'ja' => 'メモを表示',
+          'ur' => 'نوٹس دیکھیں',
           _ => 'View notes',
         },
       'sort_and_filter' => switch (language) {
@@ -7262,6 +7955,7 @@ class AppLocalizations {
           'en' => 'Sort & Filter',
           'zh' => '排序和筛选',
           'ja' => '並べ替えとフィルター',
+          'ur' => 'ترتیب اور فلٹر',
           _ => 'Sort & Filter',
         },
       'delete_bookmark' => switch (language) {
@@ -7269,6 +7963,7 @@ class AppLocalizations {
           'en' => 'Delete bookmark',
           'zh' => '删除书签',
           'ja' => 'ブックマークを削除',
+          'ur' => 'بُک مارک حذف کریں',
           _ => 'Delete bookmark',
         },
       'cancel_selection' => switch (language) {
@@ -7276,6 +7971,7 @@ class AppLocalizations {
           'en' => 'Cancel selection',
           'zh' => '取消选择',
           'ja' => '選択を解除',
+          'ur' => 'انتخاب منسوخ کریں',
           _ => 'Cancel selection',
         },
       'select_bookmarks' => switch (language) {
@@ -7283,6 +7979,7 @@ class AppLocalizations {
           'en' => 'Select bookmarks',
           'zh' => '选择书签',
           'ja' => 'ブックマークを選択',
+          'ur' => 'بُک مارکس منتخب کریں',
           _ => 'Select bookmarks',
         },
       'clear_filter' => switch (language) {
@@ -7290,6 +7987,7 @@ class AppLocalizations {
           'en' => 'Clear filter',
           'zh' => '清除筛选',
           'ja' => 'フィルターをクリア',
+          'ur' => 'فلٹر صاف کریں',
           _ => 'Clear filter',
         },
       'edit_note' => switch (language) {
@@ -7297,6 +7995,7 @@ class AppLocalizations {
           'en' => 'Edit note',
           'zh' => '编辑笔记',
           'ja' => 'メモを編集',
+          'ur' => 'نوٹ میں ترمیم کریں',
           _ => 'Edit note',
         },
       'highlight_color_guide' => switch (language) {
@@ -7304,6 +8003,7 @@ class AppLocalizations {
           'en' => 'Highlight color guide',
           'zh' => '高亮颜色指南',
           'ja' => 'ハイライト色のガイド',
+          'ur' => 'ہائی لائٹ رنگوں کی رہنمائی',
           _ => 'Highlight color guide',
         },
       'change_color' => switch (language) {
@@ -7311,6 +8011,7 @@ class AppLocalizations {
           'en' => 'Change color',
           'zh' => '更改颜色',
           'ja' => '色を変更',
+          'ur' => 'رنگ تبدیل کریں',
           _ => 'Change color',
         },
       'search_all' => switch (language) {
@@ -7318,6 +8019,7 @@ class AppLocalizations {
           'en' => 'Search all',
           'zh' => '搜索全部',
           'ja' => 'すべて検索',
+          'ur' => 'سب میں تلاش کریں',
           _ => 'Search all',
         },
       _ => key,
@@ -7330,6 +8032,7 @@ class AppLocalizations {
       'en' => 'Bismillah',
       'zh' => 'Bismillah',
       'ja' => 'Bismillah',
+      'ur' => 'Bismillah',
       _ => 'Bismillah',
     };
   }
@@ -7353,6 +8056,7 @@ class AppLocalizations {
       'en' => 'Recitation mini player, $title. Double tap to open.',
       'zh' => '诵读迷你播放器，$title。双击打开。',
       'ja' => '朗読ミニプレーヤー、$title。ダブルタップで開く。',
+      'ur' => 'تلاوت منی پلیئر، $title۔ کھولنے کے لیے دو بار تھپتھپائیں۔',
       _ => 'Recitation mini player, $title. Double tap to open.',
     };
   }
@@ -7374,6 +8078,7 @@ class AppLocalizations {
     if (code == null) return 'en';
     if (code == 'id') return 'id';
     if (code == 'ja') return 'ja';
+    if (code == 'ur') return 'ur';
     if (code.startsWith('zh')) return 'zh';
     return 'en';
   }
@@ -7385,6 +8090,7 @@ class AppLocalizations {
       'en' => 'Translation',
       'zh' => '翻译',
       'ja' => '翻訳',
+      'ur' => 'ترجمہ',
       _ => 'Translation',
     };
   }
@@ -7437,6 +8143,7 @@ class AppLocalizations {
       'en' => 'Recitation',
       'zh' => '诵读',
       'ja' => '朗読',
+      'ur' => 'تلاوت',
       _ => 'Recitation',
     };
   }
@@ -7447,6 +8154,7 @@ class AppLocalizations {
       'en' => 'Reciter',
       'zh' => '诵读者',
       'ja' => '朗読者',
+      'ur' => 'قاری',
       _ => 'Reciter',
     };
   }
@@ -7457,6 +8165,7 @@ class AppLocalizations {
       'en' => 'Save recitation audio',
       'zh' => '保存诵读音频',
       'ja' => '朗読音声を保存',
+      'ur' => 'تلاوت کی آڈیو محفوظ کریں',
       _ => 'Save recitation audio',
     };
   }
@@ -7467,6 +8176,7 @@ class AppLocalizations {
       'en' => 'Recitation Downloads',
       'zh' => '诵读下载',
       'ja' => '朗読のダウンロード',
+      'ur' => 'تلاوت کے ڈاؤن لوڈز',
       _ => 'Recitation Downloads',
     };
   }
@@ -7482,6 +8192,7 @@ class AppLocalizations {
       'en' => 'SELECTED RECITER',
       'zh' => '所选诵读者',
       'ja' => '選択中の朗読者',
+      'ur' => 'منتخب قاری',
       _ => 'SELECTED RECITER',
     };
   }
@@ -7492,6 +8203,7 @@ class AppLocalizations {
       'en' => '114 SURAHS',
       'zh' => '114 章',
       'ja' => '114 章',
+      'ur' => '114 سورتیں',
       _ => '114 SURAHS',
     };
   }
@@ -7508,6 +8220,7 @@ class AppLocalizations {
         'en' => '$size on device · no surahs saved yet',
         'zh' => '设备 $size · 尚未保存章节',
         'ja' => '端末 $size · 保存済みの章はありません',
+        'ur' => 'ڈیوائس پر $size · ابھی کوئی سورہ محفوظ نہیں',
         _ => '$size on device · no surahs saved yet',
       };
     }
@@ -7516,6 +8229,7 @@ class AppLocalizations {
       'en' => '$size on device · $savedCount/$total surahs saved',
       'zh' => '设备 $size · 已保存 $savedCount/$total 章',
       'ja' => '端末 $size · $savedCount/$total 章を保存済み',
+      'ur' => 'ڈیوائس پر $size · $savedCount/$total سورتیں محفوظ',
       _ => '$size on device · $savedCount/$total surahs saved',
     };
   }
@@ -7526,6 +8240,7 @@ class AppLocalizations {
       'en' => 'Saved on device',
       'zh' => '已保存到设备',
       'ja' => '端末に保存済み',
+      'ur' => 'ڈیوائس پر محفوظ',
       _ => 'Saved on device',
     };
   }
@@ -7536,6 +8251,7 @@ class AppLocalizations {
       'en' => 'Not saved',
       'zh' => '未保存',
       'ja' => '未保存',
+      'ur' => 'محفوظ نہیں',
       _ => 'Not saved',
     };
   }
@@ -7546,6 +8262,7 @@ class AppLocalizations {
       'en' => 'Failed - tap to retry',
       'zh' => '失败 - 点按重试',
       'ja' => '失敗 - タップして再試行',
+      'ur' => 'ناکام - دوبارہ کوشش کے لیے تھپتھپائیں',
       _ => 'Failed - tap to retry',
     };
   }
@@ -7556,6 +8273,7 @@ class AppLocalizations {
       'en' => 'Retry',
       'zh' => '重试',
       'ja' => '再試行',
+      'ur' => 'دوبارہ کوشش کریں',
       _ => 'Retry',
     };
   }
@@ -7568,6 +8286,7 @@ class AppLocalizations {
         'Could not save $label. Check your connection, then retry or dismiss.',
       'zh' => '无法保存 $label。请检查网络后重试或关闭。',
       'ja' => '$label を保存できませんでした。接続を確認して再試行するか閉じてください。',
+      'ur' => '$label محفوظ نہیں ہو سکا۔ اپنا کنکشن چیک کریں، پھر دوبارہ کوشش کریں یا بند کریں۔',
       _ =>
         'Could not save $label. Check your connection, then retry or dismiss.',
     };
@@ -7579,6 +8298,7 @@ class AppLocalizations {
       'en' => 'Save surah',
       'zh' => '保存整章',
       'ja' => '章を保存',
+      'ur' => 'سورہ محفوظ کریں',
       _ => 'Save surah',
     };
   }
@@ -7589,6 +8309,7 @@ class AppLocalizations {
       'en' => 'Download all surahs',
       'zh' => '下载全部章节',
       'ja' => '全章をダウンロード',
+      'ur' => 'تمام سورتیں ڈاؤن لوڈ کریں',
       _ => 'Download all surahs',
     };
   }
@@ -7599,6 +8320,7 @@ class AppLocalizations {
       'en' => 'Cancel save all',
       'zh' => '取消全部保存',
       'ja' => 'すべての保存をキャンセル',
+      'ur' => 'سب محفوظ کرنا منسوخ کریں',
       _ => 'Cancel save all',
     };
   }
@@ -7609,6 +8331,7 @@ class AppLocalizations {
       'en' => 'For offline playback without buffering.',
       'zh' => '离线播放，无需等待加载。',
       'ja' => 'オフライン再生で待ち時間なし。',
+      'ur' => 'بغیر بفرنگ کے آف لائن سننے کے لیے۔',
       _ => 'For offline playback without buffering.',
     };
   }
@@ -7619,6 +8342,7 @@ class AppLocalizations {
       'en' => 'Storage',
       'zh' => '存储',
       'ja' => 'ストレージ',
+      'ur' => 'اسٹوریج',
       _ => 'Storage',
     };
   }
@@ -7629,6 +8353,7 @@ class AppLocalizations {
       'en' => 'Each reciter is stored separately.',
       'zh' => '每位诵读者单独存储。',
       'ja' => '朗読者ごとに別々に保存されます。',
+      'ur' => 'ہر قاری کی آڈیو الگ محفوظ ہوتی ہے۔',
       _ => 'Each reciter is stored separately.',
     };
   }
@@ -7639,6 +8364,7 @@ class AppLocalizations {
       'en' => 'No downloads yet.',
       'zh' => '尚无下载。',
       'ja' => 'まだダウンロードがありません。',
+      'ur' => 'ابھی کوئی ڈاؤن لوڈ نہیں۔',
       _ => 'No downloads yet.',
     };
   }
@@ -7649,6 +8375,7 @@ class AppLocalizations {
       'en' => 'Delete all recitation audio?',
       'zh' => '删除所有诵读音频？',
       'ja' => 'すべての朗読音声を削除しますか？',
+      'ur' => 'تلاوت کی تمام آڈیو حذف کریں؟',
       _ => 'Delete all recitation audio?',
     };
   }
@@ -7659,6 +8386,7 @@ class AppLocalizations {
       'en' => 'selected for playback',
       'zh' => '已选用于播放',
       'ja' => '再生用に選択済み',
+      'ur' => 'سننے کے لیے منتخب',
       _ => 'selected for playback',
     };
   }
@@ -7669,6 +8397,7 @@ class AppLocalizations {
       'en' => 'All surahs saved — ready for offline playback.',
       'zh' => '全部章节已保存，可离线播放。',
       'ja' => '全章保存済み — オフライン再生できます。',
+      'ur' => 'تمام سورتیں محفوظ — آف لائن سننے کے لیے تیار۔',
       _ => 'All surahs saved — ready for offline playback.',
     };
   }
@@ -7681,6 +8410,7 @@ class AppLocalizations {
       'en' => '114/114 surahs saved',
       'zh' => '已保存 114/114 章',
       'ja' => '114/114 章を保存済み',
+      'ur' => '114/114 سورتیں محفوظ',
       _ => '114/114 surahs saved',
     };
   }
@@ -7696,6 +8426,7 @@ class AppLocalizations {
       'en' => '$saved/$total surahs saved',
       'zh' => '已保存 $saved/$total 章',
       'ja' => '$saved/$total 章を保存済み',
+      'ur' => '$saved/$total سورتیں محفوظ',
       _ => '$saved/$total surahs saved',
     };
   }
@@ -7706,6 +8437,7 @@ class AppLocalizations {
       'en' => 'Each reciter is stored separately.',
       'zh' => '每位诵读者单独存储。',
       'ja' => '朗読者ごとに別々に保存されます。',
+      'ur' => 'ہر قاری کی آڈیو الگ محفوظ ہوتی ہے۔',
       _ => 'Each reciter is stored separately.',
     };
   }
@@ -7716,6 +8448,7 @@ class AppLocalizations {
       'en' => '$saved/$total surahs',
       'zh' => '$saved/$total 章',
       'ja' => '$saved/$total 章',
+      'ur' => '$saved/$total سورتیں',
       _ => '$saved/$total surahs',
     };
   }
@@ -7731,6 +8464,7 @@ class AppLocalizations {
       'en' => 'All reciters · $size',
       'zh' => '全部诵读者 · $size',
       'ja' => '全朗読者 · $size',
+      'ur' => 'تمام قاری · $size',
       _ => 'All reciters · $size',
     };
   }
@@ -7746,6 +8480,7 @@ class AppLocalizations {
       'en' => '$saved/$total surahs · $size',
       'zh' => '$saved/$total 章 · $size',
       'ja' => '$saved/$total 章 · $size',
+      'ur' => '$saved/$total سورتیں · $size',
       _ => '$saved/$total surahs · $size',
     };
   }
@@ -7756,6 +8491,7 @@ class AppLocalizations {
       'en' => '+$count other reciter(s)',
       'zh' => '另有 $count 位诵读者',
       'ja' => '他 $count 人の朗読者',
+      'ur' => '+$count دیگر قاری',
       _ => '+$count other reciter(s)',
     };
   }
@@ -7767,6 +8503,7 @@ class AppLocalizations {
       'en' => 'Saving surah $surahId ($done/$total)',
       'zh' => '正在保存第 $surahId 章（$done/$total）',
       'ja' => '章 $surahId を保存中（$done/$total）',
+      'ur' => 'سورہ $surahId محفوظ ہو رہی ہے ($done/$total)',
       _ => 'Saving surah $surahId ($done/$total)',
     };
   }
@@ -7777,6 +8514,7 @@ class AppLocalizations {
       'en' => 'Delete all',
       'zh' => '全部删除',
       'ja' => 'すべて削除',
+      'ur' => 'سب حذف کریں',
       _ => 'Delete all',
     };
   }
@@ -7787,6 +8525,7 @@ class AppLocalizations {
       'en' => 'Delete all recitation audio ($size)',
       'zh' => '删除所有诵读音频（$size）',
       'ja' => 'すべての朗読音声を削除（$size）',
+      'ur' => 'تلاوت کی تمام آڈیو حذف کریں ($size)',
       _ => 'Delete all recitation audio ($size)',
     };
   }
@@ -7797,6 +8536,7 @@ class AppLocalizations {
       'en' => '$count surahs marked saved',
       'zh' => '$count 章已标记保存',
       'ja' => '$count 章を保存済みとマーク',
+      'ur' => '$count سورتیں محفوظ شدہ نشان زد',
       _ => '$count surahs marked saved',
     };
   }
@@ -7807,6 +8547,7 @@ class AppLocalizations {
       'en' => 'Delete $name audio?',
       'zh' => '删除 $name 的音频？',
       'ja' => '$name の音声を削除しますか？',
+      'ur' => '$name کی آڈیو حذف کریں؟',
       _ => 'Delete $name audio?',
     };
   }
@@ -7819,6 +8560,7 @@ class AppLocalizations {
         'This removes all saved recitation files for $name from your phone. You can save them again later.',
       'zh' => '这将从您的手机中删除 $name 所有已保存的诵读文件。您可以稍后重新保存。',
       'ja' => 'これにより、$name の保存済み朗読ファイルがすべて端末から削除されます。後で再度保存できます。',
+      'ur' => 'اس سے $name کی تلاوت کی تمام محفوظ فائلیں آپ کے فون سے ہٹ جائیں گی۔ آپ انہیں بعد میں دوبارہ محفوظ کر سکتے ہیں۔',
       _ =>
         'This removes all saved recitation files for $name from your phone. You can save them again later.',
     };
@@ -7833,6 +8575,7 @@ class AppLocalizations {
       'zh' => '这将通过删除所有诵读者的已保存音频释放 $size。播放将需要联网或重新下载。',
       'ja' =>
         'これにより、すべての朗読者の保存済み音声を削除して $size を解放します。再生にはインターネットまたは再ダウンロードが必要になります。',
+      'ur' => 'اس سے ہر قاری کی محفوظ آڈیو ہٹا کر $size جگہ خالی ہو جائے گی۔ سننے کے لیے انٹرنیٹ یا نیا ڈاؤن لوڈ درکار ہوگا۔',
       _ =>
         'This frees $size by removing saved audio for every reciter. Playback will need the internet or a new download.',
     };
@@ -7844,6 +8587,7 @@ class AppLocalizations {
       'en' => 'Downloading $done/$total',
       'zh' => '正在下载 $done/$total',
       'ja' => 'ダウンロード中 $done/$total',
+      'ur' => 'ڈاؤن لوڈ ہو رہا ہے $done/$total',
       _ => 'Downloading $done/$total',
     };
   }
@@ -7854,6 +8598,7 @@ class AppLocalizations {
       'en' => 'Error: $error',
       'zh' => '错误：$error',
       'ja' => 'エラー：$error',
+      'ur' => 'خرابی: $error',
       _ => 'Error: $error',
     };
   }
@@ -7871,6 +8616,7 @@ class AppLocalizations {
         '$label saved on your device ($count/$total surahs). Playback is now instant for this surah.',
       'zh' => '$label 已保存到您的设备（$count/$total 章）。该章现在可即时播放。',
       'ja' => '$label を端末に保存しました（$count/$total 章）。この章はすぐに再生できます。',
+      'ur' => '$label آپ کی ڈیوائس پر محفوظ ہو گئی ($count/$total سورتیں)۔ اب یہ سورہ فوراً چلے گی۔',
       _ =>
         '$label saved on your device ($count/$total surahs). Playback is now instant for this surah.',
     };
@@ -7885,6 +8631,7 @@ class AppLocalizations {
       'zh' => '$name 尚未保存到您的设备。播放整章时，经文从网络加载可能出现加载指示。保存整章可立即离线播放。',
       'ja' =>
         '$name はまだ端末に保存されていません。章を再生すると、節がインターネットから読み込まれる間ローディングが表示される場合があります。章全体を保存すると、すぐにオフライン再生できます。',
+      'ur' => '$name ابھی آپ کی ڈیوائس پر محفوظ نہیں۔ سورہ چلانے پر لوڈنگ اسپنر دکھ سکتا ہے جب تک آیات انٹرنیٹ سے آتی ہیں۔ فوری آف لائن سننے کے لیے پوری سورہ محفوظ کریں۔',
       _ =>
         '$name is not saved on your device yet. Play surah may show a loading spinner while verses stream from the internet. Save the full surah for instant offline playback.',
     };
@@ -7899,6 +8646,7 @@ class AppLocalizations {
       'zh' => '$name 尚未完全保存。这节经文可能需要片刻才能开始。保存该章以获得流畅的离线播放。',
       'ja' =>
         '$name は完全には保存されていません。この節は開始までに少し時間がかかる場合があります。スムーズなオフライン再生のために章を保存してください。',
+      'ur' => '$name مکمل طور پر محفوظ نہیں۔ اس آیت کو شروع ہونے میں کچھ دیر لگ سکتی ہے۔ ہموار آف لائن سننے کے لیے سورہ محفوظ کریں۔',
       _ =>
         '$name is not fully saved. This verse may take a moment to start. Save the surah for smooth offline playback.',
     };
@@ -7912,6 +8660,7 @@ class AppLocalizations {
         '$name is not saved on your device yet. Save it for instant playback without waiting.',
       'zh' => '$name 尚未保存到您的设备。保存后可立即播放，无需等待。',
       'ja' => '$name はまだ端末に保存されていません。待たずにすぐ再生できるよう保存してください。',
+      'ur' => '$name ابھی آپ کی ڈیوائس پر محفوظ نہیں۔ انتظار کے بغیر فوراً سننے کے لیے اسے محفوظ کریں۔',
       _ =>
         '$name is not saved on your device yet. Save it for instant playback without waiting.',
     };
@@ -7925,6 +8674,7 @@ class AppLocalizations {
         'Playing $label using the internet. Save it on your device for offline playback.',
       'zh' => '正在使用网络播放 $label。将其保存到设备以便离线播放。',
       'ja' => 'インターネットを使用して $label を再生中。オフライン再生のために端末に保存してください。',
+      'ur' => '$label انٹرنیٹ سے چل رہی ہے۔ آف لائن سننے کے لیے اسے اپنی ڈیوائس پر محفوظ کریں۔',
       _ =>
         'Playing $label using the internet. Save it on your device for offline playback.',
     };
@@ -7938,6 +8688,7 @@ class AppLocalizations {
         '$label is not saved on your device. Tap Save to download this surah for offline playback.',
       'zh' => '$label 尚未保存到您的设备。点按"保存"下载该章以便离线播放。',
       'ja' => '$label は端末に保存されていません。「保存」をタップしてこの章をダウンロードするとオフライン再生できます。',
+      'ur' => '$label آپ کی ڈیوائس پر محفوظ نہیں۔ آف لائن سننے کے لیے یہ سورہ ڈاؤن لوڈ کرنے کو محفوظ کریں پر تھپتھپائیں۔',
       _ =>
         '$label is not saved on your device. Tap Save to download this surah for offline playback.',
     };
@@ -7950,6 +8701,7 @@ class AppLocalizations {
       'id' => 'Hal. $page',
       'zh' => '第$page页',
       'ja' => '$pageページ',
+      'ur' => 'ص $page',
       _ => 'p. $page',
     };
   }
@@ -7959,6 +8711,7 @@ class AppLocalizations {
       'id' => 'Lanjutkan · Hal. $page',
       'zh' => '继续 · 第$page页',
       'ja' => '続き · $pageページ',
+      'ur' => 'جاری رکھیں · ص $page',
       _ => 'Continue · p. $page',
     };
   }
@@ -7968,6 +8721,7 @@ class AppLocalizations {
       'id' => 'Baca renungan',
       'zh' => '阅读思考',
       'ja' => '黙想を読む',
+      'ur' => 'غور و فکر پڑھیں',
       _ => 'Read reflection',
     };
   }
@@ -7977,6 +8731,7 @@ class AppLocalizations {
       'id' => '$index dari $total ayat',
       'zh' => '第$index节，共$total节',
       'ja' => '$total節中$index節目',
+      'ur' => '$total میں سے آیت $index',
       _ => '$index of $total verses',
     };
   }
@@ -7998,6 +8753,7 @@ class AppLocalizations {
       'id' => 'Mulai baca',
       'zh' => '开始阅读',
       'ja' => '読み始める',
+      'ur' => 'پڑھنا شروع کریں',
       _ => 'Start reading',
     };
   }
@@ -8007,6 +8763,7 @@ class AppLocalizations {
       'id' => 'Posisi bacaan kamu akan muncul di sini',
       'zh' => '你的阅读位置会显示在这里',
       'ja' => 'あなたの読んでいる位置がここに表示されます',
+      'ur' => 'آپ کے پڑھنے کی جگہ یہاں دکھائی دے گی',
       _ => 'Your reading position will show here',
     };
   }
@@ -8027,6 +8784,9 @@ class AppLocalizations {
       ('surah', 'ja') => 'このスーラを$percent%読みました',
       ('juz', 'ja') => 'このジュズを$percent%読みました',
       (_, 'ja') => '読んでいる位置：クルアーンの$percent%',
+      ('surah', 'ur') => 'آپ یہ سورہ $percent% پڑھ چکے ہیں',
+      ('juz', 'ur') => 'آپ یہ پارہ $percent% پڑھ چکے ہیں',
+      (_, 'ur') => 'پڑھنے کی جگہ: قرآن کا $percent%',
       ('surah', _) => "You've read $percent% of this surah",
       ('juz', _) => "You've read $percent% of this juz",
       _ => 'Reading position: $percent% through the Quran',

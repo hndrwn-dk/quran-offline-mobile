@@ -15,7 +15,9 @@ AiSearchQueryKind detectAiSearchQueryKind(
   List<SearchResult> classic,
 ) {
   if (ArabicSearchNormalizer.containsArabic(query)) {
-    return AiSearchQueryKind.arabic;
+    // Urdu readers type "پارہ 30" or "صفحہ 5" in Arabic script.
+    final juzOrPage = classic.any((r) => r.type == 'juz' || r.type == 'page');
+    return juzOrPage ? AiSearchQueryKind.direct : AiSearchQueryKind.arabic;
   }
   if (classic.any(isDirectSearchResult)) {
     return AiSearchQueryKind.direct;

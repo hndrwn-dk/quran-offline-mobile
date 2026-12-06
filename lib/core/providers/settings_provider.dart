@@ -236,9 +236,9 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
   }
 
   /// Sets menu UI and Qur'an content language together.
-  /// Languages the menus are translated into. Others (Urdu) are
-  /// translation-only: choosing one keeps the current menu language.
-  static const uiLanguages = {'id', 'en', 'zh', 'ja'};
+  /// Languages the menus are translated into. A translation language
+  /// outside this set would keep the current menu language.
+  static const uiLanguages = {'id', 'en', 'zh', 'ja', 'ur'};
 
   Future<void> updateLocale(String locale) async {
     final prefs = await SharedPreferences.getInstance();
