@@ -9,6 +9,7 @@ import 'package:quran_offline/features/search/ai_search_query_kind.dart';
 import 'package:quran_offline/features/search/search_screen.dart';
 import 'package:quran_offline/features/search/widgets/ai_result_card.dart';
 import 'package:quran_offline/features/search/widgets/tanya_search_results.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 // Urdu is written in Arabic script, so Urdu queries look like Arabic ones.
 const _urduQuery = 'صبر';
@@ -66,6 +67,8 @@ Future<void> _pump(WidgetTester tester, List<SearchResult> classic) async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  // SearchScreen reads settings, which load from SharedPreferences.
+  setUp(() => SharedPreferences.setMockInitialValues({}));
 
   test('an Urdu juz or page query goes directly there', () {
     final juz = SearchResult(

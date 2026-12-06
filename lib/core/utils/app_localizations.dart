@@ -4544,7 +4544,7 @@ class AppLocalizations {
       'en' => 'Al-Fatihah, Al-Baqarah, etc.',
       'zh' => '开端章、黄牛章等',
       'ja' => 'アル・ファーティハ、アル・バカラなど',
-      'ur' => 'الفاتحہ، البقرہ، وغیرہ',
+      'ur' => 'Al-Fatihah, Al-Baqarah، وغیرہ',
       _ => 'Al-Fatihah, Al-Baqarah, etc.',
     };
   }
