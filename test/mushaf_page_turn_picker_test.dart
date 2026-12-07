@@ -284,6 +284,25 @@ void main() {
               reason: '"$label" does not fit at width $width',
             );
             whole.dispose();
+            // The label as painted (after any shrink to fit) stays inside
+            // its own segment.
+            final painted = MatrixUtils.transformRect(
+              paragraph.getTransformTo(null),
+              Offset.zero & paragraph.size,
+            );
+            final segment = tester.getRect(find
+                .ancestor(
+                  of: find.text(label),
+                  matching: find.byType(TextButton),
+                )
+                .first);
+            expect(
+              painted.left >= segment.left - 0.5 &&
+                  painted.right <= segment.right + 0.5,
+              isTrue,
+              reason: '"$label" spills out of its segment at width $width '
+                  '($painted vs $segment)',
+            );
           }
         }
       });
