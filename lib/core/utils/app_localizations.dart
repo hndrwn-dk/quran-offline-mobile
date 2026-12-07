@@ -5652,12 +5652,12 @@ class AppLocalizations {
 
   static String _getLanguageUrduDesc(String language) {
     return switch (language) {
-      'id' => "Menu dan konten dalam bahasa Urdu. Terjemahan Junagarhi, tafsir As-Sa'di",
-      'en' => "Menu and content in Urdu. Junagarhi translation, As-Sa'di tafsir",
-      'zh' => "菜单和内容使用乌尔都语。Junagarhi 译本，As-Sa'di 经注",
-      'ja' => "メニューとコンテンツはウルドゥー語。Junagarhi 訳、As-Sa'di のタフスィール",
-      'ur' => 'مینو اور مواد اردو میں۔ ترجمہ جوناگڑھی، تفسیر السعدی',
-      _ => "Menu and content in Urdu. Junagarhi translation, As-Sa'di tafsir",
+      'id' => 'Menu dan konten dalam bahasa Urdu',
+      'en' => 'Menu and content in Urdu',
+      'zh' => '菜单和内容使用乌尔都语',
+      'ja' => 'メニューとコンテンツはウルドゥー語',
+      'ur' => 'مینو اور مواد اردو میں',
+      _ => 'Menu and content in Urdu',
     };
   }
 
