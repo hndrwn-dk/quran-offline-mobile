@@ -445,17 +445,21 @@ class _ScriptOption extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
             child: Column(
               children: [
-                Text(
-                  sample.text,
-                  maxLines: 1,
-                  overflow: TextOverflow.fade,
-                  softWrap: false,
-                  textDirection: TextDirection.rtl,
-                  style: QuranArabicText.arabicDisplayStyle(
-                    fontSize: sample.fontSize(17),
-                    color: foreground,
-                    height: 1.6,
-                    fontFamily: sample.fontFamily,
+                // Scale the sample down to fit the tile so the whole
+                // bismillah stays visible in the wider IndoPak font.
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    sample.text,
+                    maxLines: 1,
+                    softWrap: false,
+                    textDirection: TextDirection.rtl,
+                    style: QuranArabicText.arabicDisplayStyle(
+                      fontSize: sample.fontSize(17),
+                      color: foreground,
+                      height: 1.6,
+                      fontFamily: sample.fontFamily,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 4),
