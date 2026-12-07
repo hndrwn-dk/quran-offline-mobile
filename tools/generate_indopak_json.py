@@ -22,14 +22,18 @@ import sys
 import time
 import urllib.error
 import urllib.parse
+import unicodedata
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
 FIELD = "text_indopak_nastaleeq"
 BASE_URL = "https://api.quran.com/api/v4/quran/verses/indopak_nastaleeq"
-MANIFEST_VERSION = "ip1-quran.com-text_indopak_nastaleeq-no-end-marker"
+MANIFEST_VERSION = "ip2-quran.com-text_indopak_nastaleeq-no-end-marker-joined-pause"
 PUA_START, PUA_END = 0xE000, 0xF8FF
+# The small ring printed beside the ayah-end circle. Mid-word it is the
+# "silent letter" sign, so it is only dropped at the very end of an ayah.
+END_RING = "۟"
 USER_AGENT = "quran-offline-mobile-generate-indopak-json/1.0"
 MAX_RETRIES = 8
 EXPECTED_AYAHS = (
@@ -91,7 +95,29 @@ def strip_end_marker(text: str) -> str:
     out = text.strip()
     while out and PUA_START <= ord(out[-1]) <= PUA_END:
         out = out[:-1].rstrip()
-    return out
+    return join_end_pause(out)
+
+
+def is_mark(ch: str) -> bool:
+    """A combining mark, or the small waw/yeh signs (U+06E5, U+06E6)."""
+    return unicodedata.category(ch) == "Mn" or ch in "ۥۦ"
+
+
+def join_end_pause(text: str) -> str:
+    """Attach the ayah-end pause marks to the last word.
+
+    In print they sit on the ayah-end circle. With the circle gone they
+    would hang after a space, away from the last word, so the space and the
+    ring before them are dropped and the marks (such as the jim or la pause
+    signs) sit on the last letter, as in the Uthmani text.
+    """
+    i = len(text)
+    while i and is_mark(text[i - 1]):
+        i -= 1
+    if i == len(text) or i == 0 or text[i - 1] != " ":
+        return text
+    marks = text[i:].replace(END_RING, "", 1) if text[i:].startswith(END_RING) else text[i:]
+    return text[: i - 1].rstrip() + marks
 
 
 def fetch_chapter(chapter: int) -> list[dict]:

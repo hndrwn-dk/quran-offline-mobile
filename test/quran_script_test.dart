@@ -42,7 +42,13 @@ class _FakeDatabase implements AppDatabase {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-final _privateUse = RegExp('[-]');
+/// The font's ayah-end circles: U+F500 plus the ayah number (1 to 286).
+/// Other private-use marks are drawn on letters and may end an ayah.
+final _ayahCircle = RegExp(r'[\uF501-\uF61E]');
+
+/// A space followed only by marks (combining, small waw or yeh) at the
+/// very end of an ayah.
+final _detachedEndMarks = RegExp(r' [\p{Mn}\u06E5\u06E6]+$', unicode: true);
 
 void main() {
   group('QuranScriptText', () {
@@ -149,9 +155,12 @@ void main() {
         expect(map['s'], s);
         expect(map['a'], i + 1);
         expect(text.trim(), isNotEmpty, reason: '$s:${i + 1}');
-        expect(_privateUse.hasMatch(text[text.length - 1]), isFalse,
+        expect(_ayahCircle.hasMatch(text[text.length - 1]), isFalse,
             reason: '$s:${i + 1} still ends with an ayah circle');
         expect(text, isNot(contains('◌')), reason: '$s:${i + 1}');
+        // Ayah-end pause marks sit on the last word, not after a space.
+        expect(_detachedEndMarks.hasMatch(text), isFalse,
+            reason: '$s:${i + 1} has a pause mark hanging after a space');
         total++;
       }
     }

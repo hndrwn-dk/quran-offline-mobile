@@ -13,7 +13,7 @@ class DataImporter {
   final void Function(ImportProgress)? onProgress;
   static const String _versionKey = 'quran_data_version';
   static const String currentVersion =
-      'v13-uthmani+IP(nastaleeq)+EN(SI)+ID(KEMENAG)+ZH(MaJian)+JA(Mita)+UR(Junagarhi)-no-tajweed-in-json-no-tl-fn-sup';
+      'v13-uthmani+IP2(nastaleeq)+EN(SI)+ID(KEMENAG)+ZH(MaJian)+JA(Mita)+UR(Junagarhi)-no-tajweed-in-json-no-tl-fn-sup';
 
   DataImporter(this._db, {this.onProgress});
 
