@@ -19,6 +19,9 @@ class Verses extends Table {
   TextColumn get trZh => text().nullable()();
   TextColumn get trJa => text().nullable()();
   TextColumn get trUr => text().nullable()();
+  /// IndoPak orthography of [arabic] (Quran.com `text_indopak_nastaleeq`),
+  /// drawn with the IndoPak font. Null when the data file is missing.
+  TextColumn get arabicIndopak => text().nullable()();
 
   @override
   Set<Column> get primaryKey => {surahId, ayahNo};
@@ -77,7 +80,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(QueryExecutor executor) : super(executor);
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration {
@@ -134,6 +137,10 @@ class AppDatabase extends _$AppDatabase {
         if (from < 7) {
           // Urdu translation; filled by the next verse re-import.
           await m.addColumn(verses, verses.trUr);
+        }
+        if (from < 8) {
+          // IndoPak script; filled by the next verse re-import.
+          await m.addColumn(verses, verses.arabicIndopak);
         }
       },
     );

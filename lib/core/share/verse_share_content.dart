@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:quran_offline/core/database/database.dart';
 import 'package:quran_offline/core/providers/settings_provider.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
+import 'package:quran_offline/core/utils/quran_script_text.dart';
 import 'package:quran_offline/core/utils/translation_cleaner.dart';
 import 'package:quran_offline/core/widgets/quran_arabic_text.dart';
 import 'package:quran_offline/core/utils/verse_translation.dart';
@@ -20,6 +21,7 @@ class VerseShareContent {
     required this.appLanguage,
     required this.contentLanguage,
     required this.transliterationText,
+    this.script = QuranScript.uthmani,
   });
 
   final Verse verse;
@@ -27,6 +29,9 @@ class VerseShareContent {
   final String appLanguage;
   final String contentLanguage;
   final String transliterationText;
+
+  /// Script shown in the reader; the card and the shared text follow it.
+  final QuranScript script;
 
   factory VerseShareContent.from({
     required Verse verse,
@@ -40,6 +45,7 @@ class VerseShareContent {
       appLanguage: settings.appLanguage,
       contentLanguage: settings.language,
       transliterationText: transliterationText?.trim() ?? '',
+      script: settings.quranScript,
     );
   }
 
@@ -50,7 +56,11 @@ class VerseShareContent {
 
   String get transliteration => transliterationText;
 
-  String get plainArabic => verse.arabic;
+  /// Ayah text and face for the share card.
+  QuranScriptText get arabic => QuranScriptText.of(verse, script);
+
+  /// Ayah text for the shared caption (no font-only marks).
+  String get plainArabic => arabic.plain;
 
   String get referenceLine {
     final ayahLabel = AppLocalizations.getAyahLabel(appLanguage);
@@ -59,10 +69,12 @@ class VerseShareContent {
 
   /// Estimates how many lines the Arabic will occupy on the share card.
   int estimateArabicLineCount() {
+    final script = arabic;
     return _estimateLineCount(
-      plainArabic,
-      kVerseShareCardArabicFontSize,
+      script.text,
+      script.fontSize(kVerseShareCardArabicFontSize),
       kVerseShareCardInnerWidth,
+      fontFamily: script.fontFamily,
     );
   }
 
@@ -104,8 +116,9 @@ class VerseShareContent {
   static int _estimateLineCount(
     String text,
     double fontSize,
-    double maxWidth,
-  ) {
+    double maxWidth, {
+    String? fontFamily,
+  }) {
     if (text.trim().isEmpty) return 0;
 
     final painter = TextPainter(
@@ -115,6 +128,7 @@ class VerseShareContent {
           fontSize: fontSize,
           color: Colors.black,
           isLightTheme: true,
+          fontFamily: fontFamily,
         ),
       ),
       textDirection: TextDirection.rtl,

@@ -41,9 +41,11 @@ class QuranArabicText extends StatelessWidget {
     return TextStyle(
       fontSize: fontSize,
       fontFamily: family,
-      fontFamilyFallback: family == QuranFonts.digitalKhattV2
-          ? QuranFonts.digitalKhattFallbacks
-          : QuranFonts.uthmanicFallbacks,
+      fontFamilyFallback: switch (family) {
+        QuranFonts.digitalKhattV2 => QuranFonts.digitalKhattFallbacks,
+        QuranFonts.indopakNastaleeq => QuranFonts.indopakFallbacks,
+        _ => QuranFonts.uthmanicFallbacks,
+      },
       height: height,
       color: color,
       locale: const Locale('ar'),

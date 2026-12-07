@@ -5206,6 +5206,11 @@ class AppLocalizations {
       'text_settings_translation_size' =>
         _getTextSettingsTranslationSize(language),
       'text_settings_size_label' => _getTextSettingsSizeLabel(language),
+      'text_settings_script' => _getTextSettingsScript(language),
+      'text_settings_script_subtitle' =>
+        _getTextSettingsScriptSubtitle(language),
+      'script_uthmani' => _getScriptUthmani(language),
+      'script_indopak' => _getScriptIndopak(language),
       'mushaf_two_page_title' => _getMushafTwoPageTitle(language),
       'mushaf_two_page_subtitle' => _getMushafTwoPageSubtitle(language),
       'mushaf_display_title' => _getMushafDisplayTitle(language),
@@ -6783,6 +6788,50 @@ class AppLocalizations {
       'ja' => 'ムスハフのページめくり効果',
       'ur' => 'مصحف کا صفحہ پلٹنا',
       _ => 'Mushaf page turn',
+    };
+  }
+
+  static String _getTextSettingsScript(String language) {
+    return switch (language) {
+      'id' => 'Tulisan Arab',
+      'en' => 'Arabic script',
+      'zh' => '阿拉伯文书写体',
+      'ja' => 'アラビア文字の書体',
+      'ur' => 'عربی رسم الخط',
+      _ => 'Arabic script',
+    };
+  }
+
+  static String _getTextSettingsScriptSubtitle(String language) {
+    return switch (language) {
+      'id' => 'Untuk tampilan Surah dan Juz. Mushaf tetap Utsmani.',
+      'en' => 'For the Surah and Juz views. The Mushaf stays Uthmani.',
+      'zh' => '用于章节和卷的阅读页面。古兰经页面仍为奥斯曼体。',
+      'ja' => 'スーラとジュズの表示に使います。ムスハフはウスマーン体のままです。',
+      'ur' => 'سورہ اور پارہ کے لیے۔ مصحف عثمانی رسم الخط میں ہی رہے گا۔',
+      _ => 'For the Surah and Juz views. The Mushaf stays Uthmani.',
+    };
+  }
+
+  static String _getScriptUthmani(String language) {
+    return switch (language) {
+      'id' => 'Utsmani',
+      'en' => 'Uthmani',
+      'zh' => '奥斯曼体',
+      'ja' => 'ウスマーン体',
+      'ur' => 'عثمانی',
+      _ => 'Uthmani',
+    };
+  }
+
+  static String _getScriptIndopak(String language) {
+    return switch (language) {
+      'id' => 'IndoPak',
+      'en' => 'IndoPak',
+      'zh' => '印巴体',
+      'ja' => 'インド・パキスタン体',
+      'ur' => 'انڈو پاک',
+      _ => 'IndoPak',
     };
   }
 

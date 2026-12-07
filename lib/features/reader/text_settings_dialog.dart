@@ -3,7 +3,9 @@ import 'package:quran_offline/app/app_theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/providers/settings_provider.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
+import 'package:quran_offline/core/utils/quran_script_text.dart';
 import 'package:quran_offline/core/utils/verse_translation.dart';
+import 'package:quran_offline/core/widgets/quran_arabic_text.dart';
 
 class TextSettingsDialog extends ConsumerStatefulWidget {
   const TextSettingsDialog({super.key});
@@ -19,6 +21,7 @@ class _TextSettingsDialogState extends ConsumerState<TextSettingsDialog> {
   bool _showTranslation = true;
   bool _showTafsir = false;
   String _currentLanguage = 'en';
+  QuranScript _currentScript = QuranScript.uthmani;
 
   @override
   void initState() {
@@ -30,6 +33,7 @@ class _TextSettingsDialogState extends ConsumerState<TextSettingsDialog> {
     _showTranslation = settings.showTranslation;
     _showTafsir = settings.showTafsir;
     _currentLanguage = settings.language;
+    _currentScript = settings.quranScript;
   }
 
   String _getLanguageName(String lang, String appLanguage) {
@@ -59,6 +63,9 @@ class _TextSettingsDialogState extends ConsumerState<TextSettingsDialog> {
     }
     if (_showTafsir != settings.showTafsir) {
       await ref.read(settingsProvider.notifier).updateShowTafsir(_showTafsir);
+    }
+    if (_currentScript != settings.quranScript) {
+      await ref.read(settingsProvider.notifier).updateQuranScript(_currentScript);
     }
     if (_currentLanguage != settings.language) {
       await ref.read(settingsProvider.notifier).updateLocale(_currentLanguage);
@@ -206,6 +213,17 @@ class _TextSettingsDialogState extends ConsumerState<TextSettingsDialog> {
                     _SettingsCard(
                       colorScheme: colorScheme,
                       radius: layout.cardRadius,
+                      child: _ScriptPicker(
+                        value: _currentScript,
+                        appLanguage: appLanguage,
+                        onChanged: (value) =>
+                            setState(() => _currentScript = value),
+                      ),
+                    ),
+                    SizedBox(height: layout.sectionGap),
+                    _SettingsCard(
+                      colorScheme: colorScheme,
+                      radius: layout.cardRadius,
                       padding: EdgeInsets.zero,
                       child: Theme(
                         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
@@ -312,6 +330,145 @@ class _TextSettingsDialogState extends ConsumerState<TextSettingsDialog> {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Arabic script for the Reader and Juz view, each option labelled in its
+/// own script so the reader sees the difference before applying.
+class _ScriptPicker extends StatelessWidget {
+  const _ScriptPicker({
+    required this.value,
+    required this.appLanguage,
+    required this.onChanged,
+  });
+
+  final QuranScript value;
+  final String appLanguage;
+  final ValueChanged<QuranScript> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            AppLocalizations.getSettingsText('text_settings_script', appLanguage),
+            style: textTheme.titleSmall?.copyWith(
+              color: colorScheme.onSurface,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            AppLocalizations.getSettingsText(
+              'text_settings_script_subtitle',
+              appLanguage,
+            ),
+            style: textTheme.bodySmall?.copyWith(
+              color: colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              for (final script in QuranScript.values) ...[
+                if (script != QuranScript.values.first) const SizedBox(width: 10),
+                Expanded(
+                  child: _ScriptOption(
+                    script: script,
+                    selected: script == value,
+                    label: AppLocalizations.getSettingsText(
+                      script == QuranScript.indopak
+                          ? 'script_indopak'
+                          : 'script_uthmani',
+                      appLanguage,
+                    ),
+                    onTap: () => onChanged(script),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ScriptOption extends StatelessWidget {
+  const _ScriptOption({
+    required this.script,
+    required this.selected,
+    required this.label,
+    required this.onTap,
+  });
+
+  final QuranScript script;
+  final bool selected;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final sample = QuranScriptText.bismillah(script);
+    final foreground = selected ? colorScheme.primary : colorScheme.onSurface;
+    return Semantics(
+      selected: selected,
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: Material(
+        color: selected
+            ? colorScheme.primary.withValues(alpha: 0.08)
+            : Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: BorderSide(
+            color: selected ? colorScheme.primary : colorScheme.hairline,
+            width: selected ? 1.5 : 1,
+          ),
+        ),
+        child: InkWell(
+          key: Key('script_option_${script.name}'),
+          borderRadius: BorderRadius.circular(14),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+            child: Column(
+              children: [
+                Text(
+                  sample.text,
+                  maxLines: 1,
+                  overflow: TextOverflow.fade,
+                  softWrap: false,
+                  textDirection: TextDirection.rtl,
+                  style: QuranArabicText.arabicDisplayStyle(
+                    fontSize: sample.fontSize(17),
+                    color: foreground,
+                    height: 1.6,
+                    fontFamily: sample.fontFamily,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  label,
+                  style: textTheme.labelLarge?.copyWith(
+                    color: foreground,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

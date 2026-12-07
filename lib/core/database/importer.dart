@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:drift/drift.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart';
 import 'package:quran_offline/core/database/database.dart';
 import 'package:quran_offline/core/models/verse_model.dart';
@@ -12,7 +13,7 @@ class DataImporter {
   final void Function(ImportProgress)? onProgress;
   static const String _versionKey = 'quran_data_version';
   static const String currentVersion =
-      'v12-uthmani+EN(SI)+ID(KEMENAG)+ZH(MaJian)+JA(Mita)+UR(Junagarhi)-no-tajweed-in-json-no-tl-fn-sup';
+      'v13-uthmani+IP(nastaleeq)+EN(SI)+ID(KEMENAG)+ZH(MaJian)+JA(Mita)+UR(Junagarhi)-no-tajweed-in-json-no-tl-fn-sup';
 
   DataImporter(this._db, {this.onProgress});
 
@@ -27,6 +28,36 @@ class DataImporter {
 
     await _importData();
     await prefs.setString(_versionKey, currentVersion);
+  }
+
+  /// IndoPak text of one surah by ayah number, from
+  /// `assets/quran/indopak/s###.json` (`[{s, a, ip}]`). Empty when the file
+  /// is missing or unreadable: the Reader then keeps the Uthmani text.
+  static Future<Map<int, String>> loadIndopakSurah(
+    int surahId, {
+    AssetBundle? bundle,
+  }) async {
+    final path =
+        'assets/quran/indopak/s${surahId.toString().padLeft(3, '0')}.json';
+    try {
+      final raw = await (bundle ?? rootBundle).loadString(path);
+      return parseIndopakSurah(raw, surahId);
+    } catch (_) {
+      return const {};
+    }
+  }
+
+  @visibleForTesting
+  static Map<int, String> parseIndopakSurah(String raw, int surahId) {
+    final out = <int, String>{};
+    for (final row in jsonDecode(raw) as List<dynamic>) {
+      final map = row as Map<String, dynamic>;
+      final text = (map['ip'] as String?)?.trim();
+      if (map['s'] == surahId && text != null && text.isNotEmpty) {
+        out[map['a'] as int] = text;
+      }
+    }
+    return out;
   }
 
   Future<void> _importData() async {
@@ -53,6 +84,7 @@ class DataImporter {
             final surahData = await rootBundle.loadString(surahFile);
             
             final verses = jsonDecode(surahData) as List<dynamic>;
+            final indopak = await loadIndopakSurah(surahId);
 
             for (final verseData in verses) {
               final verse = VerseModel.fromJson(verseData as Map<String, dynamic>);
@@ -66,6 +98,7 @@ class DataImporter {
                   page: metadata?.page ?? 0,
                   juz: metadata?.juz ?? 0,
                   arabic: verse.arabic,
+                  arabicIndopak: Value(indopak[verse.ayahNo]),
                   trEn: Value(verse.translations?['en'] != null 
                       ? TranslationCleaner.clean(verse.translations!['en']) 
                       : null),

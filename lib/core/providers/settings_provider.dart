@@ -11,6 +11,17 @@ enum MushafPageTurn { curl, slide, none }
 MushafPageTurn defaultMushafPageTurn({required bool framed}) =>
     framed ? MushafPageTurn.curl : MushafPageTurn.slide;
 
+/// Arabic script for the Reader and Juz view. The Mushaf always stays
+/// Uthmani (QPC V2 pages).
+enum QuranScript { uthmani, indopak }
+
+QuranScript _parseQuranScript(Object? name) {
+  for (final script in QuranScript.values) {
+    if (script.name == name) return script;
+  }
+  return QuranScript.uthmani;
+}
+
 /// Set when first-run setup (the language picker) has finished.
 const String kLanguageSelectionDoneKey = 'language_selection_done';
 
@@ -33,6 +44,9 @@ class AppSettings {
   /// The reader's explicit choice (applies everywhere); null = per-window
   /// default, see [pageTurnFor].
   final MushafPageTurn? mushafPageTurn;
+
+  /// Script of the ayah text in the Reader and Juz view (default Uthmani).
+  final QuranScript quranScript;
 
   /// Page turn in effect for a framed (>= 600dp) or phone window.
   MushafPageTurn pageTurnFor({required bool framed}) =>
@@ -62,6 +76,7 @@ class AppSettings {
     this.mushafFontSize = 38.0,
     this.mushafTwoPageSpread = true,
     this.mushafPageTurn,
+    this.quranScript = QuranScript.uthmani,
     this.themeMode = ThemeMode.system,
     this.weeklyReminderEnabled = false,
     this.weeklyReminderHour = 15,
@@ -81,6 +96,7 @@ class AppSettings {
     double? mushafFontSize,
     bool? mushafTwoPageSpread,
     MushafPageTurn? mushafPageTurn,
+    QuranScript? quranScript,
     ThemeMode? themeMode,
     bool? weeklyReminderEnabled,
     int? weeklyReminderHour,
@@ -99,6 +115,7 @@ class AppSettings {
       mushafFontSize: mushafFontSize ?? this.mushafFontSize,
       mushafTwoPageSpread: mushafTwoPageSpread ?? this.mushafTwoPageSpread,
       mushafPageTurn: mushafPageTurn ?? this.mushafPageTurn,
+      quranScript: quranScript ?? this.quranScript,
       themeMode: themeMode ?? this.themeMode,
       weeklyReminderEnabled: weeklyReminderEnabled ?? this.weeklyReminderEnabled,
       weeklyReminderHour: weeklyReminderHour ?? this.weeklyReminderHour,
@@ -120,6 +137,7 @@ class AppSettings {
       'mushafFontSize': mushafFontSize,
       'mushafTwoPageSpread': mushafTwoPageSpread,
       'mushafPageTurn': mushafPageTurn?.name,
+      'quranScript': quranScript.name,
       'themeMode': themeMode.name,
       'weeklyReminderEnabled': weeklyReminderEnabled,
       'weeklyReminderHour': weeklyReminderHour,
@@ -141,6 +159,7 @@ class AppSettings {
       mushafFontSize: (json['mushafFontSize'] as num?)?.toDouble() ?? 38.0,
       mushafTwoPageSpread: json['mushafTwoPageSpread'] as bool? ?? true,
       mushafPageTurn: _parsePageTurn(json['mushafPageTurn']),
+      quranScript: _parseQuranScript(json['quranScript']),
       themeMode: ThemeMode.values.firstWhere(
         (e) => e.name == json['themeMode'],
         orElse: () => ThemeMode.system,
@@ -174,6 +193,7 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
     final mushafTwoPageSpread =
         prefs.getBool('mushafTwoPageSpread') ?? true;
     final mushafPageTurn = _parsePageTurn(prefs.getString('mushafPageTurn'));
+    final quranScript = _parseQuranScript(prefs.getString('quranScript'));
     final themeModeStr = prefs.getString('themeMode') ?? 'system';
     final themeMode = ThemeMode.values.firstWhere(
       (e) => e.name == themeModeStr,
@@ -207,6 +227,7 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
       mushafFontSize: mushafFontSize,
       mushafTwoPageSpread: mushafTwoPageSpread,
       mushafPageTurn: mushafPageTurn,
+      quranScript: quranScript,
       themeMode: themeMode,
       weeklyReminderEnabled: weeklyReminderEnabled,
       weeklyReminderHour: weeklyReminderHour,
@@ -299,6 +320,13 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('mushafPageTurn', turn.name);
     state = state.copyWith(mushafPageTurn: turn);
+  }
+
+  /// Arabic script for the Reader and Juz view.
+  Future<void> updateQuranScript(QuranScript script) async {
+    state = state.copyWith(quranScript: script);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('quranScript', script.name);
   }
 
   /// Two Mushaf pages side by side on wide windows (default on).

@@ -73,6 +73,7 @@ flutter:
   assets:
     - assets/quran/
     - assets/quran/surah_names/
+    - assets/quran/indopak/
     - assets/fonts/
     # Font licences, shown on the app's licence page (OFL requires them).
     - assets/fonts/roboto/OFL.txt
@@ -138,6 +139,11 @@ flutter:
     - family: NotoNastaliqUrdu
       fonts:
         - asset: assets/fonts/noto_nastaliq_urdu/NotoNastaliqUrdu.ttf
+    # IndoPak script (Reader and Juz, when chosen). From the release data,
+    # not in this repository; see DATA_SOURCES.md.
+    - family: IndoPakNastaleeq
+      fonts:
+        - asset: assets/fonts/indopak/IndoPakNastaleeq.ttf
 
 flutter_native_splash:
   color: "#F7FBF2"

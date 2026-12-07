@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:quran_offline/core/constants/app_colors.dart';
 import 'package:quran_offline/core/share/verse_share_content.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
+import 'package:quran_offline/core/utils/quran_script_text.dart';
 import 'package:quran_offline/core/widgets/quran_arabic_text.dart';
 import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:quran_offline/core/utils/verse_translation.dart';
@@ -275,17 +276,18 @@ class _ArabicBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    const fontSize = kVerseShareCardArabicFontSize;
     final defaultColor = colorScheme.onSurface;
+    final script = content.arabic;
 
     return QuranArabicText(
-      arabic: content.plainArabic,
-      fontSize: fontSize,
+      arabic: script.text,
+      fontSize: script.fontSize(kVerseShareCardArabicFontSize),
       defaultColor: defaultColor,
       textDirection: TextDirection.rtl,
       textAlign: TextAlign.center,
-      height: 1.85,
+      height: script.isIndopak ? QuranScriptText.indopakLineHeight : 1.85,
       selectable: false,
+      fontFamily: script.fontFamily,
     );
   }
 }
