@@ -226,7 +226,7 @@ void main() {
     }
   }
 
-  // Side by side, a label must fit on one line at every width, also with
+  // A label must fit on one line in one row at every width, also with
   // Bold Text on (labels are drawn wider then).
   for (final language in const ['id', 'en']) {
     for (final bold in const [false, true]) {
@@ -234,7 +234,7 @@ void main() {
           'labels fit side by side at any width ($language, bold: $bold)',
           (tester) async {
         await loadMushafTestFonts(const []);
-        for (var width = 240.0; width <= 520; width += 2) {
+        for (var width = 200.0; width <= 520; width += 2) {
           await tester.pumpWidget(
             MaterialApp(
               theme: ThemeData(fontFamily: 'Roboto'),
@@ -260,7 +260,11 @@ void main() {
           final buttons = tester.widget<SegmentedButton<MushafPageTurn>>(
             find.byType(SegmentedButton<MushafPageTurn>),
           );
-          if (buttons.direction != Axis.horizontal) continue;
+          // Always one row, never the stacked pill (large display sizes).
+          expect(buttons.direction, Axis.horizontal,
+              reason: 'options stack at width $width');
+          expect(tester.takeException(), isNull,
+              reason: 'overflow at width $width');
           for (final key in const [
             'page_turn_curl',
             'page_turn_slide',
