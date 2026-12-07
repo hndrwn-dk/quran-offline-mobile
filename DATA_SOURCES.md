@@ -47,6 +47,20 @@ Use the Quran Foundation Content API 4.0 (or the public `api.quran.com` mirror) 
 
 Colored `text_uthmani_tajweed` HTML is **not** imported or displayed. It is a different character lineage from `text_uthmani` (see [docs/QURAN_TEXT_INTEGRITY.md](docs/QURAN_TEXT_INTEGRITY.md)). Latin under ayat still uses QUL `transliteration-tajweed.db` (section 4b). Mushaf page layout still ships QPC V2 glyphs (section 6).
 
+### IndoPak script (`indopak/s###.json`)
+
+The Reader and Juz view can show the Arabic in IndoPak script (Settings in the reader's **Aa** sheet; default Uthmani). IndoPak is a different orthography of the same Hafs text, so it has its own text and its own font. The Mushaf stays Uthmani (QPC V2).
+
+| Field | Value |
+|-------|--------|
+| **Output paths** | `assets/quran/indopak/s001.json` … `s114.json`, plus `manifest.json` |
+| **Source** | Quran.com API v4, `GET /api/v4/quran/verses/indopak_nastaleeq?chapter_number={n}` (field `text_indopak_nastaleeq`) |
+| **Schema** | JSON array of `{s, a, ip}` |
+| **Builder** | `tools/generate_indopak_json.py` |
+| **Font** | `assets/fonts/indopak/IndoPakNastaleeq.ttf` (section 6) |
+
+`ip` is stored as the API sends it, except that the ayah-end circle at the end of each ayah (a private-use glyph of the IndoPak font) is removed: the Reader shows its own ayah numbers, and the circle's numbering differs in Al-Fatiha. Private-use marks inside the ayah are kept; only the IndoPak font draws them, so copied and shared text leaves them out. The importer stores `ip` in `verses.arabic_indopak`; Arabic search stays on the Uthmani text.
+
 ### Index files
 
 | File | Purpose |
@@ -174,6 +188,7 @@ Same as QUL (section 4). Tafsir works have their own scholarly copyrights; use o
 | `assets/fonts/surah_name_v2.ttf` | SurahNameV2 | [QUL Surah name font v2](https://qul.tarteel.ai/) |
 | `assets/fonts/qpc_v2/p1.ttf` … `p604.ttf` | `QpcV2Page{n}` | [QUL QPC V2 page fonts](https://qul.tarteel.ai/) |
 | `assets/fonts/roboto/Roboto-{Regular,Medium,SemiBold,Bold}.ttf` | Roboto (UI text) | [Roboto](https://github.com/google/fonts/tree/main/ofl/roboto) v3.015 (OFL 1.1, `assets/fonts/roboto/OFL.txt`). Static 400/500/600/700 instances of the variable font at normal width, subset to Latin ranges. Glyphs outside the subset fall back to the system font. |
+| `assets/fonts/indopak/IndoPakNastaleeq.ttf` | IndoPakNastaleeq (IndoPak script in the Reader and Juz view only) | [QUL "Indopak Nastaleeq font"](https://qul.tarteel.ai/resources/font/indopak-nastaleeq-font) (ttf in the download), which is "AlQuran IndoPak by QuranWBW" v2.100 by Ayman Siddiqui ([QuranWBW.com](https://quranwbw.com)), based on the Al Qalam Quran Majeed fonts. Not open source: its terms require written permission from QuranWBW.com to distribute it. Not in this repository; it is part of the release data. |
 | `assets/fonts/noto_nastaliq_urdu/NotoNastaliqUrdu.ttf` | NotoNastaliqUrdu (Urdu translation, tafsir and surah info only) | [Noto Nastaliq Urdu](https://github.com/google/fonts/tree/main/ofl/notonastaliqurdu) v3.009 from google/fonts (`ofl/notonastaliqurdu/NotoNastaliqUrdu[wght].ttf`, commit `8b0a1d0`; upstream [notofonts/nastaliq](https://github.com/notofonts/nastaliq)). Variable font (wght 400–700), unmodified. OFL 1.1, `assets/fonts/noto_nastaliq_urdu/OFL.txt`. Menus stay on the system font. |
 
 Mushaf pages use **QPC V2** only (QUL 15-line layout + word script + 604 page fonts). QPC V4 Tajweed is not in the app and is not bundled.

@@ -94,6 +94,7 @@ assets/quran/manifest_multi.json
 assets/quran/index_juz.json
 assets/quran/index_pages.json
 assets/quran/surah_meanings.json
+assets/quran/indopak/
 assets/quran/surah_info_qul.json
 assets/quran/surah_info/*.sqlite
 assets/quran/transliteration/*.db
@@ -120,6 +121,7 @@ assets/mushaf/script/*.sqlite
 !assets/mushaf/script/.gitkeep
 assets/mushaf/*.json
 assets/fonts/qpc_v2/**
+assets/fonts/indopak/
 !assets/fonts/qpc_v2/.gitkeep
 # Local QUL download staging (canonical copy is data/bundled/)
 assets/V2/
