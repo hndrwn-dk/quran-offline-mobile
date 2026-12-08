@@ -73,6 +73,8 @@ class ExploreIcons {
       'gratitude' => AppIcons.heart,
       'hope' => AppIcons.sun,
       'character' => AppIcons.person,
+      'worship' => AppIcons.prayer,
+      'wealth' => AppIcons.leaf,
       'world_hereafter' => AppIcons.sparkle,
       _ => AppIcons.bookmark,
     };

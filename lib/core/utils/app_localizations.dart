@@ -868,6 +868,20 @@ class AppLocalizations {
           'ur' => 'اخلاق اور نفس',
           _ => 'Character & self',
         },
+      'worship' => switch (language) {
+          'id' => 'Ibadah & ilmu',
+          'zh' => '功修与知识',
+          'ja' => '礼拝と知識',
+          'ur' => 'عبادت اور علم',
+          _ => 'Worship & knowledge',
+        },
+      'wealth' => switch (language) {
+          'id' => 'Harta & kerja',
+          'zh' => '财富与工作',
+          'ja' => '財と仕事',
+          'ur' => 'مال اور کام',
+          _ => 'Wealth & work',
+        },
       'world_hereafter' => switch (language) {
           'id' => 'Kebaikan dunia & akhirat',
           'zh' => '今世与后世的福泽',
