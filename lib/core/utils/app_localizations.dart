@@ -4083,29 +4083,29 @@ class AppLocalizations {
   static List<String> getWhatsNewNotes(String language) {
     return switch (language) {
       'id' => const [
-          "Bahasa Urdu: terjemahan Junagarhi, tafsir As-Sa'di, info surah, dan menu",
-          'Huruf Nastaliq untuk teks Urdu, dan pencarian Urdu mengenali variasi huruf',
-          'Ikon Pengaturan kini berbentuk roda gigi, dan pilihan efek halaman lebih rapi',
+          'Tema hidup: 14 tema baru dan 2 kelompok baru',
+          'Halaman Mushaf tidak lagi terbalik saat dibalik di sebagian HP',
+          'Pilihan efek halaman kini muat satu baris di layar kecil',
         ],
       'zh' => const [
-          "新增乌尔都语：Junagarhi 译本、As-Sa'di 经注、章节介绍和乌尔都语菜单",
-          '乌尔都语文字使用 Nastaliq 字体，搜索支持字母变体',
-          '设置图标改为齿轮，翻页效果选项更整齐',
+          '生活主题：新增 14 个主题和 2 个分组',
+          '部分手机翻页时，Mushaf 页面不再上下颠倒',
+          '小屏幕上的翻页效果选项现在排成一行',
         ],
       'ja' => const [
-          "ウルドゥー語に対応：Junagarhi 訳、As-Sa'di のタフスィール、スーラ情報、ウルドゥー語メニュー",
-          'ウルドゥー語は Nastaliq フォントで表示、検索は文字の異体にも対応',
-          '設定アイコンを歯車に変更し、ページめくりの選択肢を見やすく整理',
+          '生活のテーマ：14 のテーマと 2 つのグループを追加',
+          '一部の端末で、ページをめくる間ムスハフが上下逆になる問題を修正',
+          '小さい画面でもページめくりの選択肢が1行に収まるように',
         ],
       'ur' => const [
-          'اردو: جوناگڑھی ترجمہ، تفسیر السعدی، سورہ کا تعارف اور اردو مینو',
-          'اردو متن نستعلیق خط میں، اور اردو تلاش حروف کی مختلف شکلیں پہچانتی ہے',
-          'ترتیبات کا آئیکن اب گیئر ہے، اور صفحہ پلٹنے کے انتخاب زیادہ صاف ہیں',
+          'زندگی کے موضوعات: 14 نئے موضوعات اور 2 نئے گروپ',
+          'کچھ فونز پر صفحہ پلٹتے وقت مصحف اب الٹا نظر نہیں آتا',
+          'صفحہ پلٹنے کے انتخاب اب چھوٹی اسکرین پر ایک قطار میں آتے ہیں',
         ],
       _ => const [
-          "Urdu: Junagarhi translation, As-Sa'di tafsir, surah info, and menus in Urdu",
-          'Nastaliq font for Urdu text, and Urdu search that handles letter variants',
-          'The Settings icon is now a gear, and the page-turn choices are tidier',
+          'Life themes: 14 new themes and 2 new groups',
+          'Mushaf pages no longer turn upside down on some phones',
+          'Page-turn choices now fit on one row on small screens',
         ],
     };
   }
