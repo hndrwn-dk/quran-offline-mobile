@@ -1,3 +1,7 @@
+// Reads bundled data assets that are not in this repository; see dart_test.yaml.
+@Tags(['data'])
+library;
+
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';

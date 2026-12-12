@@ -58,7 +58,7 @@ void main() {
       ).first['c'] as int;
     }
 
-    test('pages 601 and 602 have 15 rows numbered 1..15', () {
+    test('pages 601 and 602 have 15 rows numbered 1..15', tags: ['data'], () {
       for (final page in [601, 602]) {
         expect(lineCount(page), 15, reason: 'page $page');
         final rows = db.select(
@@ -74,7 +74,8 @@ void main() {
       }
     });
 
-    test('every full page in the last spreads has 15 rows', () {
+    test('every full page in the last spreads has 15 rows', tags: ['data'],
+        () {
       for (final page in [582, 589, 591, 596, 601, 602, 603, 604]) {
         expect(lineCount(page), 15, reason: 'page $page');
       }
