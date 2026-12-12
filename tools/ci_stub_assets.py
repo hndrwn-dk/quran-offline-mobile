@@ -8,10 +8,18 @@ listed under `assets:` or a font `asset:` becomes an empty file, and every
 missing listed folder is created. Tests that need the real data are tagged
 `data` and excluded in CI.
 
-Never commit the files this creates. Run from the repository root:
+A stub exists but is empty, so a test that skips when an asset file is
+missing (`existsSync()`) would run against the stub and fail; tag such tests
+`data` instead.
+
+It only runs on CI (the CI environment variable is set there), so a local or
+release checkout never ends up with empty data files. Never commit the files
+this creates. Run from the repository root:
 
     python3 tools/ci_stub_assets.py
 """
+
+import os
 
 import pathlib
 import re
@@ -39,6 +47,10 @@ def declared_assets(pubspec: str) -> list[str]:
 
 
 def main() -> int:
+    if os.environ.get("CI") != "true":
+        print("ci_stub_assets: refusing to run outside CI (CI=true not set)",
+              file=sys.stderr)
+        return 1
     root = pathlib.Path.cwd()
     pubspec = (root / "pubspec.yaml").read_text(encoding="utf-8")
     created = []
