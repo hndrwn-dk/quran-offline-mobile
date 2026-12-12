@@ -1,3 +1,5 @@
+import email.message
+import io
 import os
 import tempfile
 import unittest
@@ -42,6 +44,52 @@ class RedirectTest(unittest.TestCase):
                     self._redirect(newurl)
 
 
+class OpenerRedirectTest(unittest.TestCase):
+    """Drive urllib's own redirect path through the opener that open_https uses."""
+
+    def _handler(self):
+        handlers = [
+            h for h in https_fetch._OPENER.handlers
+            if isinstance(h, urllib.request.HTTPRedirectHandler)
+        ]
+        self.assertEqual(len(handlers), 1)
+        self.assertIsInstance(handlers[0], _HttpsOnlyRedirectHandler)
+        return handlers[0]
+
+    def _redirect(self, code, location):
+        req = urllib.request.Request("https://a.example/start")
+        req.timeout = 1  # set by OpenerDirector.open in real use
+        headers = email.message.Message()
+        headers["Location"] = location
+        handler = self._handler()
+        parent = mock.MagicMock()
+        parent.open.side_effect = lambda new_req, timeout=None: new_req
+        # Swap the parent only for this call, so the shared opener stays intact.
+        with mock.patch.object(handler, "parent", parent):
+            return getattr(handler, f"http_error_{code}")(
+                req, io.BytesIO(b""), code, "Moved", headers
+            )
+
+    def test_refuses_downgrade_for_every_redirect_code(self):
+        for code in (301, 302, 303, 307, 308):
+            with self.subTest(code=code):
+                with self.assertRaises(ValueError):
+                    self._redirect(code, "http://b.example/next")
+
+    def test_closes_response_when_redirect_is_refused(self):
+        fp = io.BytesIO(b"")
+        req = urllib.request.Request("https://a.example/start")
+        with self.assertRaises(ValueError):
+            _HttpsOnlyRedirectHandler().redirect_request(
+                req, fp, 302, "Moved", {}, "http://b.example/next"
+            )
+        self.assertTrue(fp.closed)
+
+    def test_follows_relative_redirect_as_https(self):
+        new_req = self._redirect(302, "/next")
+        self.assertEqual(new_req.full_url, "https://a.example/next")
+
+
 class OpenHttpsTest(unittest.TestCase):
     def test_refuses_non_https_request_without_opening(self):
         with mock.patch.object(https_fetch._OPENER, "open") as opened:
@@ -74,6 +122,19 @@ class EnsureTanzilTest(unittest.TestCase):
             with open(path, "rb") as f:
                 self.assertEqual(f.read(), b"1|1|x\n")
             self.assertEqual(os.listdir(os.path.dirname(path)), ["quran.txt"])
+
+    def test_cleanup_error_does_not_hide_write_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "quran.txt")
+            with mock.patch.object(
+                verify_ar_vs_tanzil, "open_https", return_value=self._response(b"data")
+            ), mock.patch.object(
+                verify_ar_vs_tanzil.os, "replace", side_effect=OSError("disk full")
+            ), mock.patch.object(
+                verify_ar_vs_tanzil.os, "remove", side_effect=PermissionError("locked")
+            ):
+                with self.assertRaisesRegex(OSError, "disk full"):
+                    verify_ar_vs_tanzil.ensure_tanzil(path)
 
     def test_failed_write_leaves_no_file(self):
         with tempfile.TemporaryDirectory() as tmp:

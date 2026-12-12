@@ -17,7 +17,13 @@ class _HttpsOnlyRedirectHandler(urllib.request.HTTPRedirectHandler):
     """Follow a redirect only when its target is https as well."""
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        require_https(newurl)
+        try:
+            require_https(newurl)
+        except ValueError:
+            # urllib closes the old response only when it follows the redirect.
+            if fp is not None:
+                fp.close()
+            raise
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 

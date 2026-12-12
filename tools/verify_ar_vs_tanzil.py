@@ -12,6 +12,7 @@ with keys s, a, ar. No NFC, fold, or letter rewriting. Report only.
 
 from __future__ import annotations
 
+import contextlib
 import glob
 import json
 import os
@@ -67,7 +68,8 @@ def ensure_tanzil(path: str) -> None:
             f.write(data)
         os.replace(tmp, path)
     finally:
-        if os.path.exists(tmp):
+        # A failed cleanup must not hide the error that got us here.
+        with contextlib.suppress(OSError):
             os.remove(tmp)
 
 
