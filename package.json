@@ -7,7 +7,7 @@
     "test:server": "npx --yes tsx server/feedback_guard_ip.test.ts"
   },
   "devDependencies": {
-    "@types/node": "^22.10.0",
+    "@types/node": "^26.6.11",
     "@vercel/node": "^40.0.0",
     "typescript": "^5.7.0"
   },
