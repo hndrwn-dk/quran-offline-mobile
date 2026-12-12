@@ -1,7 +1,3 @@
-// Reads bundled data assets that are not in this repository; see dart_test.yaml.
-@Tags(['data'])
-library;
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quran_offline/core/models/reader_source.dart';
@@ -52,12 +48,12 @@ void main() {
       ('almutaffifin', 83),
       ('al mutaffifin', 83),
     ]) {
-      test('"$query" finds surah $surahId', () async {
+      test('"$query" finds surah $surahId', tags: ['data'], () async {
         expect(await surahIdsFor(query), contains(surahId));
       });
     }
 
-    test('punctuation alone matches no surah', () async {
+    test('punctuation alone matches no surah', tags: ['data'], () async {
       expect(await surahIdsFor('-'), isEmpty);
     });
   });

@@ -1,7 +1,3 @@
-// Reads bundled data assets that are not in this repository; see dart_test.yaml.
-@Tags(['data'])
-library;
-
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -23,7 +19,7 @@ void main() {
     expect(content.plainText, isNot(contains('یہ کتاب ہے')));
   });
 
-  test('every Urdu tafsir group parses to readable text', () {
+  test('every Urdu tafsir group parses to readable text', tags: ['data'], () {
     final file = File('assets/tafsir/ur_as_saadi.sqlite');
     if (!file.existsSync()) {
       markTestSkipped('bundled tafsir not on disk');
@@ -52,7 +48,8 @@ void main() {
     expect(issues, isEmpty, reason: issues.take(20).join('\n'));
   });
 
-  test('every Urdu ayah has tafsir text through the repository columns', () {
+  test('every Urdu ayah has tafsir text through the repository columns',
+      tags: ['data'], () {
     final file = File('assets/tafsir/ur_as_saadi.sqlite');
     if (!file.existsSync()) {
       markTestSkipped('bundled tafsir not on disk');

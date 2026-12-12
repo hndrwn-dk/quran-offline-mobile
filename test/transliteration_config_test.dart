@@ -1,7 +1,3 @@
-// Reads bundled data assets that are not in this repository; see dart_test.yaml.
-@Tags(['data'])
-library;
-
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -14,7 +10,7 @@ void main() {
     expect(TransliterationConfig.bundleVersion, 2);
   });
 
-  test('QUL transliteration 40:85 says yanfa not tanfa', () {
+  test('QUL transliteration 40:85 says yanfa not tanfa', tags: ['data'], () {
     final file = File(TransliterationConfig.assetPath);
     if (!file.existsSync()) {
       markTestSkipped('bundled transliteration not on disk');

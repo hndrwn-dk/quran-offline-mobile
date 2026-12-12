@@ -1,7 +1,3 @@
-// Reads bundled data assets that are not in this repository; see dart_test.yaml.
-@Tags(['data'])
-library;
-
 import 'dart:convert';
 import 'dart:io';
 
@@ -49,7 +45,8 @@ Map<String, List<String>> _translationsByLanguage() {
 }
 
 void main() {
-  test('every Home search suggestion is backed by a reviewed dua tag', () {
+  test('every Home search suggestion is backed by a reviewed dua tag',
+      tags: ['data'], () {
     final tags = _catalogTags();
     expect(homeSearchSuggestions, isNotEmpty);
     for (final suggestion in homeSearchSuggestions) {
@@ -61,7 +58,8 @@ void main() {
     }
   });
 
-  test('every localized chip query returns at least one verse', () {
+  test('every localized chip query returns at least one verse', tags: ['data'],
+      () {
     final translations = _translationsByLanguage();
 
     for (final lang in ['id', 'en', 'zh', 'ja']) {
