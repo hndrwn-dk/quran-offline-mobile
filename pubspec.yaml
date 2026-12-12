@@ -17,8 +17,8 @@ dependencies:
   flutter_riverpod: ^2.5.1
   
   # Database
-  drift: ^2.14.1
-  sqlite3: 2.9.4
+  drift: ^2.36.0
+  sqlite3: 3.9.3
   sqlite3_flutter_libs: ^0.5.18
   path_provider: ^2.1.6
   path: ^1.8.3
@@ -61,8 +61,8 @@ dev_dependencies:
   integration_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-  build_runner: ^2.15.1
-  drift_dev: ^2.14.1
+  build_runner: ^2.17.1
+  drift_dev: ^2.36.0
   json_serializable: ^6.7.1
   flutter_launcher_icons: ^0.14.4
   flutter_native_splash: ^2.4.8
