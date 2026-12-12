@@ -1727,7 +1727,7 @@ class _MushafPageBodyState extends ConsumerState<MushafPageBody> {
         
         try {
           final context = targetKey!.currentContext;
-          if (context != null) {
+          if (context != null && context.mounted) {
             Scrollable.ensureVisible(
               context,
               duration: const Duration(milliseconds: 500),
@@ -2566,7 +2566,7 @@ class _MushafAyahSheetState extends ConsumerState<_MushafAyahSheet> {
                             openContext: BookmarkOpenContext.mushaf,
                           );
                           await _loadBookmark();
-                          if (mounted) {
+                          if (context.mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text(_bookmarked == true
