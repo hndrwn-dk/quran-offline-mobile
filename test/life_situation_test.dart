@@ -31,7 +31,8 @@ Future<ThemeCatalog> _loadThemeCatalog() async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('buildLifeSituationBuckets merges daily duas and reflections', () async {
+  test('buildLifeSituationBuckets merges daily duas and reflections',
+      tags: ['data'], () async {
     final duaCatalog = await _loadDuaCatalog();
     final themeCatalog = await _loadThemeCatalog();
     final buckets = buildLifeSituationBuckets(
@@ -67,7 +68,7 @@ void main() {
   });
 
   test('every group used by the bundled catalogs is a Tema hidup group',
-      () async {
+      tags: ['data'], () async {
     final duaCatalog = await _loadDuaCatalog();
     final themeCatalog = await _loadThemeCatalog();
     final used = <String, String>{

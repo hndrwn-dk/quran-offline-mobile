@@ -1,0 +1,57 @@
+name: app
+# Analyze and test the Flutter app on every pull request and on main.
+#
+# The bundled data assets (Quran text, tafsir, catalogs, Mushaf layout) are not
+# in this repository, so a plain checkout:
+#   - generates the gitignored *.g.dart files with build_runner,
+#   - stubs missing assets listed in pubspec.yaml with empty files
+#     (tools/ci_stub_assets.py), so the asset bundle builds,
+#   - skips tests tagged `data` (dart_test.yaml).
+# No secrets are used.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  analyze-and-test:
+    name: analyze and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          # Pinned: a new stable release must not change CI by itself.
+          flutter-version: 3.47.0
+          cache: true
+
+      - name: Get packages
+        run: flutter pub get --enforce-lockfile
+
+      - name: Generate code
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Stub missing data assets
+        # Before analyze: a missing listed asset is an analyzer warning.
+        run: python3 tools/ci_stub_assets.py
+
+      - name: Analyze
+        # Warnings and errors fail; infos are reported only.
+        run: flutter analyze --no-fatal-infos
+
+      - name: Test
+        run: flutter test --exclude-tags data

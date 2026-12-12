@@ -37,7 +37,7 @@ final surahNamesProvider = FutureProvider<List<SurahInfo>>((ref) async {
   final englishNames = _getEnglishNames();
   final englishMeanings = _getEnglishMeanings();
 
-  return items.map((item) {
+  return items.cast<Map<String, dynamic>>().map((item) {
     final id = item['id'] as int;
     final arabicName = item['display'] as String;
     final englishName = englishNames[id] ?? 'Surah $id';

@@ -137,7 +137,9 @@ void main() {
     _assertNoArabic(_fixtureCatalog);
   });
 
-  test('bundled catalog has unique ids, valid ranges, categories, and no Arabic', () {
+  test(
+      'bundled catalog has unique ids, valid ranges, categories, and no Arabic',
+      tags: ['data'], () {
     final catalogFile = File(_catalogAsset);
     if (!catalogFile.existsSync()) {
       markTestSkipped('$_catalogAsset missing');

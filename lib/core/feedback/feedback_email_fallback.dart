@@ -67,7 +67,7 @@ class FeedbackEmailFallback {
       context: context,
     );
     try {
-      return launchUrl(uri, mode: LaunchMode.platformDefault);
+      return await launchUrl(uri, mode: LaunchMode.platformDefault);
     } catch (_) {
       return false;
     }
