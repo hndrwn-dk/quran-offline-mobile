@@ -26,6 +26,8 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+from https_fetch import open_https
+
 BASE_URL = "https://api.quran.com/api/v4/verses/by_chapter/{chapter}"
 FIELDS = (
     "text_uthmani,verse_key,juz_number,hizb_number,"
@@ -174,16 +176,9 @@ def build_indexes(all_verses: list[dict]) -> tuple[dict, dict]:
     return ranges(juz_map), ranges(page_map)
 
 
-def _require_https(url: str) -> str:
-    """Refuse any URL that is not https (no file://, ftp://, or plain http)."""
-    if urllib.parse.urlsplit(url).scheme != "https":
-        raise ValueError(f"refusing non-https URL: {url!r}")
-    return url
-
-
 def fetch_json(url: str) -> dict:
     req = urllib.request.Request(
-        _require_https(url),
+        url,
         headers={
             "Accept": "application/json",
             "User-Agent": USER_AGENT,
@@ -193,8 +188,7 @@ def fetch_json(url: str) -> dict:
     delay = 1.0
     for attempt in range(1, MAX_RETRIES + 1):
         try:
-            # https is enforced above; URLs come from the fixed BASE_URL.
-            with urllib.request.urlopen(req, timeout=90) as resp:  # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
+            with open_https(req, timeout=90) as resp:
                 return json.load(resp)
         except urllib.error.HTTPError as err:
             last_err = err
