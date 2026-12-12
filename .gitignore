@@ -69,6 +69,11 @@ android/key.properties
 *.p8
 *.cer
 
+# Private keys and Firebase/Google service configs (NEVER commit these!)
+*.pem
+google-services.json
+GoogleService-Info.plist
+
 # Coverage
 coverage/
 
@@ -141,9 +146,8 @@ docs/*
 !docs/store/**
 assets/quran/*.json
 
-# Vercel feedback API (Node)
+# Vercel feedback API (Node). package-lock.json is tracked so CI can scan it.
 node_modules/
-package-lock.json
 
 # Local dev artifacts
 artifacts/
