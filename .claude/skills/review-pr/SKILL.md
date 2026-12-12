@@ -43,8 +43,11 @@ Two sources of rules:
 ## Steps
 1. Fetch `main` and the PR head together (`git fetch origin main pull/<N>/head`), check that
    `FETCH_HEAD` equals `gh pr view <N> --json headRefOid`, and add a detached worktree outside the
-   shared checkout (`git worktree add --detach <dir> <sha>`). Never run code from it, and remove it
-   afterwards.
+   shared checkout with Git LFS off, so checkout runs no filter or PR-set LFS config. Never run
+   code from it, and remove it afterwards.
+   ```
+   GIT_LFS_SKIP_SMUDGE=1 git -c filter.lfs.process= -c filter.lfs.smudge= -c filter.lfs.required=false worktree add --detach <dir> <sha>
+   ```
 2. Bugs and rules: review the diff against `origin/main` as `.github/prompts/review.md` says. Use a
    fresh `code-reviewer` subagent with that file as its instructions when available. Always read
    `.github/prompts/review.md`, `CLAUDE.md`, `.claude/security-profile.md` and this skill from
@@ -82,12 +85,15 @@ at most two fix rounds by a separate `security-fixer` subagent.
 
 - **Owner's same-repo PR:** the test part is the profile's test command (`flutter analyze &&
   flutter test`, with the data assets present), and the fixer may commit to the PR branch.
-- **Untrusted PR:** the test part is the green `app` and `security` workflow results for the exact
-  head sha (`gh pr checks <N>`, or the checks API for that sha); nothing runs locally. The fixer
-  never commits or pushes to it; the owner fixes or closes the PR.
+- **Untrusted PR:** never gets a gate pass. Run the review and the reviewer, nothing locally, and
+  show its `app` and `security` check results to the owner as information only (a fork's PR can
+  change those workflows). Record no pass and post no pass comment. The fixer never commits or
+  pushes to it. To take the change, the owner reads the diff and merges it on GitHub, or brings it
+  onto their own same-repo branch, which then gets the normal review and gate; or closes the PR.
 
-On a pass, post the neutral comment `Security gate: pass at <short sha>.` A later commit needs a
-new review and a new gate. The merge itself still needs the owner's OK.
+On a pass (owner's same-repo PR only), post the neutral comment
+`Security gate: pass at <short sha>.` A later commit needs a new review and a new gate. The merge
+itself still needs the owner's OK.
 
 ## Summary
 End with a short summary: PR number, verdict, counts, and whether the private notes were saved.
