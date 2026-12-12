@@ -34,7 +34,7 @@ dependencies:
   
   # Utilities
   shared_preferences: ^2.2.2
-  package_info_plus: ^8.0.0
+  package_info_plus: ^9.0.1
   
   # Scroll to item
   scrollable_positioned_list: ^0.3.8
