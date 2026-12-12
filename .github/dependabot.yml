@@ -33,6 +33,11 @@ updates:
     groups:
       gradle-minor-patch:
         update-types: [minor, patch]
+    # The Android Gradle plugin and Kotlin follow what Flutter supports;
+    # bump them by hand with a Flutter upgrade.
+    ignore:
+      - dependency-name: com.android.application*
+      - dependency-name: org.jetbrains.kotlin*
 
   - package-ecosystem: npm
     directory: /

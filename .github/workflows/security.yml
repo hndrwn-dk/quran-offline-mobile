@@ -1,14 +1,14 @@
 name: security
 # Security scans for pull requests, main and a weekly full run.
 #
-#   gitleaks  secrets in git history: the PR's own commits on pull requests,
-#             the full history on main and on the weekly run. Findings are
-#             redacted in the log.
+#   gitleaks  secrets in git history: the PR's own commits on pull requests;
+#             on main and on the weekly run, every branch and tag (the repo is
+#             public, so a secret on any branch counts). Findings are redacted.
 #   osv       known vulnerabilities in pubspec.lock and package-lock.json.
 #             Fails on High or Critical (CVSS 7.0 or more).
 #   codeql    TypeScript (api/, server/), Python (tools/), Kotlin (android/)
-#             and the workflows. Dart is not supported by CodeQL; the analyzer
-#             covers it in the app workflow.
+#             and the workflows. Dart is not supported by CodeQL; it is covered
+#             by flutter analyze instead.
 #   zizmor    audits the workflows themselves.
 #
 # Scanners are pinned: actions by commit SHA, binaries by version and SHA-256.
@@ -23,7 +23,9 @@ on:
 permissions: {}
 
 concurrency:
-  group: security-${{ github.ref }}
+  # The event name keeps a push and the weekly run on main from replacing
+  # each other while queued.
+  group: security-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
@@ -99,14 +101,17 @@ jobs:
             echo "osv-scanner failed with exit code $status"
             exit "$status"
           fi
+          echo "$status" > "$RUNNER_TEMP/osv.status"
 
       - name: Fail on High or Critical
         run: |
-          python3 - "$RUNNER_TEMP/osv.json" <<'PY'
+          python3 - "$RUNNER_TEMP/osv.json" "$RUNNER_TEMP/osv.status" <<'PY'
           import json, sys
 
           report = json.load(open(sys.argv[1]))
+          found = open(sys.argv[2]).read().strip() == "1"
           blocking = []
+          listed = 0
           for result in report.get("results", []):
               for pkg in result.get("packages", []):
                   info = pkg["package"]
@@ -118,9 +123,18 @@ jobs:
                           score = None
                       line = (f"{info['ecosystem']} {info['name']} {info['version']}: "
                               f"{', '.join(group['ids'])} (CVSS {raw or 'unknown'})")
-                      print(line)
+                      listed += 1
+                      if score is None:
+                          print(f"::warning::No CVSS score, check by hand: {line}")
+                      else:
+                          print(line)
                       if score is not None and score >= 7.0:
                           blocking.append(line)
+          if found and listed == 0:
+              # osv-scanner reported findings this gate could not read, e.g.
+              # after a change to its JSON output. Fail rather than pass.
+              print("osv-scanner found vulnerabilities but none could be parsed.")
+              sys.exit(1)
           if blocking:
               print(f"\n{len(blocking)} High or Critical advisories:")
               print("\n".join(blocking))
