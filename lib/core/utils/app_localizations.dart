@@ -4084,7 +4084,7 @@ class AppLocalizations {
     return switch (language) {
       'id' => const [
           'Tema hidup: 14 tema baru dan 2 kelompok baru',
-          'Halaman Mushaf tidak lagi terbalik saat dibalik di sebagian HP',
+          'Halaman Mushaf tidak lagi tampil terbalik saat berganti di sebagian HP',
           'Pilihan efek halaman kini muat satu baris di layar kecil',
         ],
       'zh' => const [
@@ -4093,9 +4093,9 @@ class AppLocalizations {
           '小屏幕上的翻页效果选项现在排成一行',
         ],
       'ja' => const [
-          '生活のテーマ：14 のテーマと 2 つのグループを追加',
+          '生活のテーマ：14のテーマと2つのグループを追加',
           '一部の端末で、ページをめくる間ムスハフが上下逆になる問題を修正',
-          '小さい画面でもページめくりの選択肢が1行に収まるように',
+          '小さい画面でもページめくりの選択肢が1行に収まるようになりました',
         ],
       'ur' => const [
           'زندگی کے موضوعات: 14 نئے موضوعات اور 2 نئے گروپ',
@@ -4104,7 +4104,7 @@ class AppLocalizations {
         ],
       _ => const [
           'Life themes: 14 new themes and 2 new groups',
-          'Mushaf pages no longer turn upside down on some phones',
+          'Turning pages no longer show upside down on some phones',
           'Page-turn choices now fit on one row on small screens',
         ],
     };
