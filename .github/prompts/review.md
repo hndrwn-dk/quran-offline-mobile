@@ -31,14 +31,13 @@ vulnerable versions). Look for what they cannot see.
    - Copy: Indonesian uses "kamu", never "Anda". UI strings go through
      `lib/core/utils/app_localizations.dart` for every UI language (id, en, zh, ja, ur); no ARB
      files and no string left in only one language.
-   - Versioning and What's new: no version bump unless the PR is a release. A feature release
+   - Versioning and What's new: never bump the version unless the owner asked for it (a release
+     PR). A feature release
      replaces `getWhatsNewNotes` (max 3 notes) so the `id` list equals `docs/store/whatsnew/
      whatsnew-id`; a fix release leaves the card notes alone. Store notes stay plain text, one
      `- ` line per point, max 500 characters.
    - Release builds never carry the DEV label, icon badge or `.dev` suffix.
    - Edge-to-edge: system bars are only hidden in framed focus mode.
-   - CI security: actions pinned by SHA, minimal `permissions`, no `pull_request_target`, event
-     data through `env:`, never interpolated into `run:`.
 4. **Signs of careless generated code**: an empty `catch` or `catch (_) {}` that hides a real
    failure (an audio download, a file write, a purchase), dead or unreachable code, a helper that
    duplicates an existing one, comments that restate the code, `debugPrint` of user data on a
@@ -51,8 +50,8 @@ Do not report style, naming or taste. Do not report something you have not trace
 Each finding names a realistic failure: what input or state, and what goes wrong.
 
 When correctness depends on something the code cannot show (a Flutter engine or GPU driver
-behaviour, a device, Play Console), do not report it as a finding; add one `Catatan:` line saying
-what needs checking on a device.
+behaviour, a device, Play Console), do not report it as a finding; add one line saying
+what needs checking on a device, under `### Catatan`.
 
 ## Severity
 - **Kritis**: data loss (user notes, bookmarks, reading position), wrong Quran text or ayah
@@ -76,6 +75,8 @@ Commit <short sha> · <n> Kritis · <n> Tinggi · <n> Sedang
 - ...
 ### Sedang
 - ...
+### Catatan
+- Something to check on a device, or that the code cannot show.
 ```
 - `SETUJUI` when there is no Kritis or Tinggi finding; otherwise `PERLU PERUBAHAN`.
 - Write the comment in Indonesian, using "kamu". Keep code, file names and identifiers as they
@@ -83,8 +84,9 @@ Commit <short sha> · <n> Kritis · <n> Tinggi · <n> Sedang
 - The header (marker, verdict and count lines) is always present. Leave out empty severity
   sections. With no findings, add a short list (at most 5 lines) of what you checked.
 - The repository is public. Security findings (medium+) appear only as one line under Tinggi,
-  `- Keamanan: <n> temuan, detail di catatan privat.`, with no file, line or description, and
-  count as Tinggi for the verdict. Leave the line out when there are none. Bugs and rule findings that are not security issues are written
+  `- Keamanan: <n> temuan, detail di catatan privat.`, with no file, line or description. They
+  count as Tinggi: the `<n> Tinggi` in the count line includes them. Leave the line out when there
+  are none. Bugs and rule findings that are not security issues are written
   in full.
 - No attribution footer: the header already says it is an AI review.
 

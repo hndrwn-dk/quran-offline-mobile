@@ -15,7 +15,7 @@ Also follow the scoped rules in `.cursor/rules/` when that folder is present (AI
 ## Colors and copy
 - Surah names, end-caps, page numbers, and other structure use `colorScheme.primary`. Quran text uses the ink color (`onSurface`). No hard-coded hex; use theme tokens (light, dark, and sepia must all work).
 - Indonesian UI copy uses "kamu", never "Anda".
-- Localized strings live in `lib/core/utils/app_localizations.dart` (id, en, zh, ja). There are no ARB files.
+- Localized strings live in `lib/core/utils/app_localizations.dart` (id, en, zh, ja, ur). There are no ARB files.
 
 ## Workflow
 - Work on a feature branch from `main`. Small commits. Open a PR and stop for my OK; never merge without it.

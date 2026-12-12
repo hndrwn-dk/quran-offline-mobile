@@ -30,18 +30,18 @@ Two sources of rules:
    says the private notes were not saved.
 
 ## Which pull request
-- The one asked for ("review PR #N"), even if it was reviewed before.
-- Skip drafts, PRs from forks and PRs by bots (`dependabot[bot]` and others) unless the owner asks
-  for that PR by number.
-- Already reviewed: a comment that starts with `<!-- quran-offline-ai-review sha=<head sha> -->`
-  **and is authored by `hndrwn-dk`** (compare `user.login`) means the current head was reviewed;
-  say so and stop unless the owner asked again. Marker comments by anyone else are ignored (the repo
-  is public; anyone can write the marker).
+- Always the one asked for ("review PR #N"), drafts, forks and bot PRs included. For a fork or
+  bot PR, say so in the summary; its code is still never run.
+- The review comment is identified by `<!-- quran-offline-ai-review sha=<head sha> -->` in a
+  comment **authored by `hndrwn-dk`** (compare `user.login`). If one already exists, step 5 updates
+  it instead of adding another. Marker comments by anyone else are ignored (the repo is public;
+  anyone can write the marker).
 
 ## Steps
-1. Fetch the PR head into a worktree outside the shared checkout
-   (`git fetch origin pull/<N>/head`, then `git worktree add`); never run code from it, and remove
-   the worktree afterwards.
+1. Fetch `main` and the PR head together (`git fetch origin main pull/<N>/head`), check that
+   `FETCH_HEAD` equals `gh pr view <N> --json headRefOid`, and add a detached worktree outside the
+   shared checkout (`git worktree add --detach <dir> <sha>`). Never run code from it, and remove it
+   afterwards.
 2. Bugs and rules: review the diff against `origin/main` as `.github/prompts/review.md` says. Use a
    fresh `code-reviewer` subagent with that file as its instructions when available. Always read
    `.github/prompts/review.md`, `CLAUDE.md`, `.claude/security-profile.md` and this skill from
@@ -56,18 +56,20 @@ Two sources of rules:
      cause).
    - Write `<YYYY-MM-DD>-pr<N>-review.md` (date in Asia/Singapore) in this project's reports
      folder, each new finding in full: attacker, input, path with file:line, impact, fix.
-   - Append new findings to the findings JSON with Python (`json.load` / `json.dump(indent=4)`).
-     Finding text can carry PR file names: write the new findings to a temp JSON file with the
-     file tool first, then run a fixed script that loads that file. Never paste finding text into
-     shell or Python source.
+   - Append new findings to the findings JSON with Python (`json.load` / `json.dump(indent=4)`):
      `title`, `severity`, `location`, `status: "active"`, `commit_hash` (PR head), `detected_at`
-     (ISO 8601, +08:00), `reported_link` (the report path).
+     (ISO 8601, +08:00), `reported_link` (the report path). Finding text can carry PR file names:
+     write the new findings to a temp JSON file with the file tool first, then run a fixed script
+     that loads that file. Never paste finding text into shell or Python source.
    - Commit and push the notes repo: `quran-offline-mobile: PR #<N> review <short sha>`.
 5. PR comment: if a comment by `hndrwn-dk` with the `<!-- quran-offline-ai-review` marker exists,
    update it; otherwise create one. Security findings appear only as a count. No attribution
    footer. Before posting, check the text holds no private repository name or path from the
    owner's config, no secret, and no security detail; post it from a file (`--body-file`).
 6. Never push to the PR, approve, request changes, merge, close, label or rerun anything.
+
+Steps 1 and 6 bind the review pass. `/security-gate` below has its own rules: it runs the tests
+and its fixer may commit to the PR branch.
 
 ## Before a merge
 Run the steps above on the final head, then `/security-gate`: a fresh reviewer, the profile's test
