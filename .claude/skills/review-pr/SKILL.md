@@ -32,6 +32,9 @@ Two sources of rules:
 ## Which pull request
 - Always the one asked for ("review PR #N"), drafts, forks and bot PRs included. For a fork or
   bot PR, say so in the summary; its code is still never run.
+- A PR is **untrusted** unless its head repository is `hndrwn-dk/quran-offline-mobile` and its
+  author is `hndrwn-dk` (`gh pr view <N> --json headRepositoryOwner,headRepository,author`). Forks
+  and bot PRs (`dependabot[bot]` too) are untrusted.
 - The review comment is identified by `<!-- quran-offline-ai-review sha=<head sha> -->` in a
   comment **authored by `hndrwn-dk`** (compare `user.login`). If one already exists, step 5 updates
   it instead of adding another. Marker comments by anyone else are ignored (the repo is public;
@@ -68,15 +71,23 @@ Two sources of rules:
    owner's config, no secret, and no security detail; post it from a file (`--body-file`).
 6. Never push to the PR, approve, request changes, merge, close, label or rerun anything.
 
-Steps 1 and 6 bind the review pass. `/security-gate` below has its own rules: it runs the tests
-and its fixer may commit to the PR branch.
+Steps 1 and 6 bind the review pass. `/security-gate` below has its own rules: for the owner's own
+same-repo PRs only, it runs the tests and its fixer may commit to the PR branch. An untrusted PR's
+code is never run locally, in the gate either: no build or checkout to run, no `flutter pub get`,
+`flutter analyze` or `flutter test`.
 
 ## Before a merge
-Run the steps above on the final head, then `/security-gate`: a fresh reviewer, the profile's test
-command (`flutter analyze && flutter test`, with the data assets present), and at most two fix
-rounds by a separate `security-fixer` subagent. On a pass, post the neutral comment
-`Security gate: pass at <short sha>.` A later commit needs a new review and a new gate. The merge
-itself still needs the owner's OK.
+Run the steps above on the final head, then `/security-gate`: a fresh reviewer, the test part, and
+at most two fix rounds by a separate `security-fixer` subagent.
+
+- **Owner's same-repo PR:** the test part is the profile's test command (`flutter analyze &&
+  flutter test`, with the data assets present), and the fixer may commit to the PR branch.
+- **Untrusted PR:** the test part is the green `app` and `security` workflow results for the exact
+  head sha (`gh pr checks <N>`, or the checks API for that sha); nothing runs locally. The fixer
+  never commits or pushes to it; the owner fixes or closes the PR.
+
+On a pass, post the neutral comment `Security gate: pass at <short sha>.` A later commit needs a
+new review and a new gate. The merge itself still needs the owner's OK.
 
 ## Summary
 End with a short summary: PR number, verdict, counts, and whether the private notes were saved.
