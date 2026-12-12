@@ -1,0 +1,2 @@
+# False positive: a SharedPreferences key name ('explore_favorites_v1'), not a secret.
+3ae120458d8b842b3e64386cdce46a3f857f43f1:lib/core/providers/explore_favorites_provider.dart:generic-api-key:15
