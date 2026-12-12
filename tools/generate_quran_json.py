@@ -174,9 +174,16 @@ def build_indexes(all_verses: list[dict]) -> tuple[dict, dict]:
     return ranges(juz_map), ranges(page_map)
 
 
+def _require_https(url: str) -> str:
+    """Refuse any URL that is not https (no file://, ftp://, or plain http)."""
+    if urllib.parse.urlsplit(url).scheme != "https":
+        raise ValueError(f"refusing non-https URL: {url!r}")
+    return url
+
+
 def fetch_json(url: str) -> dict:
     req = urllib.request.Request(
-        url,
+        _require_https(url),
         headers={
             "Accept": "application/json",
             "User-Agent": USER_AGENT,
@@ -186,7 +193,8 @@ def fetch_json(url: str) -> dict:
     delay = 1.0
     for attempt in range(1, MAX_RETRIES + 1):
         try:
-            with urllib.request.urlopen(req, timeout=90) as resp:
+            # https is enforced above; URLs come from the fixed BASE_URL.
+            with urllib.request.urlopen(req, timeout=90) as resp:  # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
                 return json.load(resp)
         except urllib.error.HTTPError as err:
             last_err = err

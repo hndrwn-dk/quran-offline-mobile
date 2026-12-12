@@ -17,6 +17,7 @@ import json
 import os
 import sys
 import unicodedata
+import urllib.parse
 import urllib.request
 from collections import Counter
 
@@ -25,6 +26,13 @@ TANZIL_URL = (
 )
 TANZIL_DOWNLOADED = "2026-08-16"
 DEFAULT_TANZIL_PATH = os.path.join("data", "tanzil", "quran-uthmani.txt")
+
+
+def _require_https(url: str) -> str:
+    """Refuse any URL that is not https (no file://, ftp://, or plain http)."""
+    if urllib.parse.urlsplit(url).scheme != "https":
+        raise ValueError(f"refusing non-https URL: {url!r}")
+    return url
 
 
 def load_verses(path: str) -> list:
@@ -54,8 +62,11 @@ def ensure_tanzil(path: str) -> None:
     if os.path.isfile(path):
         return
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    req = urllib.request.Request(TANZIL_URL, headers={"User-Agent": "quran-offline-verify"})
-    with urllib.request.urlopen(req) as resp:
+    req = urllib.request.Request(
+        _require_https(TANZIL_URL), headers={"User-Agent": "quran-offline-verify"}
+    )
+    # https is enforced above; the URL is a fixed constant.
+    with urllib.request.urlopen(req, timeout=90) as resp:  # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
         data = resp.read()
     with open(path, "wb") as f:
         f.write(data)
