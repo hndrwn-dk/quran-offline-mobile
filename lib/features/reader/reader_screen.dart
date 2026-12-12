@@ -36,6 +36,7 @@ import 'package:quran_offline/features/reader/widgets/reader_app_bar.dart';
 import 'package:quran_offline/features/reader/widgets/reader_back_button.dart';
 import 'package:quran_offline/features/reader/widgets/resume_hint_chip.dart';
 import 'package:quran_offline/features/reader/text_settings_dialog.dart';
+import 'package:quran_offline/core/utils/ignored_error.dart';
 
 class ReaderScreen extends ConsumerStatefulWidget {
   const ReaderScreen({super.key});
@@ -460,7 +461,9 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
         alignment: 0.25,
       );
       _lastFollowedAyah = ayahNo;
-    } catch (_) {}
+    } catch (e) {
+      logIgnoredError('Reader.followAyah scroll', e);
+    }
   }
 
   /// Follows the current playback position when the list is ready or ayah changes.
@@ -519,7 +522,9 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
           index: itemIndex,
           alignment: 0.05,
         );
-      } catch (_) {}
+      } catch (e) {
+        logIgnoredError('Reader.jumpToTarget', e);
+      }
       _finishTargetScroll();
     }
 

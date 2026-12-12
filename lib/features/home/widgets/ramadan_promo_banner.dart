@@ -8,6 +8,7 @@ import 'package:quran_offline/core/utils/ramadan_promo_schedule.dart';
 import 'package:quran_offline/core/utils/ramadan_tracker_opener.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:quran_offline/core/widgets/app_icons.dart';
+import 'package:quran_offline/core/utils/ignored_error.dart';
 
 /// Method channel to Android PackageManager — package_info_plus only reads this app.
 const _appCheckChannel = MethodChannel('com.tursinalabs.quran_offline/app_check');
@@ -130,7 +131,9 @@ class _RamadanPromoBannerState extends ConsumerState<RamadanPromoBanner> {
           mode: LaunchMode.externalApplication,
         );
       }
-    } catch (_) {}
+    } catch (e) {
+      logIgnoredError('RamadanPromo.deepLink', e);
+    }
     return false;
   }
 
@@ -150,7 +153,9 @@ class _RamadanPromoBannerState extends ConsumerState<RamadanPromoBanner> {
         );
         if (launched) return true;
       }
-    } catch (_) {}
+    } catch (e) {
+      logIgnoredError('RamadanPromo.marketLink', e);
+    }
 
     try {
       if (await canLaunchUrl(httpsUri)) {
@@ -159,7 +164,9 @@ class _RamadanPromoBannerState extends ConsumerState<RamadanPromoBanner> {
           mode: LaunchMode.externalApplication,
         );
       }
-    } catch (_) {}
+    } catch (e) {
+      logIgnoredError('RamadanPromo.storeLink', e);
+    }
     return false;
   }
 

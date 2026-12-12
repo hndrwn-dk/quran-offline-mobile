@@ -8,6 +8,7 @@ import 'package:quran_offline/core/models/reciter.dart';
 import 'package:quran_offline/core/providers/reader_provider.dart';
 import 'package:quran_offline/core/providers/reciter_provider.dart';
 import 'package:quran_offline/core/utils/bismillah.dart';
+import 'package:quran_offline/core/utils/ignored_error.dart';
 
 const _kDownloadedSurahsKey = 'audioDownloadedSurahs';
 
@@ -333,7 +334,9 @@ class AudioDownloadNotifier extends StateNotifier<AudioDownloadsState> {
       if (await bism.exists()) {
         try {
           await bism.delete();
-        } catch (_) {}
+        } catch (e) {
+          logIgnoredError('AudioDownload.deleteSurah', e);
+        }
       }
     }
     for (var ayah = 1; ayah <= ayahCount; ayah++) {
@@ -341,7 +344,9 @@ class AudioDownloadNotifier extends StateNotifier<AudioDownloadsState> {
       if (await file.exists()) {
         try {
           await file.delete();
-        } catch (_) {}
+        } catch (e) {
+          logIgnoredError('AudioDownload.deleteSurah', e);
+        }
       }
     }
     final completed = Set<String>.from(state.completed)
@@ -360,7 +365,9 @@ class AudioDownloadNotifier extends StateNotifier<AudioDownloadsState> {
           total += await entity.length();
         }
       }
-    } catch (_) {}
+    } catch (e) {
+      logIgnoredError('AudioDownload.storageBytesForReciter', e);
+    }
     return total;
   }
 
@@ -417,11 +424,15 @@ class AudioDownloadNotifier extends StateNotifier<AudioDownloadsState> {
           if (entity is File) {
             try {
               await entity.delete();
-            } catch (_) {}
+            } catch (e) {
+              logIgnoredError('AudioDownload.deleteReciter', e);
+            }
           }
         }
       }
-    } catch (_) {}
+    } catch (e) {
+      logIgnoredError('AudioDownload.deleteReciter', e);
+    }
 
     final completed = state.completed
         .where((k) => !k.startsWith('$reciterId:'))

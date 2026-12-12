@@ -9,6 +9,7 @@ import 'package:quran_offline/core/providers/reader_provider.dart';
 import 'package:quran_offline/core/providers/reciter_provider.dart';
 import 'package:quran_offline/core/utils/bismillah.dart';
 import 'package:quran_offline/core/utils/mushaf_layout.dart';
+import 'package:quran_offline/core/utils/ignored_error.dart';
 
 /// Mushaf page currently visible, or null when not in mushaf mode.
 final mushafVisiblePageProvider = StateProvider<int?>((ref) => null);
@@ -236,7 +237,9 @@ class AudioPlayerNotifier extends StateNotifier<AudioPlayerState> {
   Future<void> _detachCurrentPlayback() async {
     try {
       await _player.stop();
-    } catch (_) {}
+    } catch (e) {
+      logIgnoredError('AudioPlayer.stop', e);
+    }
   }
 
   Future<void> _loadAndPlay(
@@ -510,7 +513,9 @@ class AudioPlayerNotifier extends StateNotifier<AudioPlayerState> {
       if (audioRestartShouldSeekToStart(_player.processingState)) {
         await _player.seek(Duration.zero, index: _singleAyahMode ? null : 0);
       }
-    } catch (_) {}
+    } catch (e) {
+      logIgnoredError('AudioPlayer.restart seek', e);
+    }
     await _player.play();
   }
 

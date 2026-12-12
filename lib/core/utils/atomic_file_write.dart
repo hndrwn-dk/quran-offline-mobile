@@ -27,7 +27,9 @@ Future<void> writeBytesAtomically(File target, List<int> bytes) async {
     if (await tmp.exists()) {
       try {
         await tmp.delete();
-      } catch (_) {}
+      } catch (_) {
+        // Cleanup only; the write error is rethrown below.
+      }
     }
     rethrow;
   }
@@ -56,5 +58,7 @@ Future<void> _replaceWithRename(File tmp, File target) async {
   }
   try {
     await bak.delete();
-  } catch (_) {}
+  } catch (_) {
+    // The new file is already in place; a leftover backup is harmless.
+  }
 }
