@@ -12,6 +12,7 @@ with keys s, a, ar. No NFC, fold, or letter rewriting. Report only.
 
 from __future__ import annotations
 
+import contextlib
 import glob
 import json
 import os
@@ -19,6 +20,8 @@ import sys
 import unicodedata
 import urllib.request
 from collections import Counter
+
+from https_fetch import open_https
 
 TANZIL_URL = (
     "https://tanzil.net/pub/download/index.php?quranType=uthmani&outType=txt-2"
@@ -55,10 +58,19 @@ def ensure_tanzil(path: str) -> None:
         return
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     req = urllib.request.Request(TANZIL_URL, headers={"User-Agent": "quran-offline-verify"})
-    with urllib.request.urlopen(req) as resp:
+    with open_https(req, timeout=90) as resp:
         data = resp.read()
-    with open(path, "wb") as f:
-        f.write(data)
+    # Write to a temp file and rename, so a failed write never leaves a
+    # partial file that later runs would treat as complete.
+    tmp = f"{path}.part"
+    try:
+        with open(tmp, "wb") as f:
+            f.write(data)
+        os.replace(tmp, path)
+    finally:
+        # A failed cleanup must not hide the error that got us here.
+        with contextlib.suppress(OSError):
+            os.remove(tmp)
 
 
 def cp_name(ch: str) -> str:
