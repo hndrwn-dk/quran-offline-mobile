@@ -22,6 +22,30 @@ updates:
     groups:
       pub-minor-patch:
         update-types: [minor, patch]
+    ignore:
+      # Riverpod 3 changes the provider APIs used across the whole app; move
+      # to it as a planned migration, not a version bump.
+      - dependency-name: flutter_riverpod
+        update-types: [version-update:semver-major]
+      # sqlite3_flutter_libs 0.6 is an empty end-of-life package for sqlite3
+      # 3.x. With sqlite3 2.x it drops the native SQLite library on Android.
+      # Both move together with a Drift and sqlite3 3.x migration.
+      - dependency-name: sqlite3_flutter_libs
+        versions: [">=0.6.0"]
+      - dependency-name: sqlite3
+        update-types: [version-update:semver-major]
+      # Prayer and adzan alerts depend on these. flutter_local_notifications
+      # 21+ needs timezone 0.11, and 23+ also needs compileSdk 37 and Android
+      # Gradle plugin 9.1.1 (Flutter 3.47 uses compileSdk 36). Upgrade both
+      # together by hand, with a notifications device test.
+      - dependency-name: flutter_local_notifications
+        versions: [">=21.0.0"]
+      - dependency-name: timezone
+        versions: [">=0.11.0"]
+      # home_widget 0.10 has breaking changes; upgrade it by hand with a
+      # home screen widget check on a device.
+      - dependency-name: home_widget
+        versions: [">=0.10.0"]
 
   - package-ecosystem: gradle
     directory: /android
@@ -49,3 +73,12 @@ updates:
     groups:
       npm-minor-patch:
         update-types: [minor, patch]
+    ignore:
+      # The feedback API runs on Vercel's Node.js 24 runtime; keep the Node
+      # type definitions on the same major.
+      - dependency-name: "@types/node"
+        versions: [">=25.0.0"]
+      # Vercel's builder reports type errors with TypeScript 7; stay on 5.x
+      # until it builds cleanly there.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
