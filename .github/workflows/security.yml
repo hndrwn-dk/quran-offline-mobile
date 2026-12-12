@@ -176,7 +176,9 @@ jobs:
           # Writes local.properties and the Gradle wrapper, which are not in git.
           flutter build apk --debug --config-only
           cd android
-          ./gradlew --no-daemon :app:compileDebugKotlin
+          # Only Kotlin is needed: skip the Dart build, which needs generated code
+          # and data assets that are not in this repository.
+          ./gradlew --no-daemon :app:compileDebugKotlin -x compileFlutterBuildDebug
 
       - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:
