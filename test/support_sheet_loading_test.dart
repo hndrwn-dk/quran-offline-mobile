@@ -48,6 +48,8 @@ void main() {
 }
 
 class _HangingBilling implements SupportBillingClient {
+  // Lives as long as the fake; the test isolate ends with it.
+  // ignore: close_sinks
   final _updates = StreamController<List<PurchaseDetails>>.broadcast();
 
   @override
