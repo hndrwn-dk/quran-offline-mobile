@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -31,7 +32,7 @@ class _BerandaScreenState extends ConsumerState<BerandaScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      ref.read(readingCoverageProvider).onHomeVisible();
+      unawaited(ref.read(readingCoverageProvider).onHomeVisible());
     });
   }
 

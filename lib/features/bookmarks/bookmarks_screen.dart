@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/database/database.dart';
@@ -504,7 +505,7 @@ class _BookmarksScreenState extends ConsumerState<BookmarksScreen> {
     final settings = ref.read(settingsProvider);
     final appLanguage = settings.appLanguage;
     
-    showModalBottomSheet(
+    unawaited(showModalBottomSheet(
       context: context,
       useSafeArea: true,
       shape: const RoundedRectangleBorder(
@@ -531,14 +532,14 @@ class _BookmarksScreenState extends ConsumerState<BookmarksScreen> {
           ],
         ),
       ),
-    );
+    ));
   }
 
   void _showSortFilterDialog(BuildContext context, WidgetRef ref) {
     final settings = ref.read(settingsProvider);
     final appLanguage = settings.appLanguage;
 
-    showDialog(
+    unawaited(showDialog(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(AppLocalizations.getSettingsText('sort_by', appLanguage)),
@@ -589,7 +590,7 @@ class _BookmarksScreenState extends ConsumerState<BookmarksScreen> {
           ),
         ],
       ),
-    );
+    ));
   }
 }
 

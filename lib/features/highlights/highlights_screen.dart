@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -182,14 +183,14 @@ class _HighlightsScreenState extends ConsumerState<HighlightsScreen> {
                                 settings.appLanguage,
                               ),
                               onPressed: () {
-                                showDialog<void>(
+                                unawaited(showDialog<void>(
                                   context: context,
                                   builder: (context) => HighlightColorPicker(
                                     surahId: highlight.surahId,
                                     ayahNo: highlight.ayahNo,
                                     currentColor: highlight.color,
                                   ),
-                                );
+                                ));
                               },
                             ),
                             onTap: () {
@@ -308,7 +309,7 @@ class _HighlightsScreenState extends ConsumerState<HighlightsScreen> {
     final appLanguage = settings.appLanguage;
     final colorScheme = Theme.of(context).colorScheme;
     
-    showDialog(
+    unawaited(showDialog(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(AppLocalizations.getSettingsText('highlight_guide_title', appLanguage)),
@@ -350,7 +351,7 @@ class _HighlightsScreenState extends ConsumerState<HighlightsScreen> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildHighlightRuleItem(

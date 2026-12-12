@@ -162,7 +162,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
     final ready = _ayahDwell.onVisible(ayah, DateTime.now());
     if (ready != null) {
       _dwellTimer?.cancel();
-      ref.read(readingCoverageProvider).markDwelled(ready);
+      unawaited(ref.read(readingCoverageProvider).markDwelled(ready));
       return;
     }
     if (_dwellAyah == ayah && (_dwellTimer?.isActive ?? false)) return;
@@ -172,7 +172,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
       if (!mounted) return;
       final counted = _ayahDwell.onVisible(ayah, DateTime.now());
       if (counted != null) {
-        ref.read(readingCoverageProvider).markDwelled(counted);
+        unawaited(ref.read(readingCoverageProvider).markDwelled(counted));
       }
     });
   }
@@ -219,7 +219,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
       if (gate.tick()) {
         _completionTimer?.cancel();
         _completionTimer = null;
-        _handleUnitCompleted();
+        unawaited(_handleUnitCompleted());
       }
     });
   }
@@ -298,27 +298,27 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
         if (source is SurahSource &&
             currentSource is SurahSource &&
             currentSource.surahId == source.surahId) {
-          ref
+          unawaited(ref
               .read(lastReadProvider.notifier)
-              .saveLastRead(currentSource, ayahNo: visibleAyah);
-          logReadingActivityDay();
+              .saveLastRead(currentSource, ayahNo: visibleAyah));
+          unawaited(logReadingActivityDay());
         } else if (source is JuzSource &&
             currentSource is JuzSource &&
             currentSource.juzNo == source.juzNo) {
-          ref.read(lastReadProvider.notifier).saveLastRead(
+          unawaited(ref.read(lastReadProvider.notifier).saveLastRead(
                 currentSource,
                 ayahNo: visibleAyah,
                 surahId: verses[verseIndex].surahId,
-              );
-          logReadingActivityDay();
+              ));
+          unawaited(logReadingActivityDay());
         } else if (source is SurahInJuzSource &&
             currentSource is SurahInJuzSource &&
             currentSource.juzNo == source.juzNo &&
             currentSource.surahId == source.surahId) {
-          ref
+          unawaited(ref
               .read(lastReadProvider.notifier)
-              .saveLastRead(currentSource, ayahNo: visibleAyah);
-          logReadingActivityDay();
+              .saveLastRead(currentSource, ayahNo: visibleAyah));
+          unawaited(logReadingActivityDay());
         }
       }
     });
@@ -454,12 +454,12 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
     final itemIndex = isSurahSource ? verseIndex + 1 : verseIndex;
 
     try {
-      _itemScrollController.scrollTo(
+      unawaited(_itemScrollController.scrollTo(
         index: itemIndex,
         duration: const Duration(milliseconds: 450),
         curve: Curves.easeInOut,
         alignment: 0.25,
-      );
+      ));
       _lastFollowedAyah = ayahNo;
     } catch (e) {
       logIgnoredError('Reader.followAyah scroll', e);
@@ -610,13 +610,13 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
             lang,
           ),
           onPressed: () {
-            showModalBottomSheet(
+            unawaited(showModalBottomSheet(
               context: context,
               isScrollControlled: true,
               useSafeArea: true,
               backgroundColor: Colors.transparent,
               builder: (context) => const TextSettingsDialog(),
-            );
+            ));
           },
         ),
       ],
@@ -630,7 +630,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
     required String surahName,
     required int verseCount,
   }) {
-    showGoToAyahSheet(
+    unawaited(showGoToAyahSheet(
       context,
       surahName: surahName,
       surahId: surahId,
@@ -644,7 +644,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
         ref.read(targetAyahProvider.notifier).state = ayahNo;
         ref.read(targetSurahIdProvider.notifier).state = surahId;
       },
-    );
+    ));
   }
 
   /// Build premium 2-line editorial AppBar for Juz reading
@@ -749,13 +749,13 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
             lang,
           ),
           onPressed: () {
-            showModalBottomSheet(
+            unawaited(showModalBottomSheet(
               context: context,
               isScrollControlled: true,
               useSafeArea: true,
               backgroundColor: Colors.transparent,
               builder: (context) => const TextSettingsDialog(),
-            );
+            ));
           },
         ),
       ],
@@ -773,7 +773,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
     // Listen to source changes reactively (ref.listen automatically handles lifecycle)
     ref.listen<ReaderSource?>(readerSourceProvider, (previous, next) {
       if (previous != next && next != null) {
-        ref.read(lastReadProvider.notifier).saveLastRead(next);
+        unawaited(ref.read(lastReadProvider.notifier).saveLastRead(next));
         final target = ref.read(targetAyahProvider);
         setState(() {
           _hasScrolledToTarget = false;
@@ -886,13 +886,13 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
                       appLanguage,
                     ),
                     onPressed: () {
-                      showModalBottomSheet(
+                      unawaited(showModalBottomSheet(
                         context: context,
                         isScrollControlled: true,
                         useSafeArea: true,
                         backgroundColor: Colors.transparent,
                         builder: (context) => const TextSettingsDialog(),
-                      );
+                      ));
                     },
                   ),
                 ],

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -84,7 +85,7 @@ class _RamadanPromoBannerState extends ConsumerState<RamadanPromoBanner> {
   @override
   void initState() {
     super.initState();
-    _primeInstallCheck();
+    unawaited(_primeInstallCheck());
   }
 
   Future<void> _primeInstallCheck() async {

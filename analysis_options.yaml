@@ -4,6 +4,7 @@ analyzer:
   # Rules that catch async and type bugs fail CI as warnings.
   errors:
     unawaited_futures: warning
+    discarded_futures: warning
     empty_catches: warning
     cancel_subscriptions: warning
     close_sinks: warning
@@ -30,6 +31,7 @@ linter:
     avoid_print: true
     prefer_single_quotes: true
     unawaited_futures: true
+    discarded_futures: true
     empty_catches: true
     cancel_subscriptions: true
     close_sinks: true

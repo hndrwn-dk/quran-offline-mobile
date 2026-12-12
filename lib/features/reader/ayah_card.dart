@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -47,7 +48,7 @@ class _AyahCardState extends ConsumerState<AyahCard> {
   @override
   void initState() {
     super.initState();
-    _checkBookmark();
+    unawaited(_checkBookmark());
   }
 
   Future<void> _checkBookmark() async {
@@ -64,7 +65,7 @@ class _AyahCardState extends ConsumerState<AyahCard> {
     final isCurrentAyah = audio.surahId == widget.verse.surahId &&
         audio.ayahNo == widget.verse.ayahNo;
     if (isCurrentAyah) {
-      notifier.toggle();
+      unawaited(notifier.toggle());
       return;
     }
     final surahs = ref.read(surahNamesProvider).valueOrNull;
@@ -74,13 +75,13 @@ class _AyahCardState extends ConsumerState<AyahCard> {
           orElse: () => surahs.first,
         )
         .englishName;
-    PlaybackActions.playAyah(
+    unawaited(PlaybackActions.playAyah(
       context,
       ref,
       widget.verse.surahId,
       widget.verse.ayahNo,
       surahName: surahName,
-    );
+    ));
   }
 
   String? _getTranslation(String lang) {
@@ -285,7 +286,7 @@ class _AyahCardState extends ConsumerState<AyahCard> {
     final sheetLabel = surahName == null ? verseRef : '$surahName $verseRef';
     final highlightDot =
         highlightColor != null ? highlightDisplayColor(highlightColor) : null;
-    showModalBottomSheet(
+    unawaited(showModalBottomSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -367,7 +368,7 @@ class _AyahCardState extends ConsumerState<AyahCard> {
               title: Text(AppLocalizations.getShareAction(settings.appLanguage)),
               onTap: () {
                 Navigator.pop(context);
-                _shareAyah(context, settings);
+                unawaited(_shareAyah(context, settings));
               },
             ),
             ListTile(
@@ -383,7 +384,7 @@ class _AyahCardState extends ConsumerState<AyahCard> {
               ),
               onTap: () {
                 Navigator.pop(context);
-                showFeedbackForm(
+                unawaited(showFeedbackForm(
                   context,
                   type: FeedbackType.bug,
                   language: settings.appLanguage,
@@ -392,7 +393,7 @@ class _AyahCardState extends ConsumerState<AyahCard> {
                     ayahNo: widget.verse.ayahNo,
                     arabicSnippet: widget.verse.arabic,
                   ),
-                );
+                ));
               },
             ),
             ListTile(
@@ -429,12 +430,12 @@ class _AyahCardState extends ConsumerState<AyahCard> {
                 ),
                 onTap: () {
                   Navigator.pop(context);
-                  showRelatedContentSheet(
+                  unawaited(showRelatedContentSheet(
                     context: context,
                     surah: widget.verse.surahId,
                     ayah: widget.verse.ayahNo,
                     lang: settings.appLanguage,
-                  );
+                  ));
                 },
               ),
               ],
@@ -443,30 +444,30 @@ class _AyahCardState extends ConsumerState<AyahCard> {
           ),
         ),
       ),
-    );
+    ));
   }
 
   void _showNoteEditor(BuildContext context, String? existingNote) {
-    showDialog(
+    unawaited(showDialog(
       context: context,
       builder: (context) => NoteEditorDialog(
         surahId: widget.verse.surahId,
         ayahNo: widget.verse.ayahNo,
         existingNote: existingNote,
       ),
-    );
+    ));
   }
 
   void _showHighlightPicker(BuildContext context) {
     final highlightAsync = ref.read(highlightProvider((surahId: widget.verse.surahId, ayahNo: widget.verse.ayahNo)));
-    showDialog(
+    unawaited(showDialog(
       context: context,
       builder: (context) => HighlightColorPicker(
         surahId: widget.verse.surahId,
         ayahNo: widget.verse.ayahNo,
         currentColor: highlightAsync.valueOrNull?.color,
       ),
-    );
+    ));
   }
 
   Widget _buildPlainArabicText(AppSettings settings, ColorScheme colorScheme) {

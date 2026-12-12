@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -132,7 +133,7 @@ class _AudioDownloadsScreenState extends ConsumerState<AudioDownloadsScreen> {
     ref.listen<AudioDownloadsState>(audioDownloadProvider, (prev, next) {
       if (prev?.completed.length != next.completed.length ||
           prev?.active.length != next.active.length) {
-        _refreshStorage();
+        unawaited(_refreshStorage());
       }
     });
 
@@ -622,7 +623,7 @@ class _AudioDownloadsScreenState extends ConsumerState<AudioDownloadsScreen> {
       iconColor: colorScheme.onTint,
       tooltip: AppLocalizations.getRecitationText('save', appLanguage),
       onPressed: () {
-        ref.read(audioDownloadProvider.notifier).downloadSurah(reciter, surahId);
+        unawaited(ref.read(audioDownloadProvider.notifier).downloadSurah(reciter, surahId));
       },
     );
   }

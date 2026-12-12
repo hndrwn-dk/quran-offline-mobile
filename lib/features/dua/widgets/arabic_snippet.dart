@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/providers/reader_provider.dart';
@@ -58,7 +59,7 @@ class _ArabicSnippetState extends ConsumerState<ArabicSnippet> {
   void initState() {
     super.initState();
     _text = widget.arabic;
-    if (widget.arabic == null) _load();
+    if (widget.arabic == null) unawaited(_load());
   }
 
   @override
@@ -68,7 +69,7 @@ class _ArabicSnippetState extends ConsumerState<ArabicSnippet> {
         widget.surah != oldWidget.surah ||
         widget.ayah != oldWidget.ayah) {
       _text = widget.arabic;
-      if (widget.arabic == null) _load();
+      if (widget.arabic == null) unawaited(_load());
     }
   }
 

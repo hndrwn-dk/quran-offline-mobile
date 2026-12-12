@@ -122,7 +122,7 @@ class AudioDownloadsState {
 /// Downloads and manages locally cached per-ayah recitation files.
 class AudioDownloadNotifier extends StateNotifier<AudioDownloadsState> {
   AudioDownloadNotifier(this._ref) : super(const AudioDownloadsState()) {
-    _load();
+    unawaited(_load());
   }
 
   final Ref _ref;

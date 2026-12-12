@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/app/app_theme.dart';
@@ -183,7 +184,7 @@ Future<void> openAiSearchHit({
         favoriteId: entry.id,
         onOpenReader: (ayahRef) {
           openReaderFromAyahRef(ref, ayahRef);
-          openReaderScreen(context, ref);
+          unawaited(openReaderScreen(context, ref));
         },
       );
       return;
@@ -205,7 +206,7 @@ Future<void> openAiSearchHit({
           favoriteId: e.id,
           onOpenReader: (ayahRef) {
             openReaderFromAyahRef(ref, ayahRef);
-            openReaderScreen(context, ref);
+            unawaited(openReaderScreen(context, ref));
           },
         );
         return;
@@ -229,7 +230,7 @@ Future<void> openAiSearchHit({
           favoriteId: e.id,
           onOpenReader: (ayahRef) {
             openReaderFromAyahRef(ref, ayahRef);
-            openReaderScreen(context, ref);
+            unawaited(openReaderScreen(context, ref));
           },
         );
         return;
@@ -257,7 +258,7 @@ Future<void> openAiSearchHit({
           favoriteId: e.id,
           onOpenReader: (ayahRef) {
             openReaderFromAyahRef(ref, ayahRef);
-            openReaderScreen(context, ref);
+            unawaited(openReaderScreen(context, ref));
           },
         );
         return;
