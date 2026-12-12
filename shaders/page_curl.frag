@@ -15,10 +15,11 @@
 // where the back of the leaf (the next page) shows. Geometry is computed in
 // Dart (PageCurlFrame); all uniforms are set every frame.
 //
-// The samplers hold ordinary images (layer snapshots), which are upright on
-// every backend, OpenGL ES included. Only ImageFilter.shader's backdrop input
-// needs a y flip on OpenGL ES; flipping here turned the leaf upside down on
-// phones that run Impeller on OpenGL ES.
+// The samplers hold layer snapshots (toImageSync), which sample upright on
+// every backend. Since Flutter 3.47 (engine #186556) Impeller's OpenGL ES
+// backend flips offscreen passes at the vertex stage, so the old
+// IMPELLER_TARGET_OPENGLES y flip turned the leaf upside down on phones that
+// run Impeller on OpenGL ES. Do not add one back; pubspec.yaml requires 3.47.
 
 uniform vec2 uSize;      // stage size, logical px
 uniform vec4 uLeaf;      // leaf front sheet rect: x, y, w, h (stage px)
