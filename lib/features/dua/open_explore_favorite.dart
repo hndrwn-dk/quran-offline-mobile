@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -49,7 +50,7 @@ Future<void> openExploreFavorite(
           favoriteId: entry.id,
           onOpenReader: (ayahRef) {
             openReaderFromAyahRef(ref, ayahRef);
-            openReaderScreen(context, ref);
+            unawaited(openReaderScreen(context, ref));
           },
         );
         return;
@@ -72,7 +73,7 @@ Future<void> openExploreFavorite(
           favoriteId: entry.id,
           onOpenReader: (ayahRef) {
             openReaderFromAyahRef(ref, ayahRef);
-            openReaderScreen(context, ref);
+            unawaited(openReaderScreen(context, ref));
           },
         );
         return;
@@ -96,7 +97,7 @@ Future<void> openExploreFavorite(
           favoriteId: entry.id,
           onOpenReader: (ayahRef) {
             openReaderFromAyahRef(ref, ayahRef);
-            openReaderScreen(context, ref);
+            unawaited(openReaderScreen(context, ref));
           },
         );
         return;
@@ -119,7 +120,7 @@ Future<void> openExploreFavorite(
           favoriteId: entry.id,
           onOpenReader: (ayahRef) {
             openReaderFromAyahRef(ref, ayahRef);
-            openReaderScreen(context, ref);
+            unawaited(openReaderScreen(context, ref));
           },
         );
         return;
@@ -242,13 +243,13 @@ class _ExploreFavoritesPageState extends ConsumerState<ExploreFavoritesPage> {
   }
 
   void _remove(ExploreFavorite entry, String lang) {
-    ref.read(exploreFavoritesProvider.notifier).toggle(entry.kind, entry.id);
+    unawaited(ref.read(exploreFavoritesProvider.notifier).toggle(entry.kind, entry.id));
     showUndoSnackBar(
       context,
       message: AppLocalizations.getExploreFavoritesRemoved(lang),
       actionLabel: AppLocalizations.getExploreFavoritesUndo(lang),
       onAction: () {
-        ref.read(exploreFavoritesProvider.notifier).restore(entry);
+        unawaited(ref.read(exploreFavoritesProvider.notifier).restore(entry));
       },
     );
   }

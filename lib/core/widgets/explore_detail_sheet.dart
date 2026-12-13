@@ -749,10 +749,10 @@ class _FavoriteButton extends ConsumerWidget {
             }
           }
           final removed = existing;
-          ref.read(exploreFavoritesProvider.notifier).toggle(
+          unawaited(ref.read(exploreFavoritesProvider.notifier).toggle(
                 favoriteKind,
                 favoriteId,
-              );
+              ));
           final host = _SheetNoticeHost.of(context);
           if (wasMarked && removed != null) {
             host.show(
@@ -760,7 +760,7 @@ class _FavoriteButton extends ConsumerWidget {
                 message: AppLocalizations.getExploreFavoritesRemoved(lang),
                 actionLabel: AppLocalizations.getExploreFavoritesUndo(lang),
                 onAction: () {
-                  ref.read(exploreFavoritesProvider.notifier).restore(removed);
+                  unawaited(ref.read(exploreFavoritesProvider.notifier).restore(removed));
                 },
               ),
             );

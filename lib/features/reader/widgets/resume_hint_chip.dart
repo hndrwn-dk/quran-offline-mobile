@@ -39,7 +39,7 @@ class _ResumeHintChipState extends ConsumerState<ResumeHintChip> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _loadBoundary();
+      if (mounted) unawaited(_loadBoundary());
     });
   }
 

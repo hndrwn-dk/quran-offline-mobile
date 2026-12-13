@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:quran_offline/core/models/reciter.dart';
+import 'package:quran_offline/core/utils/ignored_error.dart';
 
 /// Resolves remote URLs and local cache paths for per-ayah recitation audio.
 ///
@@ -66,7 +67,9 @@ class AudioPaths {
           ids.add(p.basename(entity.path));
         }
       }
-    } catch (_) {}
+    } catch (e) {
+      logIgnoredError('AudioPaths.reciterIdsOnDisk', e);
+    }
     ids.sort();
     return ids;
   }

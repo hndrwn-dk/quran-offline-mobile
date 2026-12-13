@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/notifications/weekly_reminder_service.dart';
@@ -155,7 +156,7 @@ class AppSettings {
 
 class SettingsNotifier extends StateNotifier<AppSettings> {
   SettingsNotifier() : super(AppSettings()) {
-    _loadSettings();
+    unawaited(_loadSettings());
   }
 
   Future<void> _loadSettings() async {

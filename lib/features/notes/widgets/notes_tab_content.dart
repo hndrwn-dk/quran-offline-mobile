@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -116,14 +117,14 @@ class _NotesTabContentState extends ConsumerState<NotesTabContent> {
                                 settings.appLanguage,
                               ),
                               onPressed: () {
-                                showDialog<void>(
+                                unawaited(showDialog<void>(
                                   context: context,
                                   builder: (context) => NoteEditorDialog(
                                     surahId: note.surahId,
                                     ayahNo: note.ayahNo,
                                     existingNote: note.note,
                                   ),
-                                );
+                                ));
                               },
                             ),
                             showChevron: false,

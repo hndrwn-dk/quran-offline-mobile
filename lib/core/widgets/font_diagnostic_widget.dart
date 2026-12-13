@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 
 /// Diagnostic widget to test Arabic font rendering, specifically for U+0671 (ARABIC LETTER ALEF WASLA)
@@ -26,7 +27,7 @@ class _FontDiagnosticWidgetState extends State<FontDiagnosticWidget> {
   @override
   void initState() {
     super.initState();
-    _analyzeFont();
+    unawaited(_analyzeFont());
   }
 
   Future<void> _analyzeFont() async {

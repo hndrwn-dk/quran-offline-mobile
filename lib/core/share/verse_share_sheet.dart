@@ -7,6 +7,7 @@ import 'package:quran_offline/core/share/verse_share_content.dart';
 import 'package:quran_offline/core/share/widget_capture.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
 import 'package:quran_offline/core/widgets/app_icons.dart';
+import 'package:quran_offline/core/utils/ignored_error.dart';
 
 /// Modal preview + PNG capture (Ramadan-tracker style) for eligible verses.
 Future<void> showVerseShareCardSheet(
@@ -91,5 +92,7 @@ Future<void> _shareTextOnly(VerseShareContent content) async {
 Future<void> _deleteQuietly(File file) async {
   try {
     await file.delete();
-  } catch (_) {}
+  } catch (e) {
+    logIgnoredError('VerseShare.deleteTempImage', e);
+  }
 }

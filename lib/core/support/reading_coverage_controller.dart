@@ -159,7 +159,7 @@ class ReadingCoverageController extends ChangeNotifier {
     _bitsDirty = true;
     _bitsTimer?.cancel();
     _bitsTimer = Timer(writeDelay, () {
-      _flushBits();
+      unawaited(_flushBits());
     });
   }
 
@@ -257,7 +257,7 @@ class ReadingCoverageController extends ChangeNotifier {
   void dispose() {
     _bitsTimer?.cancel();
     if (_bitsDirty) {
-      _flushBits();
+      unawaited(_flushBits());
     }
     super.dispose();
   }

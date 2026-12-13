@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
@@ -166,7 +167,7 @@ class FloatingNavBar extends StatelessWidget {
                                     : itemExtent,
                                 onTap: () {
                                   if (index != selectedIndex) {
-                                    HapticFeedback.selectionClick();
+                                    unawaited(HapticFeedback.selectionClick());
                                   }
                                   onDestinationSelected(index);
                                 },

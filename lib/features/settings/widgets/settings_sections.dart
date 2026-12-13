@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -203,14 +204,14 @@ class SettingsQuranSection extends ConsumerWidget {
                   groupValue: settings.language,
                   onChanged: (value) {
                     if (value != null) {
-                      ref.read(settingsProvider.notifier).updateLocale(value);
+                      unawaited(ref.read(settingsProvider.notifier).updateLocale(value));
                     }
                   },
                 ),
                 dense: true,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 18),
                 onTap: () {
-                  ref.read(settingsProvider.notifier).updateLocale(lang);
+                  unawaited(ref.read(settingsProvider.notifier).updateLocale(lang));
                 },
               );
             }).toList(),
@@ -229,7 +230,7 @@ class SettingsQuranSection extends ConsumerWidget {
           trailing: Switch(
             value: settings.showTransliteration,
             onChanged: (value) {
-              ref.read(settingsProvider.notifier).updateShowTransliteration(value);
+              unawaited(ref.read(settingsProvider.notifier).updateShowTransliteration(value));
             },
           ),
         ),
@@ -246,7 +247,7 @@ class SettingsQuranSection extends ConsumerWidget {
           trailing: Switch(
             value: settings.showTranslation,
             onChanged: (value) {
-              ref.read(settingsProvider.notifier).updateShowTranslation(value);
+              unawaited(ref.read(settingsProvider.notifier).updateShowTranslation(value));
             },
           ),
         ),
@@ -260,7 +261,7 @@ class SettingsQuranSection extends ConsumerWidget {
           trailing: Switch(
             value: settings.showTafsir,
             onChanged: (value) {
-              ref.read(settingsProvider.notifier).updateShowTafsir(value);
+              unawaited(ref.read(settingsProvider.notifier).updateShowTafsir(value));
             },
           ),
         ),
@@ -325,7 +326,7 @@ class SettingsRecitationSection extends ConsumerWidget {
                 groupValue: selected.id,
                 onChanged: (value) {
                   if (value != null) {
-                    ref.read(reciterProvider.notifier).select(ReciterCatalog.byId(value));
+                    unawaited(ref.read(reciterProvider.notifier).select(ReciterCatalog.byId(value)));
                   }
                 },
                 title: Text(reciter.name),
@@ -432,14 +433,14 @@ class SettingsAppSection extends ConsumerWidget {
                   groupValue: settings.themeMode,
                   onChanged: (value) {
                     if (value != null) {
-                      ref.read(settingsProvider.notifier).updateThemeMode(value);
+                      unawaited(ref.read(settingsProvider.notifier).updateThemeMode(value));
                     }
                   },
                 ),
                 dense: true,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 18),
                 onTap: () {
-                  ref.read(settingsProvider.notifier).updateThemeMode(mode);
+                  unawaited(ref.read(settingsProvider.notifier).updateThemeMode(mode));
                 },
               );
             }).toList(),
@@ -718,7 +719,7 @@ class SettingsAboutFeedbackSection extends ConsumerWidget {
           onTap: () {
             final lastAyah =
                 FeedbackEmailFallback.ayahFromLastRead(ref.read(lastReadProvider));
-            showFeedbackForm(
+            unawaited(showFeedbackForm(
               context,
               type: FeedbackType.bug,
               language: appLanguage,
@@ -728,7 +729,7 @@ class SettingsAboutFeedbackSection extends ConsumerWidget {
                       surahId: lastAyah.surahId,
                       ayahNo: lastAyah.ayahNo,
                     ),
-            );
+            ));
           },
         ),
       ],

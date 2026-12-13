@@ -132,7 +132,7 @@ class LastReadCard extends ConsumerWidget {
               ref.read(readerSourceProvider.notifier).state = source;
               ref.read(targetAyahProvider.notifier).state = lastRead.ayahNo;
               ref.read(targetSurahIdProvider.notifier).state = null;
-              openReaderScreen(context, ref);
+              unawaited(openReaderScreen(context, ref));
             };
             break;
           case 'juz':
@@ -166,7 +166,7 @@ class LastReadCard extends ConsumerWidget {
                 ref.read(targetAyahProvider.notifier).state = lastRead.ayahNo;
               }
               ref.read(targetSurahIdProvider.notifier).state = lastRead.surahId;
-              openReaderScreen(context, ref);
+              unawaited(openReaderScreen(context, ref));
             };
             break;
           case 'page':
@@ -222,7 +222,7 @@ class LastReadCard extends ConsumerWidget {
               ref.read(readerSourceProvider.notifier).state = source;
               ref.read(targetAyahProvider.notifier).state = lastRead.ayahNo;
               ref.read(targetSurahIdProvider.notifier).state = null;
-              openReaderScreen(context, ref);
+              unawaited(openReaderScreen(context, ref));
             };
             break;
           default:
@@ -230,7 +230,7 @@ class LastReadCard extends ConsumerWidget {
         }
 
         onClear = () {
-          ref.read(lastReadProvider.notifier).clearLastRead();
+          unawaited(ref.read(lastReadProvider.notifier).clearLastRead());
         };
 
         if (completion != null) {

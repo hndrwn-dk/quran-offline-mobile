@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/models/reader_source.dart';
@@ -323,14 +324,14 @@ class _NotesScreenState extends ConsumerState<NotesScreen> {
                                     settings.appLanguage,
                                   ),
                                   onPressed: () {
-                                    showDialog(
+                                    unawaited(showDialog(
                                       context: context,
                                       builder: (context) => NoteEditorDialog(
                                         surahId: note.surahId,
                                         ayahNo: note.ayahNo,
                                         existingNote: note.note,
                                       ),
-                                    );
+                                    ));
                                   },
                                 ),
                               ],
