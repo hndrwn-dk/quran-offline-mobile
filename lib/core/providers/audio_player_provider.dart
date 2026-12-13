@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
@@ -10,7 +9,6 @@ import 'package:quran_offline/core/providers/reader_provider.dart';
 import 'package:quran_offline/core/providers/reciter_provider.dart';
 import 'package:quran_offline/core/utils/bismillah.dart';
 import 'package:quran_offline/core/utils/mushaf_layout.dart';
-import 'package:quran_offline/core/utils/ignored_error.dart';
 
 /// Mushaf page currently visible, or null when not in mushaf mode.
 final mushafVisiblePageProvider = StateProvider<int?>((ref) => null);
@@ -238,9 +236,7 @@ class AudioPlayerNotifier extends StateNotifier<AudioPlayerState> {
   Future<void> _detachCurrentPlayback() async {
     try {
       await _player.stop();
-    } catch (e) {
-      logIgnoredError('AudioPlayer.stop', e);
-    }
+    } catch (_) {}
   }
 
   Future<void> _loadAndPlay(
@@ -514,9 +510,7 @@ class AudioPlayerNotifier extends StateNotifier<AudioPlayerState> {
       if (audioRestartShouldSeekToStart(_player.processingState)) {
         await _player.seek(Duration.zero, index: _singleAyahMode ? null : 0);
       }
-    } catch (e) {
-      logIgnoredError('AudioPlayer.restart seek', e);
-    }
+    } catch (_) {}
     await _player.play();
   }
 
@@ -584,7 +578,7 @@ class AudioPlayerNotifier extends StateNotifier<AudioPlayerState> {
 
   @override
   void dispose() {
-    unawaited(_player.dispose());
+    _player.dispose();
     super.dispose();
   }
 }

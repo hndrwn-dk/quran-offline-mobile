@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show debugPrint, kDebugMode;
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/database/database.dart' show Verse;
 import 'package:quran_offline/core/models/reader_source.dart';
@@ -214,8 +214,7 @@ final enhancedSearchResultsProvider =FutureProvider<List<SearchResult>>((ref) as
     for (final lang in langs)
       db.searchVerses(query, lang).then<List<Verse>?>((v) => v,
           onError: (Object e, StackTrace s) {
-        // The error can quote the SQL parameters, i.e. the user's query.
-        if (kDebugMode) debugPrint('searchVerses($lang) failed: $e');
+        debugPrint('searchVerses($lang) failed: $e');
         firstError ??= e;
         firstStack ??= s;
         return null;

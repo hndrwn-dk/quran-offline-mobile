@@ -174,11 +174,11 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
       }
       ref.read(mushafSessionActiveProvider.notifier).state = true;
       ref.read(mushafVisiblePageProvider.notifier).state = _visiblePageNo;
-      unawaited(MushafWarmup.beginSession(priorityPage: widget.initialPage));
+      MushafWarmup.beginSession(priorityPage: widget.initialPage);
       _prewarmAround(widget.initialPage);
-      unawaited(ref
+      ref
           .read(lastReadProvider.notifier)
-          .saveLastRead(PageSource(widget.initialPage)));
+          .saveLastRead(PageSource(widget.initialPage));
       unawaited(_checkCompletionForPage(widget.initialPage));
     });
   }
@@ -253,12 +253,12 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
   /// Applies the system UI mode for framed reading (immersive = more page).
   void _applySystemUi({required bool chromeVisible}) {
     if (!_framedMode) {
-      unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
       return;
     }
-    unawaited(SystemChrome.setEnabledSystemUIMode(
+    SystemChrome.setEnabledSystemUIMode(
       chromeVisible ? SystemUiMode.edgeToEdge : SystemUiMode.immersiveSticky,
-    ));
+    );
   }
 
   /// Tap on an empty part of the page (margin/gutter) shows/hides the bars.
@@ -302,7 +302,7 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
         if (!mounted) return;
         ref.read(mushafVisiblePageProvider.notifier).state = pageNo;
         // An earlier jump may have landed here without saving it.
-        unawaited(ref.read(lastReadProvider.notifier).saveLastRead(PageSource(pageNo)));
+        ref.read(lastReadProvider.notifier).saveLastRead(PageSource(pageNo));
       });
     }
     _readerDragged = false;
@@ -324,7 +324,7 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
     for (final controller in _retiredControllers) {
       controller.dispose();
     }
-    unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     super.dispose();
   }
 
@@ -365,7 +365,7 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
       if (gate.tick()) {
         _completionTimer?.cancel();
         _completionTimer = null;
-        unawaited(_handleUnitCompleted());
+        _handleUnitCompleted();
       }
     });
   }
@@ -468,13 +468,13 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
           .englishName;
     }
     _userPagedDuringPlayback = false;
-    unawaited(PlaybackActions.playMushafAyah(
+    PlaybackActions.playMushafAyah(
       context,
       ref,
       surahId,
       ayahNo,
       surahName: surahName,
-    ));
+    );
   }
 
   /// Remembers which page of the spread the reader interacted with.
@@ -486,7 +486,7 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
     }
     if (!mounted) return;
     ref.read(mushafVisiblePageProvider.notifier).state = pageNo;
-    unawaited(ref.read(lastReadProvider.notifier).saveLastRead(PageSource(pageNo)));
+    ref.read(lastReadProvider.notifier).saveLastRead(PageSource(pageNo));
   }
 
   void _onBismillahTap(int surahId, {int? pageNo}) {
@@ -536,7 +536,7 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
           _selectedAyahNo = null;
         });
       }
-      unawaited(ref.read(lastReadProvider.notifier).saveLastRead(PageSource(pageNo)));
+      ref.read(lastReadProvider.notifier).saveLastRead(PageSource(pageNo));
       unawaited(_checkCompletionForPage(pageNo));
     }
   }
@@ -601,7 +601,7 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
       _activePageNo = settledPage;
       ref.read(mushafVisiblePageProvider.notifier).state = settledPage;
       // An earlier jump may have landed here without saving it.
-      unawaited(ref.read(lastReadProvider.notifier).saveLastRead(PageSource(settledPage)));
+      ref.read(lastReadProvider.notifier).saveLastRead(PageSource(settledPage));
     }
     // Keep this spread's page and recheck completion, which the swipe paused.
     if (readerOwned) unawaited(_checkCompletionForPage(_visiblePageNo));
@@ -657,7 +657,7 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
             _onBismillahLongPress(surahId, pageNo: pageNo),
         onComputed: () {
           if (evenPage < kMushafTotalPages) {
-            unawaited(MushafLayout.prewarm(context, evenPage + 1));
+            MushafLayout.prewarm(context, evenPage + 1);
           }
         },
       );
@@ -687,7 +687,7 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
           _onBismillahLongPress(surahId, pageNo: pageNo),
       onComputed: () {
         if (pageNo < kMushafTotalPages) {
-          unawaited(MushafLayout.prewarm(context, pageNo + 1));
+          MushafLayout.prewarm(context, pageNo + 1);
         }
       },
     );
@@ -739,17 +739,17 @@ class _MushafPageViewState extends ConsumerState<MushafPageView> {
       final surahChanged = previous?.surahId != next.surahId;
       final ayahChanged = previous?.ayahNo != next.ayahNo;
       if (surahChanged || ayahChanged) {
-        unawaited(_syncPageToRecitation(next));
+        _syncPageToRecitation(next);
       }
     });
 
     ref.listen<MushafJumpRequest?>(mushafJumpRequestProvider, (previous, next) {
       if (!mounted || next == null) return;
-      unawaited(_goToPage(
+      _goToPage(
         next.pageNo,
         surahId: next.surahId,
         ayahNo: next.ayahNo,
-      ));
+      );
     });
 
     return PopScope(
@@ -1222,7 +1222,7 @@ class _MushafChromeState extends State<_MushafChrome> {
           const swipeThreshold = 300.0;
 
           if (deltaY > swipeThreshold && deltaY.abs() > deltaX.abs()) {
-            unawaited(HapticFeedback.lightImpact());
+            HapticFeedback.lightImpact();
             if (Navigator.canPop(context)) {
               Navigator.of(context).pop();
             }
@@ -1489,12 +1489,12 @@ class _MushafTextSettingsAction extends ConsumerWidget {
         appLanguage,
       ),
       onPressed: () {
-        unawaited(showModalBottomSheet(
+        showModalBottomSheet(
           context: context,
           isScrollControlled: true,
           backgroundColor: Colors.transparent,
           builder: (context) => const MushafTextSettingsDialog(),
-        ));
+        );
       },
     );
   }
@@ -1665,19 +1665,19 @@ class _MushafPageBodyState extends ConsumerState<MushafPageBody> {
   void _updateLastRead() {
     if (!mounted) return;
     
-    unawaited(_pageFuture.then((snapshot) {
+    _pageFuture.then((snapshot) {
       if (!mounted) return;
       if (snapshot.isGlyph) {
         for (final line in snapshot.glyphContent!.lines) {
           if (!line.isAyah || line.words.isEmpty) continue;
           final word = line.words.first;
           final source = PageSource(widget.pageNo);
-          unawaited(ref.read(lastReadProvider.notifier).saveLastRead(
+          ref.read(lastReadProvider.notifier).saveLastRead(
             source,
             ayahNo: word.ayah,
             surahId: word.surah,
-          ));
-          unawaited(logReadingActivityDay());
+          );
+          logReadingActivityDay();
           return;
         }
         return;
@@ -1700,14 +1700,14 @@ class _MushafPageBodyState extends ConsumerState<MushafPageBody> {
       
       if (visibleBlock?.surahId != null && visibleBlock?.ayahNo != null) {
         final source = PageSource(widget.pageNo);
-        unawaited(ref.read(lastReadProvider.notifier).saveLastRead(
+        ref.read(lastReadProvider.notifier).saveLastRead(
           source,
           ayahNo: visibleBlock!.ayahNo,
           surahId: visibleBlock.surahId,
-        ));
-        unawaited(logReadingActivityDay());
+        );
+        logReadingActivityDay();
       }
-    }));
+    });
   }
 
   void _scrollToTargetAyah() {
@@ -1727,7 +1727,7 @@ class _MushafPageBodyState extends ConsumerState<MushafPageBody> {
         
         try {
           final context = targetKey!.currentContext;
-          if (context != null && context.mounted) {
+          if (context != null) {
             Scrollable.ensureVisible(
               context,
               duration: const Duration(milliseconds: 500),
@@ -2004,7 +2004,7 @@ class _FlowingMushafText extends ConsumerWidget {
 
   /// Open bottom sheet for ayah: translation (Meaning) + Share, Bookmark, Copy (Nusuk-style)
   static void showAyahSheet(BuildContext context, WidgetRef ref, int surahId, int ayahNo) {
-    unawaited(showModalBottomSheet<void>(
+    showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
@@ -2013,7 +2013,7 @@ class _FlowingMushafText extends ConsumerWidget {
         ayahNo: ayahNo,
         ref: ref,
       ),
-    ));
+    );
   }
 
   @override
@@ -2104,11 +2104,11 @@ class _FlowingMushafText extends ConsumerWidget {
         if (block.surahId != null) {
           bismillahTap = _TapAndLongPressRecognizer(
             onTap: () {
-              unawaited(HapticFeedback.selectionClick());
+              HapticFeedback.selectionClick();
               onBismillahTap?.call(block.surahId!);
             },
             onLongPress: () {
-              unawaited(HapticFeedback.mediumImpact());
+              HapticFeedback.mediumImpact();
               onBismillahLongPress?.call(block.surahId!);
             },
           );
@@ -2177,11 +2177,11 @@ class _FlowingMushafText extends ConsumerWidget {
       if (block.surahId != null && block.ayahNo != null) {
         recognizer = _TapAndLongPressRecognizer(
           onTap: () {
-            unawaited(HapticFeedback.selectionClick());
+            HapticFeedback.selectionClick();
             onAyahTap?.call(block.surahId!, block.ayahNo!);
           },
           onLongPress: () {
-            unawaited(HapticFeedback.mediumImpact());
+            HapticFeedback.mediumImpact();
             onAyahLongPress?.call(block.surahId!, block.ayahNo!);
           },
         );
@@ -2282,7 +2282,7 @@ class _InlineAyahNumberState extends ConsumerState<_InlineAyahNumber> {
   void initState() {
     super.initState();
     if (widget.surahId != null) {
-      unawaited(_checkBookmark());
+      _checkBookmark();
     } else {
       _isCheckingBookmark = false;
     }
@@ -2330,7 +2330,7 @@ class _InlineAyahNumberState extends ConsumerState<_InlineAyahNumber> {
     // Listen to bookmark refresh
     ref.listen(bookmarkRefreshProvider, (previous, next) {
       if (previous != next && widget.surahId != null) {
-        unawaited(_checkBookmark());
+        _checkBookmark();
       }
     });
     
@@ -2477,7 +2477,7 @@ class _MushafAyahSheetState extends ConsumerState<_MushafAyahSheet> {
             final verse = snapshot.data!;
             if (!_bookmarkLoadStarted) {
               _bookmarkLoadStarted = true;
-              unawaited(_loadBookmark());
+              _loadBookmark();
             }
 
             final translation = _getTranslation(verse, settings.language);
@@ -2515,9 +2515,9 @@ class _MushafAyahSheetState extends ConsumerState<_MushafAyahSheet> {
                                 final notifier =
                                     ref.read(audioPlayerProvider.notifier);
                                 if (audio.isPlaying) {
-                                  unawaited(notifier.pause());
+                                  notifier.pause();
                                 } else {
-                                  unawaited(notifier.restart());
+                                  notifier.restart();
                                 }
                               } else {
                                 final surahs = ref.read(surahNamesProvider).valueOrNull;
@@ -2527,13 +2527,13 @@ class _MushafAyahSheetState extends ConsumerState<_MushafAyahSheet> {
                                       orElse: () => surahs.first,
                                     )
                                     .englishName;
-                                unawaited(PlaybackActions.playMushafAyah(
+                                PlaybackActions.playMushafAyah(
                                   context,
                                   ref,
                                   widget.surahId,
                                   widget.ayahNo,
                                   surahName: surahName,
-                                ));
+                                );
                               }
                             },
                             icon: AppIcon(
@@ -2566,7 +2566,7 @@ class _MushafAyahSheetState extends ConsumerState<_MushafAyahSheet> {
                             openContext: BookmarkOpenContext.mushaf,
                           );
                           await _loadBookmark();
-                          if (context.mounted) {
+                          if (mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text(_bookmarked == true
@@ -2602,7 +2602,7 @@ class _MushafAyahSheetState extends ConsumerState<_MushafAyahSheet> {
                       const SizedBox(width: 12),
                       IconButton.filled(
                         onPressed: () {
-                          unawaited(showFeedbackForm(
+                          showFeedbackForm(
                             context,
                             type: FeedbackType.bug,
                             language: settings.appLanguage,
@@ -2611,7 +2611,7 @@ class _MushafAyahSheetState extends ConsumerState<_MushafAyahSheet> {
                               ayahNo: widget.ayahNo,
                               arabicSnippet: verse.arabic,
                             ),
-                          ));
+                          );
                         },
                         icon: const AppIcon(AppIcons.flag, size: 22),
                         style: IconButton.styleFrom(

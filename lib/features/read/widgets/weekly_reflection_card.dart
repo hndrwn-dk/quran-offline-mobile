@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -216,7 +215,7 @@ void _openDetail(
   String lang,
 ) {
   final entry = pick.entry;
-  unawaited(showExploreDetailSheet(
+  showExploreDetailSheet(
     context: context,
     ref: ref,
     lang: lang,
@@ -227,7 +226,7 @@ void _openDetail(
     ayahRefs: entry.ayahRefs,
     onOpenReader: (ayahRef) {
       openReaderFromAyahRef(ref, ayahRef);
-      unawaited(openReaderScreen(context, ref));
+      openReaderScreen(context, ref);
     },
-  ));
+  );
 }

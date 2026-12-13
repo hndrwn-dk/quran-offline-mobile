@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -564,11 +563,11 @@ class _QpcV2BasmallahRowState extends ConsumerState<_QpcV2BasmallahRow> {
     super.initState();
     _recognizer = MushafTapLongPressRecognizer(
       onTap: () {
-        unawaited(HapticFeedback.selectionClick());
+        HapticFeedback.selectionClick();
         widget.onBismillahTap?.call(widget.surahId);
       },
       onLongPress: () {
-        unawaited(HapticFeedback.mediumImpact());
+        HapticFeedback.mediumImpact();
         widget.onBismillahLongPress?.call(widget.surahId);
       },
     );
@@ -669,11 +668,11 @@ class _QpcV2GlyphLineRowState extends ConsumerState<_QpcV2GlyphLineRow> {
       _recognizers.add(
         MushafTapLongPressRecognizer(
           onTap: () {
-            unawaited(HapticFeedback.selectionClick());
+            HapticFeedback.selectionClick();
             widget.onAyahTap?.call(surah, ayah);
           },
           onLongPress: () {
-            unawaited(HapticFeedback.mediumImpact());
+            HapticFeedback.mediumImpact();
             widget.onAyahLongPress?.call(surah, ayah);
           },
         ),

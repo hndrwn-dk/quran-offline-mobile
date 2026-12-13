@@ -61,10 +61,10 @@ class MushafLayout {
     BuildContext context,
     int pageNo,
   ) async {
-    final container = ProviderScope.containerOf(context, listen: false);
     final ranges = await _pageRanges(pageNo);
     if (ranges.isEmpty) return const [];
 
+    final container = ProviderScope.containerOf(context, listen: false);
     final db = container.read(databaseProvider);
     final settings = container.read(settingsProvider);
     // Accessing settings keeps API similar, even though layout itself
@@ -150,7 +150,6 @@ class MushafLayout {
           .prewarm(pageNo);
       return;
     }
-    if (!context.mounted) return;
     await getPageBlocks(context, pageNo);
   }
 
@@ -161,7 +160,6 @@ class MushafLayout {
       await QpcV2MushafLayout.prewarmPage(pageNo);
       return;
     }
-    if (!context.mounted) return;
     await getPageBlocks(context, pageNo);
   }
 
@@ -182,7 +180,6 @@ class MushafLayout {
       centerPage + 2,
     }.where((p) => p >= 1 && p <= 604);
     for (final page in pages) {
-      if (!context.mounted) return;
       await getPageBlocks(context, page);
     }
   }

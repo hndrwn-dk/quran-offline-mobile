@@ -20,7 +20,7 @@ class HomeWidgetNavigation {
   static StreamSubscription<Uri?>? _subscription;
 
   static void register(BuildContext context, WidgetRef ref) {
-    unawaited(_subscription?.cancel());
+    _subscription?.cancel();
     _subscription = HomeWidget.widgetClicked.listen((uri) {
       if (uri == null) return;
       if (!context.mounted) return;
@@ -31,7 +31,7 @@ class HomeWidgetNavigation {
   }
 
   static void dispose() {
-    unawaited(_subscription?.cancel());
+    _subscription?.cancel();
     _subscription = null;
   }
 
@@ -106,7 +106,7 @@ class HomeWidgetNavigation {
             ayahRefs: entry.ayahRefs,
             onOpenReader: (ayahRef) {
               openReaderFromAyahRef(ref, ayahRef);
-              unawaited(openReaderScreen(context, ref));
+              openReaderScreen(context, ref);
             },
           );
         } catch (_) {

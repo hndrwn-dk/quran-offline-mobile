@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:quran_offline/features/reader/widgets/reader_app_bar.dart';
@@ -98,7 +97,7 @@ class AyahTafsirPanel extends ConsumerWidget {
     required String appLanguage,
     required double fontSize,
   }) {
-    unawaited(showModalBottomSheet<void>(
+    showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
@@ -122,7 +121,7 @@ class AyahTafsirPanel extends ConsumerWidget {
           },
         );
       },
-    ));
+    );
   }
 }
 

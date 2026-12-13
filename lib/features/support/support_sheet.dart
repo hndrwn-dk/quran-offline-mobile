@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/app/app_theme.dart';
@@ -38,7 +37,7 @@ class _SupportSheetState extends ConsumerState<SupportSheet> {
     _service.sheetOpen = true;
     _service.start();
     _service.addListener(_onService);
-    unawaited(_service.prepare());
+    _service.prepare();
   }
 
   @override

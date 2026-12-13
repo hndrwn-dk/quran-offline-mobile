@@ -8,7 +8,6 @@ import 'package:quran_offline/core/models/reciter.dart';
 import 'package:quran_offline/core/providers/reader_provider.dart';
 import 'package:quran_offline/core/providers/reciter_provider.dart';
 import 'package:quran_offline/core/utils/bismillah.dart';
-import 'package:quran_offline/core/utils/ignored_error.dart';
 
 const _kDownloadedSurahsKey = 'audioDownloadedSurahs';
 
@@ -122,7 +121,7 @@ class AudioDownloadsState {
 /// Downloads and manages locally cached per-ayah recitation files.
 class AudioDownloadNotifier extends StateNotifier<AudioDownloadsState> {
   AudioDownloadNotifier(this._ref) : super(const AudioDownloadsState()) {
-    unawaited(_load());
+    _load();
   }
 
   final Ref _ref;
@@ -334,9 +333,7 @@ class AudioDownloadNotifier extends StateNotifier<AudioDownloadsState> {
       if (await bism.exists()) {
         try {
           await bism.delete();
-        } catch (e) {
-          logIgnoredError('AudioDownload.deleteSurah', e);
-        }
+        } catch (_) {}
       }
     }
     for (var ayah = 1; ayah <= ayahCount; ayah++) {
@@ -344,9 +341,7 @@ class AudioDownloadNotifier extends StateNotifier<AudioDownloadsState> {
       if (await file.exists()) {
         try {
           await file.delete();
-        } catch (e) {
-          logIgnoredError('AudioDownload.deleteSurah', e);
-        }
+        } catch (_) {}
       }
     }
     final completed = Set<String>.from(state.completed)
@@ -365,9 +360,7 @@ class AudioDownloadNotifier extends StateNotifier<AudioDownloadsState> {
           total += await entity.length();
         }
       }
-    } catch (e) {
-      logIgnoredError('AudioDownload.storageBytesForReciter', e);
-    }
+    } catch (_) {}
     return total;
   }
 
@@ -424,15 +417,11 @@ class AudioDownloadNotifier extends StateNotifier<AudioDownloadsState> {
           if (entity is File) {
             try {
               await entity.delete();
-            } catch (e) {
-              logIgnoredError('AudioDownload.deleteReciter', e);
-            }
+            } catch (_) {}
           }
         }
       }
-    } catch (e) {
-      logIgnoredError('AudioDownload.deleteReciter', e);
-    }
+    } catch (_) {}
 
     final completed = state.completed
         .where((k) => !k.startsWith('$reciterId:'))

@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:quran_offline/core/models/reader_source.dart';
@@ -90,7 +89,7 @@ LastReadPosition buildLastReadPosition(
 
 class LastReadNotifier extends StateNotifier<LastReadPosition?> {
   LastReadNotifier() : super(null) {
-    unawaited(_loadLastRead());
+    _loadLastRead();
   }
 
   static const String _key = 'last_read_position';

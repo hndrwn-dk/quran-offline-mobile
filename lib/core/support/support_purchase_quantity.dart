@@ -46,9 +46,7 @@ int _quantityJson(String raw) {
       final value = decoded['quantity'];
       if (value is int) return _atLeastOne(value);
     }
-  } catch (_) {
-    // Not JSON: count one unit.
-  }
+  } catch (_) {}
   return 1;
 }
 

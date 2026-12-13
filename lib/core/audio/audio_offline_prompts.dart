@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/providers/audio_download_provider.dart';
@@ -31,7 +30,7 @@ class AudioOfflinePrompts {
   ) {
     messenger.hideCurrentSnackBar();
     final reciter = ref.read(reciterProvider);
-    unawaited(ref.read(audioDownloadProvider.notifier).downloadSurah(reciter, surahId));
+    ref.read(audioDownloadProvider.notifier).downloadSurah(reciter, surahId);
   }
 
   static void showSurahSaved(

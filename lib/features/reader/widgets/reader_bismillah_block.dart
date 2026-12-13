@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:quran_offline/features/reader/widgets/reader_app_bar.dart';
@@ -22,9 +21,9 @@ class ReaderBismillahBlock extends ConsumerWidget {
     final notifier = ref.read(audioPlayerProvider.notifier);
     if (audio.surahId == surahId && audio.isPlayingBismillah) {
       if (audio.isPlaying) {
-        unawaited(notifier.pause());
+        notifier.pause();
       } else {
-        unawaited(notifier.restart());
+        notifier.restart();
       }
       return;
     }
@@ -35,13 +34,13 @@ class ReaderBismillahBlock extends ConsumerWidget {
           orElse: () => surahs.first,
         )
         .englishName;
-    unawaited(PlaybackActions.playAyah(
+    PlaybackActions.playAyah(
       context,
       ref,
       surahId,
       Bismillah.audioAyahNo,
       surahName: surahName,
-    ));
+    );
   }
 
   @override

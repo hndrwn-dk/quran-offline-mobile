@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/notifications/notification_navigation.dart';
@@ -43,11 +42,11 @@ void registerNotificationNavigationHandler(
 ) {
   NotificationNavigation.onPayload = (payload) {
     if (!context.mounted) return;
-    unawaited(handleNotificationPayload(context, ref, payload));
+    handleNotificationPayload(context, ref, payload);
   };
 
   final pending = NotificationNavigation.takePending();
   if (pending != null && context.mounted) {
-    unawaited(handleNotificationPayload(context, ref, pending));
+    handleNotificationPayload(context, ref, pending);
   }
 }

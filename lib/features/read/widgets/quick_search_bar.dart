@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -50,7 +49,7 @@ class QuickSearchBarState extends ConsumerState<QuickSearchBar> {
     setState(() {
       _isExpanded = !_isExpanded;
       if (_isExpanded) {
-        unawaited(Future.microtask(() => _focusNode.requestFocus()));
+        Future.microtask(() => _focusNode.requestFocus());
       } else {
         _textController.clear();
         ref.read(quickSearchQueryProvider.notifier).state = '';
