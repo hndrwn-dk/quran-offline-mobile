@@ -37,7 +37,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       curve: Curves.easeIn,
     );
     _fadeController.forward();
-    unawaited(_initializeApp());
+    _initializeApp();
   }
 
   Future<void> _initializeApp() async {

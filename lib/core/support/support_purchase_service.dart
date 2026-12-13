@@ -6,7 +6,6 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:quran_offline/core/support/support_billing_client.dart';
 import 'package:quran_offline/core/support/support_products.dart';
 import 'package:quran_offline/core/support/support_purchase_quantity.dart';
-import 'package:quran_offline/core/utils/ignored_error.dart';
 
 enum SupportUiPhase { loading, catalog, pending, thanks, unavailable }
 
@@ -59,9 +58,7 @@ class SupportPurchaseService extends ChangeNotifier {
   Future<void> _prefetchDetails() async {
     try {
       await _readProducts();
-    } catch (e) {
-      logIgnoredError('SupportPurchase.prefetchDetails', e);
-    }
+    } catch (_) {}
   }
 
   bool get _cacheComplete => SupportProducts.ids.every(_details.containsKey);
@@ -98,9 +95,7 @@ class SupportPurchaseService extends ChangeNotifier {
       final changed = await _readProducts();
       if (_disposed || !changed) return;
       _publishOffers(updatePhase: false);
-    } catch (e) {
-      logIgnoredError('SupportPurchase.refreshPrices', e);
-    }
+    } catch (_) {}
   }
 
   /// Returns whether cached prices changed. A partial Play response leaves the
@@ -252,7 +247,7 @@ class SupportPurchaseService extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
-    unawaited(_subscription?.cancel());
+    _subscription?.cancel();
     super.dispose();
   }
 }

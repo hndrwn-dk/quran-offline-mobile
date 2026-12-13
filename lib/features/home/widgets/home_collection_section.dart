@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -216,7 +215,7 @@ class HomeCollectionSection extends ConsumerWidget {
     ref.read(readerSourceProvider.notifier).state =
         SurahSource(surahId, targetAyahNo: ayahNo);
     ref.read(targetAyahProvider.notifier).state = ayahNo;
-    unawaited(openReaderScreen(context, ref));
+    openReaderScreen(context, ref);
   }
 }
 

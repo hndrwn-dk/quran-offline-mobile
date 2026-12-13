@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -33,12 +32,12 @@ class _ReadScreenState extends ConsumerState<ReadScreen> {
   @override
   void initState() {
     super.initState();
-    unawaited(MushafWarmup.beginSession());
+    MushafWarmup.beginSession();
   }
 
   void _setReadMode(ReadMode mode) {
     if (mode == ReadMode.pages) {
-      unawaited(PlaybackActions.stopIfActive(ref));
+      PlaybackActions.stopIfActive(ref);
     }
     ref.read(readModeProvider.notifier).state = mode;
   }
@@ -64,7 +63,7 @@ class _ReadScreenState extends ConsumerState<ReadScreen> {
 
     ref.listen<ReadMode>(readModeProvider, (previous, next) {
       if (next == ReadMode.pages && previous != ReadMode.pages) {
-        unawaited(PlaybackActions.stopIfActive(ref));
+        PlaybackActions.stopIfActive(ref);
       }
     });
 

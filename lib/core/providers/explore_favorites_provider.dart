@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/explore/explore_favorite.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -10,7 +9,7 @@ final exploreFavoritesProvider =
 
 class ExploreFavoritesNotifier extends StateNotifier<List<ExploreFavorite>> {
   ExploreFavoritesNotifier() : super(const []) {
-    unawaited(_load());
+    _load();
   }
 
   static const _prefsKey = 'explore_favorites_v1';

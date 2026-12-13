@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -112,7 +111,7 @@ class _LanguageSelectionScreenState extends ConsumerState<LanguageSelectionScree
     });
 
     _entranceController.forward();
-    unawaited(MushafWarmup.beginSession());
+    MushafWarmup.beginSession();
   }
 
   @override

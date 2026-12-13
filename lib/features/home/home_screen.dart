@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -37,7 +36,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       if (!mounted) return;
       registerNotificationNavigationHandler(context, ref);
       HomeWidgetNavigation.register(context, ref);
-      unawaited(HomeWidgetSync.updateFromRef(ref));
+      HomeWidgetSync.updateFromRef(ref);
     });
   }
 
@@ -51,20 +50,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed && mounted) {
-      unawaited(HomeWidgetSync.updateFromRef(ref));
+      HomeWidgetSync.updateFromRef(ref);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     ref.listen(lastReadProvider, (_, __) {
-      unawaited(HomeWidgetSync.updateFromRef(ref));
+      HomeWidgetSync.updateFromRef(ref);
     });
     ref.listen(settingsProvider, (_, __) {
-      unawaited(HomeWidgetSync.updateFromRef(ref));
+      HomeWidgetSync.updateFromRef(ref);
     });
     ref.listen(reflectionPickProvider, (_, __) {
-      unawaited(HomeWidgetSync.updateFromRef(ref));
+      HomeWidgetSync.updateFromRef(ref);
     });
 
     final currentIndex = ref.watch(currentTabProvider);

@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:quran_offline/core/support/reading_coverage_controller.dart';
@@ -13,7 +12,7 @@ final supportPurchaseProvider = ChangeNotifierProvider<SupportPurchaseService>((
   return SupportPurchaseService(
     PlaySupportBillingClient(InAppPurchase.instance),
     onPurchased: () {
-      unawaited(ref.read(readingCoverageProvider).recordPurchase());
+      ref.read(readingCoverageProvider).recordPurchase();
     },
   );
 });

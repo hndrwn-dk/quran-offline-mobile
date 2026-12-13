@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/audio/audio_offline_prompts.dart';
@@ -93,9 +92,9 @@ class MushafOfflineAudioBanner extends ConsumerWidget {
                     ),
                     onPressed: () {
                       if (missing.length == 1) {
-                        unawaited(ref
+                        ref
                             .read(audioDownloadProvider.notifier)
-                            .downloadSurah(reciter, missing.first));
+                            .downloadSurah(reciter, missing.first);
                       } else {
                         AudioOfflinePrompts.openDownloadsScreen(context);
                       }

@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/mushaf/mushaf_page_geometry.dart';
@@ -122,7 +121,7 @@ class _MushafTextSettingsDialogState
                       onChanged: (value) => setState(() => _dragSize = value),
                       onChangeEnd: (value) {
                         setState(() => _dragSize = null);
-                        unawaited(notifier.updateMushafFontSize(value));
+                        notifier.updateMushafFontSize(value);
                       },
                     ),
                     const SizedBox(height: 12),

@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:quran_offline/core/models/reciter.dart';
@@ -8,7 +7,7 @@ const _kSelectedReciterKey = 'selectedReciterId';
 /// Holds the currently selected reciter, persisted across launches.
 class ReciterNotifier extends StateNotifier<Reciter> {
   ReciterNotifier() : super(ReciterCatalog.byId(ReciterCatalog.defaultReciterId)) {
-    unawaited(_load());
+    _load();
   }
 
   Future<void> _load() async {

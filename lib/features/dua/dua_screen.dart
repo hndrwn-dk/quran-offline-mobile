@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:quran_offline/core/widgets/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:quran_offline/app/app_theme.dart';
@@ -177,16 +176,16 @@ class _ExploreHubBodyState extends ConsumerState<_ExploreHubBody> {
     switch (hit.kind) {
       case ExploreSearchKind.dua:
         final entry = hit.dua;
-        if (entry != null) unawaited(_showDuaDetail(context, ref, entry, lang));
+        if (entry != null) _showDuaDetail(context, ref, entry, lang);
       case ExploreSearchKind.science:
         final entry = hit.science;
-        if (entry != null) unawaited(_showScienceDetail(context, ref, entry, lang));
+        if (entry != null) _showScienceDetail(context, ref, entry, lang);
       case ExploreSearchKind.theme:
         final entry = hit.theme;
-        if (entry != null) unawaited(_showThemeDetail(context, ref, entry, lang));
+        if (entry != null) _showThemeDetail(context, ref, entry, lang);
       case ExploreSearchKind.asma:
         final entry = hit.asma;
-        if (entry != null) unawaited(_showAsmaDetail(context, ref, entry, lang));
+        if (entry != null) _showAsmaDetail(context, ref, entry, lang);
     }
   }
 
@@ -1492,7 +1491,7 @@ Future<void> _showDuaDetail(
     favoriteId: entry.id,
     onOpenReader: (ayahRef) {
       openReaderFromAyahRef(ref, ayahRef);
-      unawaited(openReaderScreen(context, ref));
+      openReaderScreen(context, ref);
     },
   );
 }
@@ -1516,7 +1515,7 @@ Future<void> _showScienceDetail(
     favoriteId: entry.id,
     onOpenReader: (ayahRef) {
       openReaderFromAyahRef(ref, ayahRef);
-      unawaited(openReaderScreen(context, ref));
+      openReaderScreen(context, ref);
     },
   );
 }
@@ -1541,7 +1540,7 @@ Future<void> _showAsmaDetail(
     favoriteId: entry.id,
     onOpenReader: (ayahRef) {
       openReaderFromAyahRef(ref, ayahRef);
-      unawaited(openReaderScreen(context, ref));
+      openReaderScreen(context, ref);
     },
   );
 }
@@ -1565,7 +1564,7 @@ Future<void> _showThemeDetail(
     favoriteId: entry.id,
     onOpenReader: (ayahRef) {
       openReaderFromAyahRef(ref, ayahRef);
-      unawaited(openReaderScreen(context, ref));
+      openReaderScreen(context, ref);
     },
   );
 }

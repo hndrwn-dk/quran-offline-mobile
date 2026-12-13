@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/models/reader_source.dart';
@@ -58,10 +57,10 @@ class JuzListView extends ConsumerWidget {
                                         ref
                                             .read(readerSourceProvider.notifier)
                                             .state = source;
-                                        unawaited(ref
+                                        ref
                                             .read(lastReadProvider.notifier)
-                                            .saveLastRead(source));
-                                        unawaited(openReaderScreen(context, ref));
+                                            .saveLastRead(source);
+                                        openReaderScreen(context, ref);
                                       },
                                       child: _ReadSectionTapTarget(
                                         alignment: Alignment.centerLeft,
@@ -88,10 +87,10 @@ class JuzListView extends ConsumerWidget {
                                       ref
                                           .read(readerSourceProvider.notifier)
                                           .state = source;
-                                      unawaited(ref
+                                      ref
                                           .read(lastReadProvider.notifier)
-                                          .saveLastRead(source));
-                                      unawaited(openReaderScreen(context, ref));
+                                          .saveLastRead(source);
+                                      openReaderScreen(context, ref);
                                     },
                                     child: _ReadSectionTapTarget(
                                       alignment: Alignment.centerRight,
@@ -227,8 +226,8 @@ class _JuzSurahRow extends ConsumerWidget {
         onTap: () {
           final source = SurahInJuzSource(juzNo, surahId);
           ref.read(readerSourceProvider.notifier).state = source;
-          unawaited(ref.read(lastReadProvider.notifier).saveLastRead(source));
-          unawaited(openReaderScreen(context, ref));
+          ref.read(lastReadProvider.notifier).saveLastRead(source);
+          openReaderScreen(context, ref);
         },
         child: Padding(
           padding: ReadSurahListRow.padding,
