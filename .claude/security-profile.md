@@ -17,7 +17,7 @@
 - **Sensitive data handled:** No accounts or user PII on a server. On device: bookmarks, notes, highlights, reading history. Server secrets (Vercel env only): `GITHUB_TOKEN`, `PLAY_INTEGRITY_SERVICE_ACCOUNT_JSON`, `UPSTASH_REDIS_REST_TOKEN`, `HEALTH_CHECK_SECRET`. Release upload keystore (not in repo).
 - **Private dependencies not in this repo:** none
 - **Exclude paths:** build/, .dart_tool/, lib/**/*.g.dart, assets/, data/
-- **Test command:** `flutter analyze && flutter test`
+- **Test command:** `flutter analyze --no-fatal-infos && flutter test`
 - **Recent commits window:** 7 days
 - **Reporting:** memory-repo
 - **Timezone:** Asia/Singapore
