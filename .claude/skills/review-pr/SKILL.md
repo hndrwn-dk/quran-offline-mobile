@@ -87,8 +87,8 @@ code is never run locally, in the gate either: no build or checkout to run, no `
 Run the steps above on the final head, then `/security-gate`: a fresh reviewer, the test part, and
 at most two fix rounds by a separate `security-fixer` subagent.
 
-- **Owner's same-repo PR:** the test part is the profile's test command (`flutter analyze &&
-  flutter test`, with the data assets present), and the fixer may commit to the PR branch.
+- **Owner's same-repo PR:** the test part is the profile's test command, run with the
+  data assets present, and the fixer may commit to the PR branch.
 - **Untrusted PR:** never gets a gate pass. Run the review and the reviewer, nothing locally, and
   show its `app` and `security` check results to the owner as information only (a fork's PR can
   change those workflows). Record no pass and post no pass comment. The fixer never commits or
