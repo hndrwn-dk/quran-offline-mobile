@@ -13,8 +13,15 @@ function headerValue(value: string | string[] | undefined): string | null {
 
 function extractBearer(authorization: string | null): string | null {
   if (!authorization) return null;
-  const match = /^Bearer\s+(.+)$/i.exec(authorization);
-  return match?.[1]?.trim() || null;
+  const scheme = 'bearer';
+  if (authorization.slice(0, scheme.length).toLowerCase() !== scheme) {
+    return null;
+  }
+  const rest = authorization.slice(scheme.length);
+  const token = rest.trimStart();
+  // The scheme must be separated from the token by whitespace.
+  if (token.length === rest.length) return null;
+  return token.trimEnd() || null;
 }
 
 function secretsEqual(provided: string, expected: string): boolean {
