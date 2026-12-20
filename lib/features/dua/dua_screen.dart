@@ -28,6 +28,7 @@ import 'package:quran_offline/features/dua/widgets/explore_hub_search_bar.dart';
 import 'package:quran_offline/features/dua/widgets/explore_favorites_hub_card.dart';
 import 'package:quran_offline/features/dua/widgets/explore_hub_section_card.dart';
 import 'package:quran_offline/features/dua/widgets/explore_section_scaffold.dart';
+import 'package:quran_offline/features/dua/widgets/prophet_name_medallion.dart';
 import 'package:quran_offline/features/home/widgets/home_backdrop.dart';
 import 'package:quran_offline/features/reader/open_reader_screen.dart';
 
@@ -1428,8 +1429,14 @@ class _ProphetCategoryGrid extends ConsumerWidget {
             itemBuilder: (context, index) {
               final prophetKey = keys[index];
               final items = grouped[prophetKey]!;
+              final medallionName = ProphetMedallionName.of(prophetKey);
               return ExploreCategoryCard(
-                assetPath: ExploreIcons.prophetAsset(prophetKey),
+                leading: medallionName == null
+                    ? null
+                    : ProphetNameMedallion(
+                        name: medallionName,
+                        language: lang,
+                      ),
                 icon: ExploreIcons.prophet(prophetKey),
                 title: AppLocalizations.getDuaProphetName(prophetKey, lang),
                 subtitle:

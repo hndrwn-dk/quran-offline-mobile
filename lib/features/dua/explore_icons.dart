@@ -80,13 +80,7 @@ class ExploreIcons {
     };
   }
 
-  static const prophetAssets = <String, String>{
-    'muhammad': 'assets/icon/explore/explore_prophet_muhammad.png',
-  };
-
-  /// Prophet rows use the line icon set; the PNG illustration is no longer shown.
-  static String? prophetAsset(String key) => null;
-
+  /// Fallback for a prophet without a name medallion.
   static AppIconData prophet(String key) {
     return switch (key) {
       'ibrahim' || 'ismail' || 'ishaq' || 'yaqub' => AppIcons.heart,
