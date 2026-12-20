@@ -1,5 +1,6 @@
 name: app
-# Analyze and test the Flutter app on every pull request and on main.
+# Check the feedback API (api/, server/), then analyze and test the Flutter app,
+# on every pull request and on main.
 #
 # The bundled data assets (Quran text, tafsir, catalogs, Mushaf layout) are not
 # in this repository, so a plain checkout:
@@ -31,6 +32,22 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      # The API checks come first: they take seconds. They are steps of this job,
+      # not a job of their own, so the required check covers them.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Get API packages
+        run: npm ci --ignore-scripts
+
+      - name: Typecheck the API
+        run: npm run typecheck
+
+      - name: Test the API
+        run: npm run test:server
 
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
