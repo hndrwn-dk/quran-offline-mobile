@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test:server": "npx --yes tsx server/feedback_guard_ip.test.ts"
+    "test:server": "npx --yes tsx server/feedback_guard_ip.test.ts && npx --yes tsx server/health_auth.test.ts"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
