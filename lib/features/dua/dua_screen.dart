@@ -1429,14 +1429,12 @@ class _ProphetCategoryGrid extends ConsumerWidget {
             itemBuilder: (context, index) {
               final prophetKey = keys[index];
               final items = grouped[prophetKey]!;
-              final medallionName = ProphetMedallionName.of(prophetKey);
+              final arabicName =
+                  ProphetNameMedallion.arabicNameOf(prophetKey);
               return ExploreCategoryCard(
-                leading: medallionName == null
+                leading: arabicName == null
                     ? null
-                    : ProphetNameMedallion(
-                        name: medallionName,
-                        language: lang,
-                      ),
+                    : ProphetNameMedallion(arabicName: arabicName),
                 icon: ExploreIcons.prophet(prophetKey),
                 title: AppLocalizations.getDuaProphetName(prophetKey, lang),
                 subtitle:
