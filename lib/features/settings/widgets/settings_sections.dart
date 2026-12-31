@@ -18,8 +18,8 @@ import 'package:quran_offline/core/widgets/app_surface.dart';
 import 'package:quran_offline/features/read/widgets/mushaf_page_turn_picker.dart';
 import 'package:quran_offline/features/settings/feedback_form_sheet.dart';
 import 'package:quran_offline/features/settings/audio_downloads_screen.dart';
+import 'package:quran_offline/features/settings/credits_screen.dart';
 import 'package:quran_offline/features/settings/settings_link_actions.dart';
-import 'package:quran_offline/features/settings/widgets/about_data_sources_tile.dart';
 import 'package:quran_offline/features/support/support_sheet.dart';
 import 'package:quran_offline/core/utils/verse_translation.dart';
 
@@ -690,7 +690,15 @@ class SettingsAboutLegalSection extends ConsumerWidget {
           trailing: const AppIcon(AppIcons.external, size: 18),
           onTap: () => SettingsLinkActions.openTerms(context),
         ),
-        AboutDataSourcesTile(appLanguage: appLanguage),
+        ListTile(
+          leading: const SettingsRowBadge(AppIcons.list),
+          title: _rowTitle(context, AppLocalizations.getSettingsText('data_sources_title', appLanguage)),
+          subtitle: Text(AppLocalizations.getSettingsText('data_sources_subtitle', appLanguage), style: _rowSubtitleStyle(context)),
+          trailing: const AppIcon(AppIcons.chevronRight, size: 18),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const CreditsScreen()),
+          ),
+        ),
       ],
     );
   }

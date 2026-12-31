@@ -5121,8 +5121,19 @@ class AppLocalizations {
       'about_legal_section' => _getAboutLegalSection(language),
       'about_feedback_section' => _getAboutFeedbackSection(language),
       'data_sources_title' => _getDataSourcesTitle(language),
-      'credits_line1' => _getCreditsLine1(language),
-      'credits_line2' => _getCreditsLine2(language),
+      'data_sources_subtitle' => _getDataSourcesSubtitle(language),
+      'credits_intro' => _getCreditsIntro(language),
+      'credits_section_main' => _getCreditsSectionMain(language),
+      'credits_section_mushaf' => _getCreditsSectionMushaf(language),
+      'credits_section_translations' => _getCreditsSectionTranslations(language),
+      'credits_section_tafsir' => _getCreditsSectionTafsir(language),
+      'credits_section_surah_info' => _getCreditsSectionSurahInfo(language),
+      'credits_section_audio' => _getCreditsSectionAudio(language),
+      'credits_section_fonts' => _getCreditsSectionFonts(language),
+      'credits_section_icons' => _getCreditsSectionIcons(language),
+      'credits_section_software' => _getCreditsSectionSoftware(language),
+      'credits_licenses_title' => _getCreditsLicensesTitle(language),
+      'credits_licenses_subtitle' => _getCreditsLicensesSubtitle(language),
       'select_theme_dialog' => _getSelectThemeDialog(language),
       'theme_system' => _getThemeSystem(language),
       'theme_light' => _getThemeLight(language),
@@ -6037,37 +6048,159 @@ class AppLocalizations {
 
   static String _getDataSourcesTitle(String language) {
     return switch (language) {
-      'id' => 'Sumber data',
-      'en' => 'Data sources',
-      'zh' => '数据来源',
-      'ja' => 'データソース',
-      'ur' => 'ڈیٹا کے ذرائع',
-      _ => 'Data sources',
+      'id' => 'Kredit & sumber',
+      'en' => 'Credits & sources',
+      'zh' => '致谢与来源',
+      'ja' => 'クレジットと出典',
+      'ur' => 'کریڈٹس اور ذرائع',
+      _ => 'Credits & sources',
     };
   }
 
-  static String _getCreditsLine1(String language) {
+  static String _getDataSourcesSubtitle(String language) {
+    return switch (language) {
+      'id' => 'Teks, terjemahan, tafsir, audio, dan font',
+      'en' => 'Text, translations, tafsir, audio and fonts',
+      'zh' => '经文、翻译、经注、音频与字体',
+      'ja' => '本文・翻訳・タフスィール・音声・フォント',
+      'ur' => 'متن، تراجم، تفسیر، آڈیو اور فونٹس',
+      _ => 'Text, translations, tafsir, audio and fonts',
+    };
+  }
+
+  static String _getCreditsIntro(String language) {
     return switch (language) {
       'id' =>
-        'Al Quran dan Terjemahan dari Quran Foundation dan QUL (Quranic Universal Library)',
+        'Aplikasi ini memakai karya dari sumber berikut. Ketuk untuk membuka halaman atau lisensinya.',
       'en' =>
-        'Al-Quran and translations from Quran Foundation and QUL (Quranic Universal Library)',
-      'zh' => '古兰经与翻译来自 Quran Foundation 与 QUL（Quranic Universal Library）',
-      'ja' => 'クルアーンと翻訳: Quran Foundation および QUL（Quranic Universal Library）',
-      'ur' => 'القرآن اور تراجم Quran Foundation اور QUL (Quranic Universal Library) سے',
+        'This app is built on the work of the sources below. Tap one to open its page or licence.',
+      'zh' => '本应用使用了以下来源的成果。点按即可打开其页面或许可。',
+      'ja' => 'このアプリは以下の提供元の成果を利用しています。タップするとページまたはライセンスを開きます。',
+      'ur' =>
+        'یہ ایپ درج ذیل ذرائع کے کام پر مبنی ہے۔ صفحہ یا لائسنس کھولنے کے لیے ٹیپ کریں۔',
       _ =>
-        'Al-Quran and translations from Quran Foundation and QUL (Quranic Universal Library)',
+        'This app is built on the work of the sources below. Tap one to open its page or licence.',
     };
   }
 
-  static String _getCreditsLine2(String language) {
+  static String _getCreditsSectionMain(String language) {
     return switch (language) {
-      'id' => 'Al Quran Recitation Audio dari EveryAyah',
-      'en' => 'Al Quran Recitation Audio from EveryAyah',
-      'zh' => '古兰经朗诵音频来自 EveryAyah',
-      'ja' => 'クルアーン朗読音声: EveryAyah',
-      'ur' => 'القرآن کی تلاوت کی آڈیو EveryAyah سے',
-      _ => 'Al Quran Recitation Audio from EveryAyah',
+      'id' => 'Sumber utama',
+      'en' => 'Main sources',
+      'zh' => '主要来源',
+      'ja' => '主な提供元',
+      'ur' => 'بنیادی ذرائع',
+      _ => 'Main sources',
+    };
+  }
+
+  static String _getCreditsSectionMushaf(String language) {
+    return switch (language) {
+      'id' => 'Mushaf',
+      'en' => 'Mushaf',
+      'zh' => '穆斯哈夫',
+      'ja' => 'ムスハフ',
+      'ur' => 'مصحف',
+      _ => 'Mushaf',
+    };
+  }
+
+  static String _getCreditsSectionTranslations(String language) {
+    return switch (language) {
+      'id' => 'Terjemahan',
+      'en' => 'Translations',
+      'zh' => '翻译',
+      'ja' => '翻訳',
+      'ur' => 'تراجم',
+      _ => 'Translations',
+    };
+  }
+
+  static String _getCreditsSectionTafsir(String language) {
+    return switch (language) {
+      'id' => 'Tafsir',
+      'en' => 'Tafsir',
+      'zh' => '经注',
+      'ja' => 'タフスィール',
+      'ur' => 'تفسیر',
+      _ => 'Tafsir',
+    };
+  }
+
+  static String _getCreditsSectionSurahInfo(String language) {
+    return switch (language) {
+      'id' => 'Info surah & transliterasi',
+      'en' => 'Surah info & transliteration',
+      'zh' => '章节介绍与转写',
+      'ja' => 'スーラ情報と翻字',
+      'ur' => 'سورہ کی معلومات اور نقل حرفی',
+      _ => 'Surah info & transliteration',
+    };
+  }
+
+  static String _getCreditsSectionAudio(String language) {
+    return switch (language) {
+      'id' => 'Audio murattal',
+      'en' => 'Recitation audio',
+      'zh' => '诵读音频',
+      'ja' => '朗読音声',
+      'ur' => 'تلاوت کی آڈیو',
+      _ => 'Recitation audio',
+    };
+  }
+
+  static String _getCreditsSectionFonts(String language) {
+    return switch (language) {
+      'id' => 'Font',
+      'en' => 'Fonts',
+      'zh' => '字体',
+      'ja' => 'フォント',
+      'ur' => 'فونٹس',
+      _ => 'Fonts',
+    };
+  }
+
+  static String _getCreditsSectionIcons(String language) {
+    return switch (language) {
+      'id' => 'Ikon Jelajahi',
+      'en' => 'Explore icons',
+      'zh' => '探索图标',
+      'ja' => '探索のアイコン',
+      'ur' => 'ایکسپلور کے آئیکنز',
+      _ => 'Explore icons',
+    };
+  }
+
+  static String _getCreditsSectionSoftware(String language) {
+    return switch (language) {
+      'id' => 'Perangkat lunak',
+      'en' => 'Software',
+      'zh' => '软件',
+      'ja' => 'ソフトウェア',
+      'ur' => 'سافٹ ویئر',
+      _ => 'Software',
+    };
+  }
+
+  static String _getCreditsLicensesTitle(String language) {
+    return switch (language) {
+      'id' => 'Lisensi sumber terbuka',
+      'en' => 'Open-source licences',
+      'zh' => '开源许可',
+      'ja' => 'オープンソースライセンス',
+      'ur' => 'اوپن سورس لائسنس',
+      _ => 'Open-source licences',
+    };
+  }
+
+  static String _getCreditsLicensesSubtitle(String language) {
+    return switch (language) {
+      'id' => 'Paket dan font di dalam aplikasi',
+      'en' => 'Packages and fonts in the app',
+      'zh' => '应用内的软件包与字体',
+      'ja' => 'アプリ内のパッケージとフォント',
+      'ur' => 'ایپ میں شامل پیکجز اور فونٹس',
+      _ => 'Packages and fonts in the app',
     };
   }
 
