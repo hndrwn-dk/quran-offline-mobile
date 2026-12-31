@@ -168,9 +168,10 @@ Same as QUL (section 4). Tafsir works have their own scholarly copyrights; use o
 
 | File | Family | Source |
 |------|--------|--------|
+| `assets/fonts/DigitalKhattV2.otf` | DigitalKhattV2 (default Arabic text outside the Mushaf) | [QUL Digital Khatt V2 font](https://qul.tarteel.ai/resources/font/digital-khatt-v2-font) (OFL 1.1, `assets/fonts/digital_khatt/OFL.txt`) |
 | `assets/fonts/uthmanic_hafs_v22.ttf` | UthmanicHafsV22 | [King Fahd Complex](https://fonts.qurancomplex.gov.sa/) |
 | `assets/fonts/KFGQPC Uthmanic Script HAFS Regular.otf` | KFGQPCUthmanic | King Fahd Complex |
-| `assets/fonts/ScheherazadeNew-Regular.ttf` | ScheherazadeNew | [SIL](https://software.sil.org/scheherazade/) (OFL) |
+| `assets/fonts/ScheherazadeNew-Regular.ttf` | ScheherazadeNew | [SIL](https://software.sil.org/scheherazade/) (OFL 1.1, `assets/fonts/scheherazade_new/OFL.txt`) |
 | `assets/fonts/surah_name_v2.ttf` | SurahNameV2 | [QUL Surah name font v2](https://qul.tarteel.ai/) |
 | `assets/fonts/qpc_v2/p1.ttf` … `p604.ttf` | `QpcV2Page{n}` | [QUL QPC V2 page fonts](https://qul.tarteel.ai/) |
 | `assets/fonts/roboto/Roboto-{Regular,Medium,SemiBold,Bold}.ttf` | Roboto (UI text) | [Roboto](https://github.com/google/fonts/tree/main/ofl/roboto) v3.015 (OFL 1.1, `assets/fonts/roboto/OFL.txt`). Static 400/500/600/700 instances of the variable font at normal width, subset to Latin ranges. Glyphs outside the subset fall back to the system font. |

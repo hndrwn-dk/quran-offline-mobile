@@ -2,7 +2,7 @@
 
 ## Jelajahi — Flaticon
 
-Bundled as PNG under `assets/icon/explore/` (Flaticon free license; attribution retained here, not shown in UI).
+Bundled as PNG under `assets/icon/explore/` (Flaticon free license; the app's credits screen links to this file).
 
 ### Hub
 

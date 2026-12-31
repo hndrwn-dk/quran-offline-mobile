@@ -1,6 +1,7 @@
 /// One credited resource: what it is, who made it, and where its terms are.
 ///
-/// Names and licences are proper names, so they are not translated.
+/// The text follows each source's own credit wording (QUL's "How to credit"
+/// line where there is one), so it is not translated.
 class CreditEntry {
   const CreditEntry({
     required this.name,
@@ -42,7 +43,7 @@ class AppCredits {
 
   static const _qul = 'https://qul.tarteel.ai/resources';
   static const _kfgqpc = 'King Fahd Glorious Quran Printing Complex';
-  static const _quranEnc = 'QuranEnc terms';
+  static const _quranEnc = 'QuranEnc.com';
 
   static const sections = <CreditSection>[
     CreditSection(
