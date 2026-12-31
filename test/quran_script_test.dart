@@ -165,7 +165,7 @@ void main() {
       }
     }
     expect(total, 6236);
-  });
+  }, tags: 'data');
 
   group('widgets', () {
     Widget host(Widget child) => ProviderScope(
