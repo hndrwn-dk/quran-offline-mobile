@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:quran_offline/core/constants/quran_fonts.dart';
+import 'package:quran_offline/core/utils/quran_script_text.dart';
 
 /// Renders Quran Arabic (`ar`) codepoint-for-codepoint.
 ///
@@ -41,9 +44,11 @@ class QuranArabicText extends StatelessWidget {
     return TextStyle(
       fontSize: fontSize,
       fontFamily: family,
-      fontFamilyFallback: family == QuranFonts.digitalKhattV2
-          ? QuranFonts.digitalKhattFallbacks
-          : QuranFonts.uthmanicFallbacks,
+      fontFamilyFallback: switch (family) {
+        QuranFonts.digitalKhattV2 => QuranFonts.digitalKhattFallbacks,
+        QuranFonts.indopakNastaleeq => QuranFonts.indopakFallbacks,
+        _ => QuranFonts.uthmanicFallbacks,
+      },
       height: height,
       color: color,
       locale: const Locale('ar'),
@@ -63,6 +68,60 @@ class QuranArabicText extends StatelessWidget {
     );
   }
 
+  /// The selection toolbar, with Copy and Share leaving out the IndoPak
+  /// font's private-use marks: other apps cannot draw them. Look Up and
+  /// Search Web would pass the marks on unchanged, so they are left out of
+  /// text that has them.
+  Widget _contextMenu(BuildContext context, EditableTextState state) {
+    final marked = QuranScriptText.stripPrivateUse(arabic) != arabic;
+    final items = [
+      for (final item in state.contextMenuButtonItems)
+        if (item.type == ContextMenuButtonType.copy)
+          item.copyWith(onPressed: () => copySelection(state))
+        else if (item.type == ContextMenuButtonType.share)
+          item.copyWith(onPressed: () => shareSelection(state))
+        else if (!marked ||
+            (item.type != ContextMenuButtonType.lookUp &&
+                item.type != ContextMenuButtonType.searchWeb))
+          item,
+    ];
+    return AdaptiveTextSelectionToolbar.buttonItems(
+      anchors: state.contextMenuAnchors,
+      buttonItems: items,
+    );
+  }
+
+  /// Copies the selected text without private-use marks and closes the
+  /// toolbar, as the default Copy does.
+  @visibleForTesting
+  static Future<void> copySelection(EditableTextState state) async {
+    final value = state.textEditingValue;
+    final selected = value.selection.textInside(value.text);
+    if (selected.isEmpty) return;
+    await Clipboard.setData(
+      ClipboardData(text: QuranScriptText.stripPrivateUse(selected)),
+    );
+    state.hideToolbar();
+    state.userUpdateTextEditingValue(
+      value.copyWith(
+        selection: TextSelection.collapsed(offset: value.selection.end),
+      ),
+      SelectionChangedCause.toolbar,
+    );
+  }
+
+  /// Shares the selected text without private-use marks.
+  @visibleForTesting
+  static Future<void> shareSelection(EditableTextState state) async {
+    final value = state.textEditingValue;
+    final selected = value.selection.textInside(value.text);
+    if (selected.isEmpty) return;
+    state.hideToolbar();
+    await SharePlus.instance.share(
+      ShareParams(text: QuranScriptText.stripPrivateUse(selected)),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final style = quranArabicStyle();
@@ -75,6 +134,7 @@ class QuranArabicText extends StatelessWidget {
               style: style,
               textDirection: textDirection,
               textAlign: textAlign,
+              contextMenuBuilder: _contextMenu,
             )
           : Text(
               arabic,

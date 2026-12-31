@@ -16,6 +16,7 @@ import 'package:quran_offline/core/ai_search/ai_search_config.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
 import 'package:quran_offline/features/reader/widgets/related_content_sheet.dart';
 import 'package:quran_offline/core/utils/translation_cleaner.dart';
+import 'package:quran_offline/core/utils/quran_script_text.dart';
 import 'package:quran_offline/core/widgets/quran_arabic_text.dart';
 import 'package:quran_offline/core/share/verse_share.dart';
 import 'package:quran_offline/core/feedback/feedback_context.dart';
@@ -470,13 +471,15 @@ class _AyahCardState extends ConsumerState<AyahCard> {
   }
 
   Widget _buildPlainArabicText(AppSettings settings, ColorScheme colorScheme) {
+    final script = QuranScriptText.of(widget.verse, settings.quranScript);
     return QuranArabicText(
-      arabic: widget.verse.arabic,
-      fontSize: settings.arabicFontSize * 1.15,
+      arabic: script.text,
+      fontSize: script.fontSize(settings.arabicFontSize * 1.15),
       defaultColor: colorScheme.onSurface,
       textDirection: TextDirection.rtl,
       textAlign: TextAlign.right,
-      height: 1.7,
+      height: script.lineHeight(1.7),
+      fontFamily: script.fontFamily,
     );
   }
 

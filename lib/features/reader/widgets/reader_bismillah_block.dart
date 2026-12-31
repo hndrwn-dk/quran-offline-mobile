@@ -8,6 +8,7 @@ import 'package:quran_offline/core/providers/settings_provider.dart';
 import 'package:quran_offline/core/providers/surah_names_provider.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
 import 'package:quran_offline/core/utils/bismillah.dart';
+import 'package:quran_offline/core/utils/quran_script_text.dart';
 import 'package:quran_offline/core/widgets/quran_arabic_text.dart';
 import 'package:quran_offline/core/utils/verse_translation.dart';
 
@@ -50,6 +51,7 @@ class ReaderBismillahBlock extends ConsumerWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final isReciting = audio.surahId == surahId && audio.isPlayingBismillah;
     final isPlayingThis = isReciting && audio.isPlaying;
+    final arabic = QuranScriptText.bismillah(settings.quranScript);
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -106,11 +108,12 @@ class ReaderBismillahBlock extends ConsumerWidget {
               child: Align(
                 alignment: Alignment.centerRight,
                 child: SelectableText(
-                  Bismillah.arabic,
+                  arabic.text,
                   style: QuranArabicText.arabicDisplayStyle(
-                    fontSize: settings.arabicFontSize * 1.1,
+                    fontSize: arabic.fontSize(settings.arabicFontSize * 1.1),
                     color: colorScheme.onSurface,
-                    height: 1.7,
+                    height: arabic.lineHeight(1.7),
+                    fontFamily: arabic.fontFamily,
                   ),
                   textDirection: TextDirection.rtl,
                   textAlign: TextAlign.right,

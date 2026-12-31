@@ -14,6 +14,13 @@ class QuranFonts {
 
   static const qpcV2Page50 = 'QpcV2Page50';
 
+  /// QUL "Indopak Nastaleeq" (AlQuran IndoPak by QuranWBW). Draws only the
+  /// IndoPak text (`arabicIndopak`), including its private-use marks; used
+  /// when the reader picks the IndoPak script. Bundled from the release data.
+  static const indopakNastaleeq = 'IndoPakNastaleeq';
+
+  static const indopakFallbacks = <String>[scheherazade];
+
   static const scheherazade = 'ScheherazadeNew';
 
   static const digitalKhattFallbacks = <String>[
