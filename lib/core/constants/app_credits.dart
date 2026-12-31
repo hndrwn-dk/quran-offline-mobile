@@ -199,6 +199,11 @@ class AppCredits {
           url: '$_qul/font/qpc-hafs-font?tab=licence',
         ),
         CreditEntry(
+          name: 'Indopak Nastaleeq font',
+          by: 'Ayman Siddiqui',
+          url: '$_qul/font/indopak-nastaleeq-font?tab=licence',
+        ),
+        CreditEntry(
           name: 'Surah name font v2',
           license: 'CC BY 4.0',
           url: '$_qul/font/surah-name-font-v2?tab=licence',

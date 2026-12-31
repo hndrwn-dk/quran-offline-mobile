@@ -23,6 +23,15 @@ void main() {
     expect(entries.map((e) => e.url).toSet(), hasLength(entries.length));
   });
 
+  test('the IndoPak font is credited to its author with its QUL terms', () {
+    // Its licence asks for clear credit wherever the font is bundled.
+    final indopak =
+        entries.singleWhere((e) => e.name == 'Indopak Nastaleeq font');
+    expect(indopak.by, 'Ayman Siddiqui');
+    expect(indopak.url,
+        'https://qul.tarteel.ai/resources/font/indopak-nastaleeq-font?tab=licence');
+  });
+
   test('every credited OFL font has its licence text bundled', () {
     final ofl = [
       for (final e in entries)

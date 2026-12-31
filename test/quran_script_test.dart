@@ -270,7 +270,7 @@ void main() {
           tester.state<EditableTextState>(find.byType(EditableText));
       state.userUpdateTextEditingValue(
         state.textEditingValue.copyWith(
-          selection: TextSelection(
+          selection: const TextSelection(
               baseOffset: 0, extentOffset: _indopak.length),
         ),
         SelectionChangedCause.toolbar,
