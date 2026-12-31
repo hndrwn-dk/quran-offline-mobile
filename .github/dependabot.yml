@@ -34,6 +34,14 @@ updates:
         versions: [">=0.6.0"]
       - dependency-name: sqlite3
         update-types: [version-update:semver-major]
+      # Drift 2.32 and later need sqlite3 3.x, and build_runner 2.17.1 and
+      # later need that newer drift_dev, so they wait for the same migration.
+      - dependency-name: build_runner
+        versions: [">=2.17.1"]
+      - dependency-name: drift
+        versions: [">=2.32.0"]
+      - dependency-name: drift_dev
+        versions: [">=2.32.0"]
       # Prayer and adzan alerts depend on these. flutter_local_notifications
       # 21+ needs timezone 0.11, and 23+ also needs compileSdk 37 and Android
       # Gradle plugin 9.1.1 (Flutter 3.47 uses compileSdk 36). Upgrade both

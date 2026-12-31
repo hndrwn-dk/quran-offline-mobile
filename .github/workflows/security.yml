@@ -166,7 +166,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
@@ -174,7 +174,7 @@ jobs:
 
       # Kotlin has no build-free mode: compile the app module so CodeQL can
       # trace kotlinc.
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         if: matrix.language == 'java-kotlin'
         with:
           channel: stable
@@ -194,7 +194,7 @@ jobs:
           # and data assets that are not in this repository.
           ./gradlew --no-daemon :app:compileDebugKotlin -x compileFlutterBuildDebug
 
-      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           category: /language:${{ matrix.language }}
 
