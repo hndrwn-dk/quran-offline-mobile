@@ -10,7 +10,7 @@ void main() {
     expect(TransliterationConfig.bundleVersion, 2);
   });
 
-  test('QUL transliteration 40:85 says yanfa not tanfa', () {
+  test('QUL transliteration 40:85 says yanfa not tanfa', tags: ['data'], () {
     final file = File(TransliterationConfig.assetPath);
     if (!file.existsSync()) {
       markTestSkipped('bundled transliteration not on disk');

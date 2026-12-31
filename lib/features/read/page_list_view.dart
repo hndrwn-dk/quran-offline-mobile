@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/models/reader_source.dart';
@@ -24,8 +26,8 @@ class PageListView extends ConsumerWidget {
     int pageNo,
   ) async {
     final source = PageSource(pageNo);
-    ref.read(lastReadProvider.notifier).saveLastRead(source);
-    MushafWarmup.beginSession(priorityPage: pageNo);
+    unawaited(ref.read(lastReadProvider.notifier).saveLastRead(source));
+    unawaited(MushafWarmup.beginSession(priorityPage: pageNo));
     await MushafLayout.prewarmPage(context, pageNo);
     if (!context.mounted) return;
     await Navigator.push(

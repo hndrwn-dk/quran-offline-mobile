@@ -48,12 +48,12 @@ void main() {
       ('almutaffifin', 83),
       ('al mutaffifin', 83),
     ]) {
-      test('"$query" finds surah $surahId', () async {
+      test('"$query" finds surah $surahId', tags: ['data'], () async {
         expect(await surahIdsFor(query), contains(surahId));
       });
     }
 
-    test('punctuation alone matches no surah', () async {
+    test('punctuation alone matches no surah', tags: ['data'], () async {
       expect(await surahIdsFor('-'), isEmpty);
     });
   });

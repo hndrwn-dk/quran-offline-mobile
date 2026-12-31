@@ -86,7 +86,8 @@ class QpcV2FontLoader {
         if (_log) debugPrint('[MushafFont] registered p=$pageNumber');
         return family;
       } finally {
-        _loading.remove(pageNumber);
+        // Drops the in-flight entry; the future itself is what this returns.
+        unawaited(_loading.remove(pageNumber));
       }
     });
   }

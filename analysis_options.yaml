@@ -1,6 +1,13 @@
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
+  # Rules that catch async and type bugs fail CI as warnings.
+  errors:
+    unawaited_futures: warning
+    empty_catches: warning
+    cancel_subscriptions: warning
+    close_sinks: warning
+    avoid_dynamic_calls: warning
   exclude:
     - tmp/**
     - build/**
@@ -13,6 +20,8 @@ analyzer:
     # Dead dev snapshot tool: still uses MushafSpineStyle / MushafSpreadRow,
     # removed in #20. Its analyzer errors made release analyze fail.
     - tools/mushaf_spread_snapshot_test.dart
+    # A copy-paste template for other apps; not built or tested here.
+    - templates/**
 
 linter:
   rules:
@@ -20,4 +29,10 @@ linter:
     prefer_const_literals_to_create_immutables: true
     avoid_print: true
     prefer_single_quotes: true
+    unawaited_futures: true
+    empty_catches: true
+    cancel_subscriptions: true
+    close_sinks: true
+    avoid_dynamic_calls: true
+    use_build_context_synchronously: true
 

@@ -1,0 +1,10 @@
+# Test tags.
+#
+# data: the test reads bundled data assets (Quran text, tafsir, catalogs,
+#   Mushaf layout) that are not in this repository. CI runs
+#   `flutter test --exclude-tags data` on a plain checkout; the full suite,
+#   data tests included, runs where the data assets are present.
+# distribution: reflection distribution report (prints statistics).
+tags:
+  data:
+  distribution:

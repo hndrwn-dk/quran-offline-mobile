@@ -26,12 +26,6 @@ Bundled as PNG under `assets/icon/explore/` (Flaticon free license; attribution 
 | `explore_daily_gratitude.png` | [Gratitude](https://www.flaticon.com/free-icon/gratitude_16825505) |
 | `explore_daily_world_hereafter.png` | [Abstract](https://www.flaticon.com/free-icon/abstract_5854741) |
 
-### Doa para nabi
-
-| File | Flaticon |
-|------|----------|
-| `explore_prophet_muhammad.png` | [Muhammad](https://www.flaticon.com/free-icon/muhammad_5392773) |
-
 ### Tema hidup (kategori)
 
 | File | Flaticon |

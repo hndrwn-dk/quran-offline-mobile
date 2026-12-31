@@ -23,8 +23,10 @@ class ThemeCatalog {
     }
     const order = [
       'patience',
+      'worship',
       'gratitude',
       'provision',
+      'wealth',
       'family',
       'trials',
       'hope',

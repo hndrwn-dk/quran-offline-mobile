@@ -187,7 +187,7 @@ class MushafLayout {
   static Future<Map<int, String>> _loadSurahNames() async {
     final data = await rootBundle.loadString('assets/quran/surah_names/manifest.json');
     final map = jsonDecode(data) as Map<String, dynamic>;
-    final items = map['items'] as List<dynamic>;
+    final items = (map['items'] as List<dynamic>).cast<Map<String, dynamic>>();
     return {
       for (final item in items) item['id'] as int: item['display'] as String,
     };

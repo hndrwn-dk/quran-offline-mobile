@@ -18,7 +18,8 @@ void main() {
     expect(TafsirConfig.bundleVersion, 2);
   });
 
-  test('English Ibn Kathir 2:238 says Asr prayer not Ar prayer', () {
+  test('English Ibn Kathir 2:238 says Asr prayer not Ar prayer', tags: ['data'],
+      () {
     final file = File('assets/tafsir/en_ibn_kathir.sqlite');
     if (!file.existsSync()) {
       markTestSkipped('bundled tafsir not on disk');

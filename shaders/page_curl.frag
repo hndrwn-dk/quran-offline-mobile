@@ -14,6 +14,12 @@
 // around a cylinder of radius r and comes back flat on top, mirrored, which is
 // where the back of the leaf (the next page) shows. Geometry is computed in
 // Dart (PageCurlFrame); all uniforms are set every frame.
+//
+// The samplers hold layer snapshots (toImageSync), which sample upright on
+// every backend. Since Flutter 3.47 (engine #186556) Impeller's OpenGL ES
+// backend flips offscreen passes at the vertex stage, so the old
+// IMPELLER_TARGET_OPENGLES y flip turned the leaf upside down on phones that
+// run Impeller on OpenGL ES. Do not add one back; pubspec.yaml requires 3.47.
 
 uniform vec2 uSize;      // stage size, logical px
 uniform vec4 uLeaf;      // leaf front sheet rect: x, y, w, h (stage px)
@@ -82,9 +88,6 @@ void main() {
     if (cov > 0.0) {
       vec2 uv = vec2(s > 0.0 ? (u0 + w - qf.x) / w : (qf.x - u0) / w, qf.y / h);
       uv = clamp(uv, vec2(0.0), vec2(1.0));
-#ifdef IMPELLER_TARGET_OPENGLES
-      uv.y = 1.0 - uv.y;
-#endif
       vec4 tex = texture(uFront, uv);
       acc = over(vec4(tex.rgb * shade, 1.0) * cov, acc);
     }
@@ -120,17 +123,11 @@ void main() {
       // faintly, mirrored because it is seen from behind.
       vec2 uvf = vec2(s > 0.0 ? (u0 + w - qb.x) / w : (qb.x - u0) / w, qb.y / h);
       uvf = clamp(uvf, vec2(0.0), vec2(1.0));
-#ifdef IMPELLER_TARGET_OPENGLES
-      uvf.y = 1.0 - uvf.y;
-#endif
       vec3 front = texture(uFront, uvf).rgb;
       tex = vec4(mix(uPaper, front, 0.07), 1.0);
     } else {
       vec2 uv = vec2(s > 0.0 ? (qb.x - u0) / w : (u0 + w - qb.x) / w, qb.y / h);
       uv = clamp(uv, vec2(0.0), vec2(1.0));
-#ifdef IMPELLER_TARGET_OPENGLES
-      uv.y = 1.0 - uv.y;
-#endif
       tex = texture(uBack, uv);
     }
     acc = over(vec4(tex.rgb * backShade, 1.0) * covB, acc);

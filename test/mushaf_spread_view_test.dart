@@ -1,3 +1,9 @@
+// Reads bundled data assets that are not in this repository; see dart_test.yaml.
+// Every view here renders pages from assets/quran/index_pages.json. Without it
+// only the first test to load it fails; the rest pass without real pages.
+@Tags(['data'])
+library;
+
 import 'dart:ui';
 
 import 'package:flutter/material.dart';

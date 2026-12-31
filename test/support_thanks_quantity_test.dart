@@ -58,6 +58,8 @@ Future<void> _pumpThanks(
 }
 
 class _IdleBilling implements SupportBillingClient {
+  // Lives as long as the fake; the test isolate ends with it.
+  // ignore: close_sinks
   final _updates = StreamController<List<PurchaseDetails>>.broadcast();
 
   @override

@@ -57,6 +57,8 @@ void main() {
           'gratitude',
           'hope',
           'character',
+          'worship',
+          'wealth',
           'world_hereafter',
           'hereafter',
         ]) {

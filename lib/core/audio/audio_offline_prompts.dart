@@ -186,7 +186,6 @@ class AudioOfflinePrompts {
     String? surahName,
   }) {
     if (!context.mounted) return;
-    final reciter = ref.read(reciterProvider);
     final language = ref.read(settingsProvider).appLanguage;
     final label = surahName ?? 'Surah $surahId';
     final messenger = ScaffoldMessenger.maybeOf(context);

@@ -37,8 +37,35 @@ double _windowBottomInset(BuildContext context, MediaQueryData mediaQuery) {
   return math.max(mediaQuery.viewPadding.bottom, fromView);
 }
 
+/// Tells tab content whether the home shell shows its [FloatingNavBar].
+///
+/// The home [Scaffold] resizes for the keyboard and strips
+/// [MediaQueryData.viewInsets] from its body, so tabs cannot see the keyboard
+/// themselves.
+class FloatingNavBarVisibility extends InheritedWidget {
+  const FloatingNavBarVisibility({
+    super.key,
+    required this.visible,
+    required super.child,
+  });
+
+  final bool visible;
+
+  /// Defaults to true outside the home shell.
+  static bool of(BuildContext context) =>
+      context
+          .dependOnInheritedWidgetOfExactType<FloatingNavBarVisibility>()
+          ?.visible ??
+      true;
+
+  @override
+  bool updateShouldNotify(FloatingNavBarVisibility oldWidget) =>
+      visible != oldWidget.visible;
+}
+
 /// Insets [child] by [floatingNavBarBottomPadding], plus the mini player's
-/// height while [GlobalRecitationBar] shows above the nav bar.
+/// height while [GlobalRecitationBar] shows above the nav bar. No inset while
+/// the nav bar is hidden (see [FloatingNavBarVisibility]).
 class FloatingNavBarInset extends ConsumerWidget {
   const FloatingNavBarInset({super.key, required this.child});
 
@@ -47,15 +74,18 @@ class FloatingNavBarInset extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final mediaQuery = MediaQuery.of(context);
-    final navBar = floatingNavBarBottomPadding(
-      mediaQuery,
-      systemBottomInset: _windowBottomInset(context, mediaQuery),
-    );
-    if (navBar <= 0) return child;
-    final bottom = navBar +
-        (ref.watch(showGlobalRecitationBarProvider)
-            ? GlobalRecitationBar.extentAboveNavBar
-            : 0);
+    final navBar = FloatingNavBarVisibility.of(context)
+        ? floatingNavBarBottomPadding(
+            mediaQuery,
+            systemBottomInset: _windowBottomInset(context, mediaQuery),
+          )
+        : 0.0;
+    final miniPlayer = ref.watch(showGlobalRecitationBarProvider)
+        ? GlobalRecitationBar.extentAboveNavBar
+        : 0.0;
+    final bottom = navBar > 0 ? navBar + miniPlayer : 0.0;
+    // Keep the Padding at 0 too: dropping it would remount [child] and close
+    // the keyboard that was just opened.
     return Padding(
       padding: EdgeInsets.only(bottom: bottom),
       child: child,

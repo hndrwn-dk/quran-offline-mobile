@@ -629,14 +629,12 @@ class _CompactSwitchTile extends StatelessWidget {
     required this.value,
     required this.onChanged,
     this.compact = false,
-    this.trailing,
   });
 
   final String title;
   final bool value;
   final ValueChanged<bool> onChanged;
   final bool compact;
-  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -655,7 +653,6 @@ class _CompactSwitchTile extends StatelessWidget {
               ),
             ),
           ),
-          if (trailing != null) trailing!,
         ],
       ),
       value: value,

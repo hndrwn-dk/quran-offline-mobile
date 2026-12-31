@@ -325,6 +325,7 @@ class ExploreCategoryCard extends StatelessWidget {
   const ExploreCategoryCard({
     super.key,
     this.assetPath,
+    this.leading,
     required this.icon,
     required this.title,
     required this.subtitle,
@@ -332,6 +333,9 @@ class ExploreCategoryCard extends StatelessWidget {
   });
 
   final String? assetPath;
+
+  /// Replaces the icon box when set.
+  final Widget? leading;
   final AppIconData icon;
   final String title;
   final String subtitle;
@@ -356,12 +360,13 @@ class ExploreCategoryCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             child: Row(
               children: [
-                _IconBox(
-                  assetPath: assetPath,
-                  icon: icon,
-                  colorScheme: colorScheme,
-                  size: 40,
-                ),
+                leading ??
+                    _IconBox(
+                      assetPath: assetPath,
+                      icon: icon,
+                      colorScheme: colorScheme,
+                      size: 40,
+                    ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(

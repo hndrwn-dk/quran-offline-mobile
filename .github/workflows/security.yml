@@ -1,0 +1,216 @@
+name: security
+# Security scans for pull requests, main and a weekly full run.
+#
+#   gitleaks  secrets in git history: the PR's own commits on pull requests;
+#             on main and on the weekly run, every branch and tag (the repo is
+#             public, so a secret on any branch counts). Findings are redacted.
+#   osv       known vulnerabilities in pubspec.lock and package-lock.json.
+#             Fails on High or Critical (CVSS 7.0 or more).
+#   codeql    TypeScript (api/, server/), Python (tools/), Kotlin (android/)
+#             and the workflows. Dart is not supported by CodeQL; it is covered
+#             by flutter analyze instead.
+#   zizmor    audits the workflows themselves.
+#
+# Scanners are pinned: actions by commit SHA, binaries by version and SHA-256.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 3 * * 1" # Mondays 03:23 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  # The event name keeps a push and the weekly run on main from replacing
+  # each other while queued.
+  group: security-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  GITLEAKS_VERSION: 8.30.1
+  GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+  OSV_SCANNER_VERSION: 2.7.1
+  OSV_SCANNER_SHA256: fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8
+
+jobs:
+  gitleaks:
+    name: gitleaks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install gitleaks
+        run: |
+          curl -sSfL -o gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz -C "$RUNNER_TEMP" gitleaks
+
+      - name: Scan
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            log_opts="--no-merges ${PR_BASE}..${PR_HEAD}"
+          else
+            log_opts="--all"
+          fi
+          echo "git log options: $log_opts"
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner --verbose \
+            --log-opts="$log_opts" .
+
+  osv:
+    name: osv
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install osv-scanner
+        run: |
+          curl -sSfL -o osv-scanner \
+            "https://github.com/google/osv-scanner/releases/download/v${OSV_SCANNER_VERSION}/osv-scanner_linux_amd64"
+          echo "${OSV_SCANNER_SHA256}  osv-scanner" | sha256sum -c -
+          chmod +x osv-scanner
+          mv osv-scanner "$RUNNER_TEMP/"
+
+      - name: Scan lockfiles
+        run: |
+          set +e
+          "$RUNNER_TEMP/osv-scanner" scan source \
+            --lockfile=pubspec.lock --lockfile=package-lock.json \
+            --format=json --output-file="$RUNNER_TEMP/osv.json"
+          status=$?
+          set -e
+          # 0: nothing found, 1: vulnerabilities found, anything else: error.
+          if [ "$status" -gt 1 ]; then
+            echo "osv-scanner failed with exit code $status"
+            exit "$status"
+          fi
+          echo "$status" > "$RUNNER_TEMP/osv.status"
+
+      - name: Fail on High or Critical
+        run: |
+          python3 - "$RUNNER_TEMP/osv.json" "$RUNNER_TEMP/osv.status" <<'PY'
+          import json, sys
+
+          report = json.load(open(sys.argv[1]))
+          found = open(sys.argv[2]).read().strip() == "1"
+          blocking = []
+          listed = 0
+          for result in report.get("results", []):
+              for pkg in result.get("packages", []):
+                  info = pkg["package"]
+                  for group in pkg.get("groups", []):
+                      raw = group.get("max_severity") or ""
+                      try:
+                          score = float(raw)
+                      except ValueError:
+                          score = None
+                      line = (f"{info['ecosystem']} {info['name']} {info['version']}: "
+                              f"{', '.join(group['ids'])} (CVSS {raw or 'unknown'})")
+                      listed += 1
+                      if score is None:
+                          print(f"::warning::No CVSS score, check by hand: {line}")
+                      else:
+                          print(line)
+                      if score is not None and score >= 7.0:
+                          blocking.append(line)
+          if found and listed == 0:
+              # osv-scanner reported findings this gate could not read, e.g.
+              # after a change to its JSON output. Fail rather than pass.
+              print("osv-scanner found vulnerabilities but none could be parsed.")
+              sys.exit(1)
+          if blocking:
+              print(f"\n{len(blocking)} High or Critical advisories:")
+              print("\n".join(blocking))
+              sys.exit(1)
+          print("No High or Critical advisories.")
+          PY
+
+  codeql:
+    name: codeql (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write # upload CodeQL results to code scanning
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: actions
+            build-mode: none
+          - language: javascript-typescript
+            build-mode: none
+          - language: python
+            build-mode: none
+          - language: java-kotlin
+            build-mode: manual
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+          queries: security-extended
+
+      # Kotlin has no build-free mode: compile the app module so CodeQL can
+      # trace kotlinc.
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        if: matrix.language == 'java-kotlin'
+        with:
+          channel: stable
+          flutter-version: 3.47.0
+          # No cache: this job writes CodeQL results, so it builds from a clean
+          # toolchain.
+          cache: false
+
+      - name: Compile Kotlin
+        if: matrix.language == 'java-kotlin'
+        run: |
+          flutter pub get --enforce-lockfile
+          # Writes local.properties and the Gradle wrapper, which are not in git.
+          flutter build apk --debug --config-only
+          cd android
+          # Only Kotlin is needed: skip the Dart build, which needs generated code
+          # and data assets that are not in this repository.
+          ./gradlew --no-daemon :app:compileDebugKotlin -x compileFlutterBuildDebug
+
+      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          category: /language:${{ matrix.language }}
+
+  zizmor:
+    name: zizmor
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          version: 1.33.1
+          # Report in the log and fail the job; no code scanning upload.
+          advanced-security: false

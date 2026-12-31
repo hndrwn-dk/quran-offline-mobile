@@ -75,15 +75,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       child: Scaffold(
         extendBody: true,
         resizeToAvoidBottomInset: true,
-        body: IndexedStack(
-          index: currentIndex,
-          children: const [
-            BerandaScreen(),
-            ReadScreen(),
-            SearchScreen(),
-            DuaScreen(),
-            MyLibraryScreen(),
-          ],
+        body: FloatingNavBarVisibility(
+          visible: !keyboardOpen,
+          child: IndexedStack(
+            index: currentIndex,
+            children: const [
+              BerandaScreen(),
+              ReadScreen(),
+              SearchScreen(),
+              DuaScreen(),
+              MyLibraryScreen(),
+            ],
+          ),
         ),
         bottomNavigationBar: keyboardOpen
             ? null

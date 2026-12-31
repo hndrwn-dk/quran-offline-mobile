@@ -1,3 +1,7 @@
+// Reads bundled data assets that are not in this repository; see dart_test.yaml.
+@Tags(['data'])
+library;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_offline/core/providers/science_catalog_provider.dart';

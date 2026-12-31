@@ -4,11 +4,18 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test:server": "npx --yes tsx server/feedback_guard_ip.test.ts"
+    "test:server": "tsx server/feedback_guard_ip.test.ts && tsx server/health_auth.test.ts"
   },
   "devDependencies": {
-    "@types/node": "^22.10.0",
-    "@vercel/node": "^5.0.0",
+    "@types/node": "^24.19.5",
+    "@vercel/node": "^40.0.0",
+    "tsx": "4.21.0",
     "typescript": "^5.7.0"
+  },
+  "overrides": {
+    "undici": "6.29.2",
+    "path-to-regexp": "6.3.0",
+    "ajv": "8.20.0",
+    "tar": "8.1.7"
   }
 }

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:quran_offline/core/providers/settings_provider.dart';
 import 'package:quran_offline/core/utils/app_localizations.dart';
@@ -6,10 +8,11 @@ import 'package:quran_offline/core/widgets/app_icons.dart';
 /// "Mushaf page turn" choice (Seperti buku / Geser / Langsung) with a hint
 /// for the selected option. Used by Settings and the Mushaf text settings.
 ///
-/// Labels are never truncated or wrapped: icons go first when space runs
-/// out, and when a whole label does not fit on one line in a third of the
-/// width the options stack vertically, so no segment shows a cramped
-/// two-line label such as "Seperti / buku".
+/// The options always sit in one row, as on a default-size phone. Labels are
+/// never truncated or wrapped: icons go first when space runs out, and a
+/// label that still does not fit in a third of the width (large display or
+/// font size) is scaled down to fit, so no segment shows a cramped two-line
+/// label such as "Seperti / buku".
 class MushafPageTurnPicker extends StatelessWidget {
   const MushafPageTurnPicker({
     super.key,
@@ -31,6 +34,9 @@ class MushafPageTurnPicker extends StatelessWidget {
   /// Horizontal space a segment spends besides its label (padding, borders,
   /// rounded up from the measured 27.5).
   static const double _segmentChrome = 28;
+
+  /// Breathing room kept beside a shrunk label.
+  static const double _fitMargin = 6;
 
   /// Icon plus the gap after it.
   static const double _iconSpace = 18 + 8;
@@ -58,13 +64,20 @@ class MushafPageTurnPicker extends StatelessWidget {
                 .map((t) => _labelWidth(t, style, scaler))
                 .reduce((a, b) => a > b ? a : b);
             final labels = [for (final o in _options) _text(o.$3)];
-            final vertical = widestOf(labels) + _segmentChrome > segment;
-            final icons = vertical ||
-                widestOf(labels) + _iconSpace + _segmentChrome <= segment;
+            final widest = widestOf(labels);
+            final icons = widest + _iconSpace + _segmentChrome <= segment;
+            // One shared scale, so all three labels stay the same size when
+            // the widest one has to shrink to fit its third of the row.
+            final fit = math.min(
+              1.0,
+              math.max(0.0, segment - _segmentChrome - _fitMargin) / widest,
+            );
+            final labelStyle = fit < 1 && style.fontSize != null
+                ? TextStyle(fontSize: style.fontSize! * fit)
+                : null;
             return SegmentedButton<MushafPageTurn>(
               key: const Key('mushaf-page-turn'),
               showSelectedIcon: false,
-              direction: vertical ? Axis.vertical : Axis.horizontal,
               style: const ButtonStyle(
                 visualDensity: VisualDensity.compact,
                 padding: WidgetStatePropertyAll(
@@ -76,13 +89,16 @@ class MushafPageTurnPicker extends StatelessWidget {
                   ButtonSegment<MushafPageTurn>(
                     value: turn,
                     icon: icons ? AppIcon(icon, size: 18) : null,
-                    label: Text(
-                      _text(label),
-                      textAlign:
-                          vertical ? TextAlign.start : TextAlign.center,
-                      softWrap: vertical,
-                      maxLines: vertical ? 2 : 1,
-                      overflow: TextOverflow.visible,
+                    label: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        _text(label),
+                        style: labelStyle,
+                        textAlign: TextAlign.center,
+                        softWrap: false,
+                        maxLines: 1,
+                        overflow: TextOverflow.visible,
+                      ),
                     ),
                   ),
               ],

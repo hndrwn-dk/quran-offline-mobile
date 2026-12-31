@@ -7,10 +7,12 @@ import 'package:quran_offline/core/providers/theme_catalog_provider.dart';
 const lifeSituationCategoryOrder = [
   'forgiveness',
   'faith',
+  'worship',
   'patience',
   'trials',
   'protection',
   'provision',
+  'wealth',
   'family',
   'gratitude',
   'hope',
