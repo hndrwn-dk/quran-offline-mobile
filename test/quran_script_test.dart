@@ -282,5 +282,43 @@ void main() {
       expect(RegExp(r'[\uE000-\uF8FF]').hasMatch(copied!), isFalse);
       expect(copied, QuranScriptText.stripPrivateUse(_indopak));
     });
+
+    testWidgets('sharing selected IndoPak text leaves out private-use marks',
+        (tester) async {
+      const channel = MethodChannel('dev.fluttercommunity.plus/share');
+      String? shared;
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel,
+          (call) async {
+        if (call.method == 'share') {
+          shared = (call.arguments as Map)['text'] as String?;
+        }
+        return 'dev.fluttercommunity.plus/share/unavailable';
+      });
+      addTearDown(() => tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null));
+
+      await tester.pumpWidget(const MaterialApp(
+        home: Scaffold(
+          body: QuranArabicText(
+            arabic: _indopak,
+            fontSize: 24,
+            fontFamily: QuranFonts.indopakNastaleeq,
+          ),
+        ),
+      ));
+      final state =
+          tester.state<EditableTextState>(find.byType(EditableText));
+      state.userUpdateTextEditingValue(
+        state.textEditingValue.copyWith(
+          selection: const TextSelection(
+              baseOffset: 0, extentOffset: _indopak.length),
+        ),
+        SelectionChangedCause.toolbar,
+      );
+      await QuranArabicText.shareSelection(state);
+
+      expect(shared, QuranScriptText.stripPrivateUse(_indopak));
+      expect(RegExp(r'[\uE000-\uF8FF]').hasMatch(shared!), isFalse);
+    });
   });
 }
