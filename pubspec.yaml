@@ -78,6 +78,8 @@ flutter:
     - assets/quran/surah_names/
     - assets/fonts/
     # Font licences, shown on the app's licence page (OFL requires them).
+    - assets/fonts/digital_khatt/OFL.txt
+    - assets/fonts/scheherazade_new/OFL.txt
     - assets/fonts/roboto/OFL.txt
     - assets/fonts/noto_nastaliq_urdu/OFL.txt
     # Launcher masters and Android 12 splash masters stay on disk for tooling

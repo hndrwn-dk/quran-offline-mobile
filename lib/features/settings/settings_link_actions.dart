@@ -18,6 +18,10 @@ class SettingsLinkActions {
   static Future<void> openTerms(BuildContext context) =>
       _openUrl(context, Uri.parse(termsUrl));
 
+  /// Opens a link from the credits screen in the browser.
+  static Future<void> openCredit(BuildContext context, String url) =>
+      _openUrl(context, Uri.parse(url), external: true);
+
   /// Opens the Play Store listing through the in-app review plugin.
   ///
   /// No appStoreId is needed on Android; failures are silent (no Play Store,
