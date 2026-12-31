@@ -4087,11 +4087,11 @@ class AppLocalizations {
           'Halaman baru Kredit & sumber, lengkap dengan tautan',
         ],
       'zh' => const [
-          '章节和卷页面可选用 IndoPak 阿拉伯文书写体（Aa 菜单）',
+          '章节和卷页面可选用印巴体阿拉伯文（Aa 菜单）',
           '新增“致谢与来源”页面，附各来源链接',
         ],
       'ja' => const [
-          'スーラとジュズの表示でIndoPak書体を選べます（Aaメニュー）',
+          'スーラとジュズの表示でインド・パキスタン体を選べます（Aaメニュー）',
           '新しい「クレジットと出典」ページ（各出典へのリンク付き）',
         ],
       'ur' => const [
