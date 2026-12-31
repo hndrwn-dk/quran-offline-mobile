@@ -34,10 +34,11 @@ updates:
         versions: [">=0.6.0"]
       - dependency-name: sqlite3
         update-types: [version-update:semver-major]
-      # Drift 2.32 and later need sqlite3 3.x, and build_runner 2.17.1 and
-      # later need that newer drift_dev, so they wait for the same migration.
+      # Drift 2.32 and later need sqlite3 3.x, and build_runner 2.15.2 and
+      # later need a newer analyzer than drift_dev 2.31 allows, so they wait
+      # for the same migration.
       - dependency-name: build_runner
-        versions: [">=2.17.1"]
+        versions: [">=2.15.2"]
       - dependency-name: drift
         versions: [">=2.32.0"]
       - dependency-name: drift_dev
