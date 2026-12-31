@@ -194,7 +194,7 @@ Recitation is **not** bundled. The app streams or caches MP3s at runtime.
 
 ### License
 
-EveryAyah audio is subject to EveryAyah's terms. Attribution is shown in app Settings → Sumber data.
+EveryAyah audio is subject to EveryAyah's terms. Attribution is shown in the app under Tentang → Kredit & sumber.
 
 ---
 
@@ -235,4 +235,4 @@ If verse import fails or the reader shows "No verses found", verify `s001.json`�
 
 ## Attribution in the app
 
-Credits shown under **Settings → Sumber data** should remain accurate when you publish a build that includes fetched data.
+Credits shown under **Tentang → Kredit & sumber** come from `lib/core/constants/app_credits.dart`. Update that file together with this one whenever a source, font or edition changes.
