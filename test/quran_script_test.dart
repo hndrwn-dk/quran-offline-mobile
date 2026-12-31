@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quran_offline/core/constants/quran_fonts.dart';
@@ -16,6 +17,7 @@ import 'package:quran_offline/core/providers/transliteration_provider.dart';
 import 'package:quran_offline/core/share/verse_share_content.dart';
 import 'package:quran_offline/core/utils/bismillah.dart';
 import 'package:quran_offline/core/utils/quran_script_text.dart';
+import 'package:quran_offline/core/widgets/quran_arabic_text.dart';
 import 'package:quran_offline/features/reader/ayah_card.dart';
 import 'package:quran_offline/features/reader/text_settings_dialog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -130,6 +132,17 @@ void main() {
     expect(content.buildShareCaption(), isNot(contains('')));
   });
 
+  test('the Mushaf shares Uthmani even when the reader uses IndoPak', () {
+    final content = VerseShareContent.from(
+      verse: _verse,
+      surahName: 'Al-Fatihah',
+      settings: AppSettings(quranScript: QuranScript.indopak),
+      script: QuranScript.uthmani,
+    );
+    expect(content.arabic.isIndopak, isFalse);
+    expect(content.plainArabic, _uthmani);
+  });
+
   test('importer reads the IndoPak rows of its surah only', () {
     final raw = jsonEncode([
       {'s': 1, 'a': 1, 'ip': ' بِسْمِ '},
@@ -229,6 +242,45 @@ void main() {
 
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getString('quranScript'), 'indopak');
+    });
+
+    testWidgets('copying selected IndoPak text leaves out private-use marks',
+        (tester) async {
+      String? copied;
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = (call.arguments as Map)['text'] as String?;
+        }
+        return null;
+      });
+      addTearDown(() => tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null));
+
+      await tester.pumpWidget(const MaterialApp(
+        home: Scaffold(
+          body: QuranArabicText(
+            arabic: _indopak,
+            fontSize: 24,
+            fontFamily: QuranFonts.indopakNastaleeq,
+          ),
+        ),
+      ));
+      final state =
+          tester.state<EditableTextState>(find.byType(EditableText));
+      state.userUpdateTextEditingValue(
+        state.textEditingValue.copyWith(
+          selection: TextSelection(
+              baseOffset: 0, extentOffset: _indopak.length),
+        ),
+        SelectionChangedCause.toolbar,
+      );
+      await QuranArabicText.copySelection(state);
+
+      expect(copied, isNotNull);
+      expect(copied, contains('اَلْحَمْدُ'));
+      expect(RegExp(r'[\uE000-\uF8FF]').hasMatch(copied!), isFalse);
+      expect(copied, QuranScriptText.stripPrivateUse(_indopak));
     });
   });
 }

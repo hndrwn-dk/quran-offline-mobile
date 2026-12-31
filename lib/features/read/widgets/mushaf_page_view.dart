@@ -2420,6 +2420,8 @@ class _MushafAyahSheetState extends ConsumerState<_MushafAyahSheet> {
       verse: verse,
       surahName: surahName,
       settings: settings,
+      // The Mushaf always shows Uthmani, whatever the reader's script is.
+      script: QuranScript.uthmani,
     );
   }
 

@@ -30,7 +30,8 @@ class VerseShareContent {
   final String contentLanguage;
   final String transliterationText;
 
-  /// Script shown in the reader; the card and the shared text follow it.
+  /// Script of the screen the verse is shared from (the reader setting, or
+  /// Uthmani from the Mushaf); the card and the shared text follow it.
   final QuranScript script;
 
   factory VerseShareContent.from({
@@ -38,6 +39,7 @@ class VerseShareContent {
     required String surahName,
     required AppSettings settings,
     String? transliterationText,
+    QuranScript? script,
   }) {
     return VerseShareContent(
       verse: verse,
@@ -45,7 +47,7 @@ class VerseShareContent {
       appLanguage: settings.appLanguage,
       contentLanguage: settings.language,
       transliterationText: transliterationText?.trim() ?? '',
-      script: settings.quranScript,
+      script: script ?? settings.quranScript,
     );
   }
 
