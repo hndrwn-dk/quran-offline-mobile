@@ -4083,29 +4083,24 @@ class AppLocalizations {
   static List<String> getWhatsNewNotes(String language) {
     return switch (language) {
       'id' => const [
-          'Tema hidup: 14 tema baru dan 2 kelompok baru',
-          'Halaman Mushaf tidak lagi tampil terbalik saat berganti di sebagian HP',
-          'Pilihan efek halaman kini muat satu baris di layar kecil',
+          'Tulisan Arab IndoPak di tampilan Surah dan Juz (menu Aa)',
+          'Halaman baru Kredit & sumber, lengkap dengan tautan',
         ],
       'zh' => const [
-          '生活主题：新增 14 个主题和 2 个分组',
-          '部分手机翻页时，Mushaf 页面不再上下颠倒',
-          '小屏幕上的翻页效果选项现在排成一行',
+          '章节和卷页面可选用印巴体阿拉伯文（Aa 菜单）',
+          '新增“致谢与来源”页面，附各来源链接',
         ],
       'ja' => const [
-          '生活のテーマ：14のテーマと2つのグループを追加',
-          '一部の端末で、ページをめくる間ムスハフが上下逆になる問題を修正',
-          '小さい画面でもページめくりの選択肢が1行に収まるようになりました',
+          'スーラとジュズの表示でインド・パキスタン体を選べます（Aaメニュー）',
+          '新しい「クレジットと出典」ページ（各出典へのリンク付き）',
         ],
       'ur' => const [
-          'زندگی کے موضوعات: 14 نئے موضوعات اور 2 نئے گروپ',
-          'کچھ فونز پر صفحہ پلٹتے وقت مصحف اب الٹا نظر نہیں آتا',
-          'صفحہ پلٹنے کے انتخاب اب چھوٹی اسکرین پر ایک قطار میں آتے ہیں',
+          'سورہ اور پارہ میں انڈو پاک رسم الخط (Aa مینو)',
+          'نیا صفحہ: کریڈٹس اور ذرائع، ہر ماخذ کے لنک کے ساتھ',
         ],
       _ => const [
-          'Life themes: 14 new themes and 2 new groups',
-          'Turning pages no longer show upside down on some phones',
-          'Page-turn choices now fit on one row on small screens',
+          'IndoPak Arabic script in the Surah and Juz views (Aa menu)',
+          'New Credits & sources page, with links to every source',
         ],
     };
   }
