@@ -5,6 +5,7 @@
 - **One-line purpose:** Offline-first Quran reader (Flutter, Riverpod, Drift) by Tursina Labs, package `com.tursinalabs.quranoffline`, with a small Vercel API that turns in-app feedback into GitHub Issues.
 - **Trust boundaries / attackers:**
   - Other apps on the device sending intents to exported components (`MainActivity` with the `quranoffline://` deep link, `AudioService`, `MediaButtonReceiver`, the home widget receiver).
+  - `ReadingPositionProvider` (exported, read-only): returns only the last reading position, and only to Ramadan Tracker (caller package checked in `query`).
   - Network responses from everyayah.com (recitation audio, streamed or downloaded to app storage).
   - Anonymous internet clients calling `api/feedback` (`api/health`); requests are gated by Play Integrity, a nonce, and an IP rate limit in Upstash Redis.
   - Feedback text becomes a public GitHub issue, so untrusted text is rendered on GitHub.
