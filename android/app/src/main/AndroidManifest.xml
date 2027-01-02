@@ -101,6 +101,13 @@
                 <action android:name="es.antonborri.home_widget.action.BACKGROUND" />
             </intent-filter>
         </receiver>
+
+        <!-- Last reading position for Ramadan Tracker. Read-only; the provider itself
+             checks the caller, because the two apps do not share a signing key. -->
+        <provider
+            android:name=".reading.ReadingPositionProvider"
+            android:authorities="${applicationId}.readingposition"
+            android:exported="true" />
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and
